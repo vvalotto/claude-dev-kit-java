@@ -48,7 +48,12 @@ public final class MavenProject {
         return modules;
     }
 
-    Path root() {
+    /**
+     * Informa la carpeta principal.
+     *
+     * @return carpeta que tiene el {@code pom.xml} principal
+     */
+    public Path root() {
         return root;
     }
 

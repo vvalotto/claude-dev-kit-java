@@ -2,11 +2,13 @@ package io.github.vvalotto.claudedevkit;
 
 import io.github.vvalotto.claudedevkit.check.BddResultsCommand;
 import io.github.vvalotto.claudedevkit.check.ContextCommand;
+import io.github.vvalotto.claudedevkit.check.EdgesCommand;
 import io.github.vvalotto.claudedevkit.check.FeatureCommand;
 import io.github.vvalotto.claudedevkit.check.PlanCommand;
 import io.github.vvalotto.claudedevkit.check.ProfileCommand;
 import io.github.vvalotto.claudedevkit.maven.TestCommand;
 import io.github.vvalotto.claudedevkit.maven.ToolsCommand;
+import io.github.vvalotto.claudedevkit.quality.QualityCommand;
 import io.github.vvalotto.claudedevkit.tracking.TrackCommand;
 import java.io.FileDescriptor;
 import java.io.FileOutputStream;
@@ -34,7 +36,9 @@ import picocli.CommandLine.Spec;
             FeatureCommand.class,
             PlanCommand.class,
             TestCommand.class,
+            EdgesCommand.class,
             BddResultsCommand.class,
+            QualityCommand.class,
             ProfileCommand.class,
             TrackCommand.class
         },

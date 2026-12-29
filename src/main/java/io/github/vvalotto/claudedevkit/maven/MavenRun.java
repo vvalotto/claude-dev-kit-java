@@ -12,13 +12,29 @@ import java.util.List;
  * @param exitCode código de salida
  * @param output todo lo que mostró
  */
-record MavenRun(int exitCode, String output) {
+public record MavenRun(int exitCode, String output) {
 
     private static final String COMPILATION = "COMPILATION ERROR";
     private static final String ERROR = "[ERROR] ";
 
     /** Desde acá Maven repite siempre la misma ayuda. */
     private static final String HELP = "To see the full stack trace";
+
+    private static final int MAX_ERRORS = 15;
+
+    /**
+     * Ejecuta Maven y exige que termine bien.
+     *
+     * @param project proyecto
+     * @param arguments fases, objetivos y opciones
+     */
+    public static void require(MavenProject project, List<String> arguments) {
+        MavenRun run = execute(project, arguments);
+        if (run.exitCode() != 0) {
+            throw new KitException(
+                    "Maven falló:\n   " + String.join("\n   ", run.errors(MAX_ERRORS)));
+        }
+    }
 
     static MavenRun execute(MavenProject project, List<String> arguments) {
         List<String> command =
