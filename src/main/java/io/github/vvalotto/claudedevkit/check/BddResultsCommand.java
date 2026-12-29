@@ -62,7 +62,8 @@ public final class BddResultsCommand implements Callable<Integer> {
         Feature feature = Feature.parse(ProjectFiles.read(file));
         Findings findings = new Findings();
         findings.addAll(feature.problems(criteria, manual));
-        findings.addAll(BddResults.parse(ProjectFiles.read(results)).problems(feature));
+        BddResults executed = BddResults.parse(ProjectFiles.read(results), results.toString());
+        findings.addAll(executed.problems(feature));
         return findings.print(
                 spec.commandLine().getOut(),
                 file.getFileName().toString(),

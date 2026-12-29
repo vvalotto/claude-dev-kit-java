@@ -12,6 +12,8 @@ Las piezas importadas son **copias sin adaptar**: todavía llaman a Python y a `
 | `templates/bdd/scenario.feature`, `templates/planning/`, `templates/reporting/` | Copia sin adaptar | Hito 2 |
 | `tracking/` | Portada a `kit track` | Hecho |
 | `scripts/validate-setup.py`: `--context`, `--feature`, `--plan`, `--bdd-results`, `--profile` | Portados a `kit context`, `feature`, `plan`, `bdd-results` y `profile` | Hecho |
+| `scripts/validate-setup.py`: `--tools` | Rehecho como `kit tools` | Hecho |
+| Llamadas a `pytest` de las fases | Rehechas como `kit test unit`, `integration`, `bdd` y `all`; las fases se adaptan después | Hecho |
 | `scripts/validate-setup.py`: los demás modos; `install/` | No se copian; se portan a `kit.jar` | Hito 1 |
 | Perfiles, guías, templates de tests y ejemplos | No se copian; se escriben para Java | Hitos 2 a 5 |
 
