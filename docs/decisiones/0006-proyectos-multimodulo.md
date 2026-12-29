@@ -1,7 +1,7 @@
 # 0006. El kit trabaja con proyectos de varios módulos
 
 - **Fecha:** 2026-12-29
-- **Estado:** Aceptada; el mecanismo para elegir la división está propuesto
+- **Estado:** Aceptada
 
 ## Contexto
 
@@ -12,7 +12,7 @@ Un proyecto con DDD y arquitectura hexagonal se organiza en varios módulos Mave
 - La v1.0 trabaja con proyectos de uno o de varios módulos. Los comandos de `kit.jar` lo contemplan desde el primero que se escribe.
 - El módulo de un archivo es el de la carpeta con `pom.xml` más cercana hacia arriba. El plan de la historia usa rutas desde la raíz del proyecto.
 - `generic-java` funciona con uno o varios módulos. `hexagonal-ddd-bc` genera un proyecto de varios.
-- **Propuesta:** la división en módulos se elige por proyecto y no queda fija en el kit:
+- La división en módulos se elige por proyecto y no queda fija en el kit:
   1. El perfil define qué divisiones admite, cuál sugiere y qué carpeta le toca a cada tipo de componente en cada una.
   2. `kit install` pregunta cuál usar y la guarda en `.claude/config.json`. En un proyecto existente, `/adapt-project` la deduce de los `pom.xml`.
   3. `/implement-us` no decide la división: la Fase 0 comprueba que lo configurado coincida con los `pom.xml` y la Fase 2 arma las rutas del plan con ella.

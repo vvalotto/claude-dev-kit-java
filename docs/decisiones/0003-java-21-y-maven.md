@@ -1,7 +1,7 @@
 # 0003. Java 21 y Maven
 
 - **Fecha:** 2026-12-29
-- **Estado:** Propuesta
+- **Estado:** Aceptada
 
 ## Contexto
 

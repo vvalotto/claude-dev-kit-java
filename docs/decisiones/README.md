@@ -4,9 +4,9 @@
 | --- | --- | --- |
 | [0001](0001-metodo-del-kit-base.md) | El método viene de claude-dev-kit, en un repositorio aparte | Aceptada |
 | [0002](0002-programa-en-java.md) | Un solo programa, escrito en Java | Aceptada |
-| [0003](0003-java-21-y-maven.md) | Java 21 y Maven | Propuesta |
+| [0003](0003-java-21-y-maven.md) | Java 21 y Maven | Aceptada |
 | [0004](0004-calidad-con-software-limpio.md) | La calidad se mide con Software Limpio para Java | Aceptada |
-| [0005](0005-orden-de-los-perfiles.md) | Primero un perfil sin framework, después los demás | Propuesta |
+| [0005](0005-orden-de-los-perfiles.md) | Primero un perfil sin framework, después los demás | Aceptada |
 | [0006](0006-proyectos-multimodulo.md) | El kit trabaja con proyectos de varios módulos | Aceptada |
 
 Cada decisión nueva se agrega en un archivo numerado con cuatro partes: fecha y estado, contexto, decisión y consecuencias.

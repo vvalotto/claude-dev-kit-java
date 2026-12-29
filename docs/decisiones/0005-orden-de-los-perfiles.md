@@ -1,7 +1,7 @@
 # 0005. Primero un perfil sin framework, después los demás
 
 - **Fecha:** 2026-12-29
-- **Estado:** Propuesta
+- **Estado:** Aceptada
 
 ## Contexto
 
