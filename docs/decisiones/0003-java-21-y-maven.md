@@ -10,7 +10,7 @@ El kit necesita una versión mínima de Java y una forma conocida de compilar y 
 ## Decisión
 
 - Java 21 es el mínimo; la integración continua prueba también con 25.
-- La v1.0 trabaja con proyectos Maven de un solo módulo. Gradle y los proyectos de varios módulos se evalúan después.
+- La v1.0 trabaja con proyectos Maven, de uno o de varios módulos ([0006](0006-proyectos-multimodulo.md)). Gradle se evalúa después.
 - Este repositorio y los ejemplos incluyen Maven Wrapper.
 
 ## Consecuencias
