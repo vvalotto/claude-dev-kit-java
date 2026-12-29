@@ -2,6 +2,7 @@ package io.github.vvalotto.claudedevkit.tracking;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import io.github.vvalotto.claudedevkit.KitException;
+import io.github.vvalotto.claudedevkit.StoryId;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
@@ -9,7 +10,6 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.time.Clock;
 import java.util.List;
-import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import tools.jackson.core.JacksonException;
@@ -25,7 +25,6 @@ final class TrackingStore {
 
     private static final Path FOLDER = Path.of(".claude", "tracking");
     private static final String SUFFIX = "-tracking.json";
-    private static final Pattern VALID_ID = Pattern.compile("[A-Za-z0-9][A-Za-z0-9._-]*");
     private static final JsonMapper JSON =
             JsonMapper.builder()
                     .propertyNamingStrategy(PropertyNamingStrategies.SNAKE_CASE)
@@ -48,11 +47,7 @@ final class TrackingStore {
 
     /** Ruta del archivo de una historia, desde la raíz del proyecto. */
     Path pathOf(String id) {
-        if (!VALID_ID.matcher(id).matches()) {
-            throw new KitException(
-                    "El ID «" + id + "» no es válido: usá letras, números, punto, guion y _.");
-        }
-        return FOLDER.resolve(id + SUFFIX);
+        return FOLDER.resolve(StoryId.require(id) + SUFFIX);
     }
 
     boolean exists(String id) {

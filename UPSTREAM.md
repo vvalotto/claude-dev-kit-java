@@ -11,7 +11,8 @@ Las piezas importadas son **copias sin adaptar**: todavía llaman a Python y a `
 | `skills/adapt-project/` | Copia sin adaptar | Hito 5 |
 | `templates/bdd/scenario.feature`, `templates/planning/`, `templates/reporting/` | Copia sin adaptar | Hito 2 |
 | `tracking/` | Portada a `kit track` | Hecho |
-| `scripts/validate-setup.py`, `install/` | No se copian; se portan a `kit.jar` | Hito 1 |
+| `scripts/validate-setup.py`: `--context`, `--feature`, `--plan`, `--bdd-results`, `--profile` | Portados a `kit context`, `feature`, `plan`, `bdd-results` y `profile` | Hecho |
+| `scripts/validate-setup.py`: los demás modos; `install/` | No se copian; se portan a `kit.jar` | Hito 1 |
 | Perfiles, guías, templates de tests y ejemplos | No se copian; se escriben para Java | Hitos 2 a 5 |
 
 ## Qué cambia en `kit track`
@@ -27,6 +28,16 @@ Lee los archivos de tracking de claude-dev-kit y guarda los mismos campos. Se co
 | Orden del historial | Por fecha del archivo | Por fecha de inicio |
 
 `tracking/commands.py` no se portó: los skills no lo usan, y al pausar guardaba el archivo sin las fases anteriores.
+
+## Qué cambia en las verificaciones
+
+| Comando | Diferencia con claude-dev-kit |
+| --- | --- |
+| `kit feature`, `kit bdd-results` | Buscan el `.feature` en `src/test/resources/features/` de cualquier módulo |
+| `kit feature` | Acepta etiquetas (`@lento`), ignora el texto entre comillas triples y rechaza sinónimos como `Example:` y `Rule:` |
+| `kit bdd-results` | Compara por título y nombre del escenario, no solo por número de criterio. Falla si un escenario pasó sin ejecutar pasos |
+| `kit context` | No pide la clave `codeguard`: en Java es un requisito |
+| `kit profile` | Las métricas del perfil son complejidad y cobertura; no hay `pylint` ni índice de mantenibilidad |
 
 ## Cómo revisar qué cambió en el origen
 
