@@ -1,18 +1,9 @@
 package io.github.vvalotto.claudedevkit.check;
 
-import io.github.vvalotto.claudedevkit.KitException;
-import java.io.IOException;
-import java.io.StringReader;
+import io.github.vvalotto.claudedevkit.Xml;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.IntStream;
-import javax.xml.XMLConstants;
-import javax.xml.parsers.DocumentBuilderFactory;
-import javax.xml.parsers.ParserConfigurationException;
 import org.w3c.dom.Element;
-import org.w3c.dom.NodeList;
-import org.xml.sax.InputSource;
-import org.xml.sax.SAXException;
 
 /**
  * Resultados que escribe Cucumber en formato JUnit.
@@ -54,25 +45,11 @@ final class BddResults {
         this.runs = runs;
     }
 
-    static BddResults parse(String xml) {
-        try {
-            DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
-            factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-            factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
-            factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
-            var builder = factory.newDocumentBuilder();
-            builder.setErrorHandler(null);
-            NodeList cases =
-                    builder.parse(new InputSource(new StringReader(xml)))
-                            .getElementsByTagName("testcase");
-            return new BddResults(
-                    IntStream.range(0, cases.getLength())
-                            .mapToObj(index -> run((Element) cases.item(index)))
-                            .toList());
-        } catch (SAXException | IOException | ParserConfigurationException error) {
-            throw new KitException(
-                    "Los resultados no son un XML válido: " + error.getMessage(), error);
-        }
+    static BddResults parse(String xml, String source) {
+        return new BddResults(
+                Xml.descendants(Xml.parse(xml, source), "testcase").stream()
+                        .map(BddResults::run)
+                        .toList());
     }
 
     List<Run> of(String title, Scenario scenario) {
@@ -94,7 +71,7 @@ final class BddResults {
     }
 
     private static boolean has(Element test, String child) {
-        return test.getElementsByTagName(child).getLength() > 0;
+        return !Xml.descendants(test, child).isEmpty();
     }
 
     /** Compara los escenarios declarados con los ejecutados. */

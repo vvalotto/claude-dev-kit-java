@@ -97,7 +97,7 @@ class BddResultsCommandTest {
         feature("US-001", PASSING);
         kit.fails("primero ejecutá", "bdd-results", "US-001", "--junit", "otro.xml");
         results("no es xml");
-        kit.fails("no son un XML válido", "bdd-results", "US-001");
+        kit.fails("no es un XML válido", "bdd-results", "US-001");
         assertFalse(kit.err().contains("Exception"), kit.err());
     }
 

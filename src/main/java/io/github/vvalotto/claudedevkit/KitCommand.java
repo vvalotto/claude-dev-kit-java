@@ -5,6 +5,8 @@ import io.github.vvalotto.claudedevkit.check.ContextCommand;
 import io.github.vvalotto.claudedevkit.check.FeatureCommand;
 import io.github.vvalotto.claudedevkit.check.PlanCommand;
 import io.github.vvalotto.claudedevkit.check.ProfileCommand;
+import io.github.vvalotto.claudedevkit.maven.TestCommand;
+import io.github.vvalotto.claudedevkit.maven.ToolsCommand;
 import io.github.vvalotto.claudedevkit.tracking.TrackCommand;
 import java.io.FileDescriptor;
 import java.io.FileOutputStream;
@@ -27,9 +29,11 @@ import picocli.CommandLine.Spec;
         mixinStandardHelpOptions = true,
         versionProvider = Version.class,
         subcommands = {
+            ToolsCommand.class,
             ContextCommand.class,
             FeatureCommand.class,
             PlanCommand.class,
+            TestCommand.class,
             BddResultsCommand.class,
             ProfileCommand.class,
             TrackCommand.class
@@ -96,6 +100,7 @@ public final class KitCommand implements Callable<Integer> {
      */
     public static CommandLine commandLine(Clock clock) {
         return new CommandLine(new KitCommand(clock))
+                .setCaseInsensitiveEnumValuesAllowed(true)
                 .setExecutionExceptionHandler(KitCommand::report);
     }
 
