@@ -1,5 +1,10 @@
 package io.github.vvalotto.claudedevkit;
 
+import io.github.vvalotto.claudedevkit.check.BddResultsCommand;
+import io.github.vvalotto.claudedevkit.check.ContextCommand;
+import io.github.vvalotto.claudedevkit.check.FeatureCommand;
+import io.github.vvalotto.claudedevkit.check.PlanCommand;
+import io.github.vvalotto.claudedevkit.check.ProfileCommand;
 import io.github.vvalotto.claudedevkit.tracking.TrackCommand;
 import java.io.FileDescriptor;
 import java.io.FileOutputStream;
@@ -21,7 +26,14 @@ import picocli.CommandLine.Spec;
         description = "Instala, mide y verifica el trabajo de los skills de Claude Dev Kit.",
         mixinStandardHelpOptions = true,
         versionProvider = Version.class,
-        subcommands = TrackCommand.class,
+        subcommands = {
+            ContextCommand.class,
+            FeatureCommand.class,
+            PlanCommand.class,
+            BddResultsCommand.class,
+            ProfileCommand.class,
+            TrackCommand.class
+        },
         exitCodeListHeading = "%nCódigos de salida:%n",
         exitCodeList = {
             "0:La verificación pasó.",

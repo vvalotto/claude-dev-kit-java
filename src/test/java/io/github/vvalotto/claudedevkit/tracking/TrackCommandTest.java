@@ -5,10 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import io.github.vvalotto.claudedevkit.KitCommand;
+import io.github.vvalotto.claudedevkit.KitRunner;
 import java.io.IOException;
-import java.io.PrintWriter;
-import java.io.StringWriter;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Clock;
@@ -377,17 +375,12 @@ class TrackCommandTest {
     }
 
     private int run(String... args) {
-        StringWriter outText = new StringWriter();
-        StringWriter errText = new StringWriter();
-        List<String> all = new ArrayList<>(List.of("--project", project.toString(), "track"));
+        List<String> all = new ArrayList<>(List.of("track"));
         all.addAll(List.of(args));
-        int code =
-                KitCommand.commandLine(clock)
-                        .setOut(new PrintWriter(outText, true))
-                        .setErr(new PrintWriter(errText, true))
-                        .execute(all.toArray(String[]::new));
-        out = outText.toString();
-        err = errText.toString();
+        KitRunner kit = new KitRunner(project, clock);
+        int code = kit.run(all.toArray(String[]::new));
+        out = kit.out();
+        err = kit.err();
         return code;
     }
 

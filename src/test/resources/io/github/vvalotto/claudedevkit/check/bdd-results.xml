@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Cucumber" time="0.601" tests="7" skipped="0" failures="1" errors="0" timestamp="2026-12-29T20:18:48.894269025Z">
+<testcase classname="Reserva (US-001)" name="AC1 — reserva sin conflicto" time="0.015">
+<system-out><![CDATA[
+When reservo de 9 a 10......................................................passed
+Then la reserva se confirma.................................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Reserva (US-001)" name="AC2 — reserva superpuesta" time="0.001">
+<system-out><![CDATA[
+Given una sala reservada de 9 a 11..........................................passed
+When reservo de 10 a 12.....................................................passed
+Then la reserva se rechaza..................................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Reserva (US-001)" name="AC3 — paso sin implementar" time="0.001">
+<failure/>
+<system-out><![CDATA[
+When algo que nadie implementó..............................................undefined
+]]></system-out>
+</testcase>
+<testcase classname="Reserva (US-001)" name="AC4 — bordes - #1.1" time="0.0">
+<system-out><![CDATA[
+When reservo de 0 a 1.......................................................passed
+Then la reserva se confirma.................................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Reserva (US-001)" name="AC4 — bordes - #1.2" time="0.0">
+<system-out><![CDATA[
+When reservo de 23 a 24.....................................................passed
+Then la reserva se confirma.................................................passed
+]]></system-out>
+</testcase>
+<testcase classname="En español (US-002)" name="AC1 — en español" time="0.0">
+<system-out><![CDATA[
+Cuando reservo de 9 a 10....................................................passed
+Entonces la reserva se confirma.............................................passed
+]]></system-out>
+</testcase>
+<testcase classname="Cabecera en ingles y keywords en español (US-003)" name="AC1 — trampa de pytest-bdd" time="0.0">
+</testcase>
+</testsuite>
