@@ -14,6 +14,8 @@ Las piezas importadas son **copias sin adaptar**: todavía llaman a Python y a `
 | `scripts/validate-setup.py`: `--context`, `--feature`, `--plan`, `--bdd-results`, `--profile` | Portados a `kit context`, `feature`, `plan`, `bdd-results` y `profile` | Hecho |
 | `scripts/validate-setup.py`: `--tools` | Rehecho como `kit tools` | Hecho |
 | Llamadas a `pytest` de las fases | Rehechas como `kit test unit`, `integration`, `bdd` y `all`; las fases se adaptan después | Hecho |
+| `scripts/validate-setup.py`: `--edges` | Rehecho como `kit edges` | Hecho |
+| `scripts/validate-setup.py`: `--quality` | Rehecho como `kit quality` | Hecho |
 | `scripts/validate-setup.py`: los demás modos; `install/` | No se copian; se portan a `kit.jar` | Hito 1 |
 | Perfiles, guías, templates de tests y ejemplos | No se copian; se escriben para Java | Hitos 2 a 5 |
 
@@ -39,6 +41,11 @@ Lee los archivos de tracking de claude-dev-kit y guarda los mismos campos. Se co
 | `kit feature` | Acepta etiquetas (`@lento`), ignora el texto entre comillas triples y rechaza sinónimos como `Example:` y `Rule:` |
 | `kit bdd-results` | Compara por título y nombre del escenario, no solo por número de criterio. Falla si un escenario pasó sin ejecutar pasos |
 | `kit context` | No pide la clave `codeguard`: en Java es un requisito |
+| `kit edges` | Lee las clases compiladas con `jdeps`, no los `import`: incluye las clases del mismo paquete. No ve las constantes ni llamadas como `LocalDate.now()`, que es un método de una clase sin efectos |
+| `kit edges --check` | Exige las rutas entre acentos graves en la fila |
+| `kit quality` | CodeGuard es obligatorio, sin herramienta de respaldo. Rechaza también si CodeGuard no analizó todos los archivos o si falla un test |
+| `kit quality` | Las métricas para `--accept` son `codeguard`, `cc` y `cobertura`. El informe no tiene `fallback`, `pylint` ni `mi_promedio` |
+| `kit quality` | La cobertura mínima va en `softwarelimpio.toml`, sección `[claude-dev-kit]`, clave `min_coverage` |
 | `kit profile` | Las métricas del perfil son complejidad y cobertura; no hay `pylint` ni índice de mantenibilidad |
 
 ## Cómo revisar qué cambió en el origen
