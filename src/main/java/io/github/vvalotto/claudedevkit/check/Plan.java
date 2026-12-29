@@ -73,11 +73,9 @@ final class Plan {
         }
         List<Integer> numbers = tasks.stream().map(PlanTask::number).toList();
         if (!numbers.equals(IntStream.rangeClosed(1, tasks.size()).boxed().toList())) {
-            all.add(
-                    numbers.stream()
-                            .map(number -> "T" + number)
-                            .collect(
-                                    Collectors.joining(", ", "las tareas van seguidas desde T1: ", "")));
+            String names =
+                    numbers.stream().map(number -> "T" + number).collect(Collectors.joining(", "));
+            all.add("las tareas van seguidas desde T1: " + names);
         }
         tasks.forEach(task -> task.check(all));
         expected.ifPresent(count -> checkCriteria(count, all));
