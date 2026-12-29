@@ -1,0 +1,20 @@
+# Maven
+target/
+
+# IDE y sistema
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.DS_Store
+
+# Java
+*.class
+*.log
+hs_err_pid*
+replay_pid*
+
+# Histórico local de ArchitectAnalyst
+.quality_control/
