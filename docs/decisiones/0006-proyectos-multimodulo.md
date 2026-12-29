@@ -16,6 +16,7 @@ Un proyecto con DDD y arquitectura hexagonal se organiza en varios módulos Mave
   1. El perfil define qué divisiones admite, cuál sugiere y qué carpeta le toca a cada tipo de componente en cada una.
   2. `kit install` pregunta cuál usar y la guarda en `.claude/config.json`. En un proyecto existente, `/adapt-project` la deduce de los `pom.xml`.
   3. `/implement-us` no decide la división: la Fase 0 comprueba que lo configurado coincida con los `pom.xml` y la Fase 2 arma las rutas del plan con ella.
+  4. Si una historia necesita un *bounded context* nuevo, el plan de la Fase 2 incluye crear sus módulos según la división elegida, y el usuario lo aprueba con el plan.
 
 `hexagonal-ddd-bc` admite dos divisiones, además de los módulos `shared` y `bootstrap`:
 
