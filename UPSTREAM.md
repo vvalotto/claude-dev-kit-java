@@ -10,8 +10,23 @@ Las piezas importadas son **copias sin adaptar**: todavía llaman a Python y a `
 | `skills/track-*` | Copia sin adaptar | Hito 2 |
 | `skills/adapt-project/` | Copia sin adaptar | Hito 5 |
 | `templates/bdd/scenario.feature`, `templates/planning/`, `templates/reporting/` | Copia sin adaptar | Hito 2 |
-| `scripts/validate-setup.py`, `tracking/`, `install/` | No se copian; se portan a `kit.jar` | Hito 1 |
+| `tracking/` | Portada a `kit track` | Hecho |
+| `scripts/validate-setup.py`, `install/` | No se copian; se portan a `kit.jar` | Hito 1 |
 | Perfiles, guías, templates de tests y ejemplos | No se copian; se escriben para Java | Hitos 2 a 5 |
+
+## Qué cambia en `kit track`
+
+Lee los archivos de tracking de claude-dev-kit y guarda los mismos campos. Se comporta distinto en estos casos:
+
+| Caso | claude-dev-kit | `kit track` |
+| --- | --- | --- |
+| `init` sobre una historia que ya tiene tracking | La pisa sin avisar | Falla; se reemplaza con `--replace` |
+| Cerrar una fase o una tarea que no está abierta | Informa éxito, o la vuelve a cerrar | Falla |
+| Modificar una historia ya cerrada | La modifica | Falla |
+| Cerrar la historia con una pausa activa | La pausa queda abierta | La pausa termina ahí |
+| Orden del historial | Por fecha del archivo | Por fecha de inicio |
+
+`tracking/commands.py` no se portó: los skills no lo usan, y al pausar guardaba el archivo sin las fases anteriores.
 
 ## Cómo revisar qué cambió en el origen
 
