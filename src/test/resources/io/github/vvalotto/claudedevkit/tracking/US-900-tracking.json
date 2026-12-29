@@ -1,0 +1,50 @@
+{
+  "metadata": {
+    "us_id": "US-900",
+    "us_title": "Historia del kit base",
+    "us_points": 3,
+    "producto": "reservas",
+    "tracking_version": "1.0"
+  },
+  "timeline": {
+    "started_at": "2026-12-29T21:02:20.673599+00:00",
+    "completed_at": null,
+    "total_elapsed_seconds": 0,
+    "effective_seconds": 0,
+    "paused_seconds": 0
+  },
+  "phases": [
+    {
+      "phase_number": 3,
+      "phase_name": "Implementación",
+      "started_at": "2026-12-29T21:02:20.742305+00:00",
+      "completed_at": null,
+      "elapsed_seconds": 0,
+      "status": "in_progress",
+      "tasks": [
+        {
+          "task_id": "t1",
+          "task_name": "Crear Reserva",
+          "task_type": "dominio",
+          "started_at": "2026-12-29T21:02:20.800360+00:00",
+          "completed_at": null,
+          "elapsed_seconds": 0,
+          "actual_minutes": 0.0,
+          "file_created": null,
+          "status": "in_progress",
+          "estimated_minutes": 20,
+          "variance_minutes": 1.5
+        }
+      ],
+      "auto_approved": true,
+      "user_approval_time_seconds": 0
+    }
+  ],
+  "pauses": [],
+  "summary": {
+    "total_tasks": 1,
+    "completed_tasks": 0,
+    "total_phases": 1,
+    "actual_total_minutes": 0
+  }
+}
