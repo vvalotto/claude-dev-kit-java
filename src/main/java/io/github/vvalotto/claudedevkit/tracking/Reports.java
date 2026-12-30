@@ -79,7 +79,7 @@ final class Reports {
                     "| %d | %s | %s | %d | %s |",
                     phase.phaseNumber(),
                     cell(phase.phaseName()),
-                    phase.completedAt() == null ? "-" : Times.duration(phase.elapsedSeconds()),
+                    phase.completedAt() == null ? "-" : Times.duration(file.ownSeconds(phase)),
                     phase.tasks().size(),
                     phase.status().label());
         }

@@ -34,6 +34,7 @@ Lee los archivos de tracking de claude-dev-kit y guarda los mismos campos. Se co
 | Modificar una historia ya cerrada | La modifica | Falla |
 | Cerrar la historia con una pausa activa | La pausa queda abierta | La pausa termina ahí |
 | Quién aprobó cada fase | Todas figuran como aprobadas sin el usuario | `end-phase --approved` guarda que la aprobó el usuario |
+| Tiempo de una fase que obligó a repetir otras, o con pausas | Incluye el de las otras fases y las pausas | Los reportes muestran solo el propio. El archivo guarda el valor completo, como el kit base |
 | Orden del historial | Por fecha del archivo | Por fecha de inicio |
 
 `tracking/commands.py` no se portó: los skills no lo usan, y al pausar guardaba el archivo sin las fases anteriores.

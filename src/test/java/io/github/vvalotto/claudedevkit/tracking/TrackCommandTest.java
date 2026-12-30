@@ -334,6 +334,25 @@ class TrackCommandTest {
         }
 
         @Test
+        void elTiempoDeUnaFaseRepetidaNoSeCuentaDosVeces() {
+            ok("start-phase", "7", "Calidad");
+            clock.advance(Duration.ofMinutes(1));
+            ok("start-phase", "3", "Implementación");
+            clock.advance(Duration.ofMinutes(10));
+            ok("end-phase", "3");
+            clock.advance(Duration.ofMinutes(2));
+            ok("pause");
+            clock.advance(Duration.ofMinutes(30));
+            ok("resume");
+            clock.advance(Duration.ofMinutes(3));
+            ok("end-phase", "7");
+            assertTrue(out.contains("6m"), out);
+            ok("report");
+            assertTrue(out.contains("| 7 | Calidad | 6m |"), out);
+            assertTrue(out.contains("| 3 | Implementación | 10m |"), out);
+        }
+
+        @Test
         void elHistorialVaDeLaMasRecienteALaMasAntigua() {
             ok("end");
             clock.advance(Duration.ofDays(1));

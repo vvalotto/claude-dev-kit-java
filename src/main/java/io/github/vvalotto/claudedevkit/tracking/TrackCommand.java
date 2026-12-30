@@ -81,7 +81,7 @@ public final class TrackCommand implements Callable<Integer> {
         store().save(tracking);
         print(
                 "✅ Fase %d completada [%s] — %s",
-                number, tracking.usId(), Times.duration(phase.elapsedSeconds()));
+                number, tracking.usId(), Times.duration(tracking.snapshot().ownSeconds(phase)));
     }
 
     @Command(name = "start-task", description = "Inicia una tarea de la fase en curso.")
