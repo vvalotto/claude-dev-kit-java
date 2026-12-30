@@ -79,3 +79,20 @@ Historia: [reservar un recurso](../examples/reservas-hexagonal/docs/user-stories
 
 - **Las capas:** se agregó a propósito una clase del dominio que lee la hora, y el build falló con el nombre de la regla.
 - **Varios módulos:** la cobertura y las dependencias se midieron bien entre `reservas` y `bootstrap`.
+
+## Corrida 5: `reservas-hexagonal`, US-002
+
+Historia: [compartir las reservas en una base de datos](../examples/reservas-hexagonal/docs/user-stories/US-002.md). Tres criterios, tres tareas, fases 0 a 9. Terminó aprobada, con 95,37 % de cobertura. La hizo Claude, igual que la corrida 4.
+
+### Problemas encontrados
+
+| # | Fase | Qué pasó | Qué se cambió |
+| --- | --- | --- | --- |
+| 17 | 0 | Los tests con Testcontainers necesitan Docker, y `kit tools` no lo revisaba | Lo exige si algún `pom.xml` declara Testcontainers |
+| 18 | 5 | La fase hablaba de «una base de prueba» sin decir cómo armarla | Hay una plantilla, con lo que se agrega al `pom.xml` |
+| 19 | 2 | La guía no decía qué pasa si dos programas cargan el mismo agregado a la vez | El contrato del puerto lo dice y la Fase 5 pide probarlo |
+
+### Lo que funcionó
+
+- **El dominio no cambió:** pasar del archivo a PostgreSQL fue otro repositorio y una línea en el arranque. En la API y los casos de uso no se tocó nada.
+- **La base real:** el rechazo de dos reservas simultáneas depende de una restricción de PostgreSQL. Un doble en memoria no la puede probar.

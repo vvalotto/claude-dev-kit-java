@@ -23,6 +23,14 @@ public record Module(String path, Path folder, Element pom) {
         return declares("dependency", artifact);
     }
 
+    /** Dice si sus tests levantan contenedores. La BOM no cuenta: solo fija versiones. */
+    boolean usesTestcontainers() {
+        return Xml.descendants(pom, "dependency").stream()
+                .flatMap(item -> Xml.children(item, "artifactId").stream())
+                .map(id -> id.getTextContent().strip())
+                .anyMatch(id -> id.startsWith("testcontainers") && !id.endsWith("-bom"));
+    }
+
     private boolean declares(String kind, String artifact) {
         return Xml.descendants(pom, kind).stream()
                 .flatMap(item -> Xml.children(item, "artifactId").stream())

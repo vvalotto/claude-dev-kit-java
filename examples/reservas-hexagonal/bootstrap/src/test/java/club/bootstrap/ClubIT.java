@@ -1,9 +1,12 @@
 package club.bootstrap;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import club.reservas.infrastructure.persistence.AgendasEnArchivo;
+import club.reservas.infrastructure.persistence.AgendasPostgres;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.PrintStream;
@@ -16,6 +19,7 @@ import java.time.ZoneOffset;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.NullSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 /** El programa completo, sin System.exit. Casos: docs/plans/US-001-test-design.md. */
@@ -60,6 +64,25 @@ class ClubIT {
         assertTrue(texto(errores).startsWith("Hay una línea dañada en "), texto(errores));
     }
 
+    @ParameterizedTest(name = "«{0}»")
+    @NullSource
+    @ValueSource(strings = {"", " "})
+    void sinDireccionDeBaseUsaElArchivo(String base) {
+        assertInstanceOf(AgendasEnArchivo.class, Club.agendas(base));
+    }
+
+    @Test
+    void conDireccionDeBaseLaUsa() {
+        assertInstanceOf(AgendasPostgres.class, Club.agendas("jdbc:postgresql://localhost/club"));
+    }
+
+    @Test
+    void siLaBaseNoRespondeLoInformaConCodigo1() {
+        Club club = new Club(Club.agendas("jdbc:postgresql://localhost:1/club"), RELOJ);
+        assertEquals(1, club.atender(flujo(salida), flujo(errores), "ver", "r-1"));
+        assertTrue(texto(errores).contains("base de datos"), texto(errores));
+    }
+
     private String reservar(String desde, String hasta) {
         assertEquals(0, atender("reservar", "cancha-1", "2027-03-15", desde, hasta, "Ana"));
         String respuesta = texto(salida).strip();
@@ -70,11 +93,12 @@ class ClubIT {
     private int atender(String... args) {
         salida.reset();
         errores.reset();
-        return new Club(carpeta.resolve("reservas.txt"), RELOJ)
-                .atender(
-                        new PrintStream(salida, true, StandardCharsets.UTF_8),
-                        new PrintStream(errores, true, StandardCharsets.UTF_8),
-                        args);
+        return new Club(new AgendasEnArchivo(carpeta.resolve("reservas.txt")), RELOJ)
+                .atender(flujo(salida), flujo(errores), args);
+    }
+
+    private static PrintStream flujo(ByteArrayOutputStream bytes) {
+        return new PrintStream(bytes, true, StandardCharsets.UTF_8);
     }
 
     private static String texto(ByteArrayOutputStream bytes) {

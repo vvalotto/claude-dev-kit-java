@@ -54,6 +54,7 @@ Los módulos de cada contexto los crea la primera tarea del plan de la historia 
 9. **Un handler de comando es un caso de uso:** cargar, invocar al agregado, guardar, publicar. Sin reglas de negocio.
 10. **Un handler de consulta no cambia nada** y devuelve un `record` propio de `application/query`, no el agregado.
 11. **Los puertos son interfaces del dominio** y nacen de lo que él necesita. Se nombran en su lenguaje (`Reservas`, `SociosActivos`), sin sufijos técnicos.
+    El contrato dice qué pasa si otro programa guardó antes: que un invariante se cumpla en el agregado no alcanza cuando dos lo cargan a la vez. La base lo asegura, con una restricción o un número de versión, y el repositorio traduce ese error a uno del dominio.
 12. **Entre contextos se habla por un puerto.** Lo implementa un traductor en `infrastructure/acl` del que consume, que usa solo la `api` del otro; su módulo declara esa dependencia. Maven no admite que dos contextos se usen mutuamente: si hace falta, el segundo traductor va en `bootstrap`.
 13. **Los errores del negocio son excepciones propias** y no comprobadas. La `api` no conoce el dominio, así que el handler los convierte en un resultado o en una excepción de `application`, con la original como causa. En el plan, cada excepción va en la tarea del primer componente que la lanza.
 14. **Los objetos se conectan solo en `bootstrap`.** Ninguna otra capa hace `new` de un adaptador.

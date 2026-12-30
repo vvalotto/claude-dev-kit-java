@@ -8,7 +8,7 @@
 
 - Un test unitario sustituye al colaborador por un doble, así que pasa aunque el colaborador real tenga otra firma, otro tipo de retorno o lance otra excepción. La integración detecta ese desvío de contrato: llama al colaborador **real**.
 - La unidad de diseño es la **arista de dependencia** `A → B` (el archivo A usa al archivo B, estén o no en el mismo módulo Maven). Cada arista entre archivos propios necesita su test.
-- El código propio se integra **real**. Solo se sustituye el **borde externo**: red, servicios de terceros, reloj, azar. La base de datos usa una base de prueba; los archivos, una carpeta temporal de JUnit (`@TempDir`).
+- El código propio se integra **real**. Solo se sustituye el **borde externo**: red, servicios de terceros, reloj, azar. La base de datos es del mismo tipo que la de producción, levantada con Testcontainers; los archivos, una carpeta temporal de JUnit (`@TempDir`).
 - Que la dependencia exista y respete la dirección de dependencias es un chequeo **estático** (Fase 3 y guía de diseño), no esta fase.
 
 ---
@@ -86,7 +86,8 @@ Agregá la sección `## Integración` a `docs/plans/{US_ID}-test-design.md` con 
 Escribilos en `{modulo}/src/test/java`, en el módulo y paquete de A, con la plantilla `.claude/templates/testing/IntegrationTest.java.tpl`. El nombre sale de `test_files` del perfil: algunos piden una clase por arista (`{Origen}{Destino}IT.java`) y otros, una por componente (`{Nombre}IT.java`), que reúne sus aristas. El módulo de A ya depende del de B, así que el test compila sin tocar el `pom.xml`.
 
 - Las clases propias, **reales**; sin dobles entre ellas.
-- Bordes externos: base de prueba para los datos, `@TempDir` para archivos, doble para red, terceros y reloj.
+- Base de datos: la plantilla `.claude/templates/testing/DatabaseIT.java.tpl`, que también dice qué agregar al `pom.xml`. Incluí un caso con dos copias leídas a la vez y guardadas una después de la otra: un doble en memoria no muestra ese problema.
+- Bordes externos: Testcontainers para los datos, `@TempDir` para archivos, doble para red, terceros y reloj.
 - Si hay que esperar algo, esperá el evento o la condición con un tiempo límite; nunca con `Thread.sleep`.
 - Cada test es independiente de los demás: crea y **limpia** lo que usa (`@BeforeEach`, `@AfterEach`) (base, archivos, hilos).
 - Determinísticos: sin orden implícito, sin dependencia de la hora ni de la red real.

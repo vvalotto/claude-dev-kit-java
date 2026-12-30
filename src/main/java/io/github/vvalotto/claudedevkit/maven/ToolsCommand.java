@@ -55,6 +55,9 @@ public final class ToolsCommand implements Callable<Integer> {
         if (bdd) {
             requireDependency(project, "Cucumber", List.of("cucumber-junit-platform-engine"));
         }
+        if (anyModule(project, Module::usesTestcontainers)) {
+            require("Docker", Docker.isRunning(), "instalalo o abrilo: lo usa Testcontainers");
+        }
         if (Programs.find("git").or(() -> Programs.find("git.exe")).isEmpty()) {
             out().println("⚠️  git — no se encontró");
         }
