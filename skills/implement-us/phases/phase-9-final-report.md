@@ -103,7 +103,7 @@ Si algún ítem queda sin marcar, no cierres la fase.
 ## Paso 6 🔴 — Cerrar tracking
 
 ```bash
-.claude/kit track end-phase 9
+.claude/kit track end-phase 9 --approved
 .claude/kit track end
 ```
 

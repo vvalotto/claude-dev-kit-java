@@ -143,7 +143,7 @@ Si algún ítem queda sin marcar, no cierres la fase.
 ## Paso 9 🔴 — Cerrar tracking
 
 ```bash
-.claude/kit track end-phase 6
+.claude/kit track end-phase 6 --approved
 ```
 
 Informá en una línea: `✅ Fase 6 completa: {N} escenarios pasando para {M} criterios`. Devolvé el control al orquestador (`SKILL.md`), que decide la próxima fase.

@@ -122,7 +122,7 @@ Si algún ítem queda sin marcar, no cierres la fase.
 ## Paso 6 🔴 — Cerrar tracking
 
 ```bash
-.claude/kit track end-phase 7
+.claude/kit track end-phase 7 --approved
 ```
 
 Informá en una línea: `✅ Fase 7 completa: {N} archivos, complejidad máxima {CC}, cobertura {X}%`. Devolvé el control al orquestador (`SKILL.md`), que decide la próxima fase.

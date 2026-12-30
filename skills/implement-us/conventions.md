@@ -32,7 +32,7 @@ Un agente no distingue solo entre lo que debe ejecutar y lo que es ilustración.
 ## Paso 3… — {pasos de trabajo}
 ## Paso k 🔴 — STOP — Presentar y obtener aprobación
 ## ✅ Checklist de Salida
-## Paso n 🔴 — Cerrar tracking               # kit track end-phase N
+## Paso n 🔴 — Cerrar tracking               # kit track end-phase N --approved
 
 **Fase anterior:** …   **Siguiente fase:** …
 ```

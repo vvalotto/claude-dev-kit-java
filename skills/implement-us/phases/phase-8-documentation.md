@@ -93,7 +93,8 @@ Actualizalo **solo si** la US cambió alguna de estas cosas:
 - una funcionalidad visible para el usuario (lista de características o ejemplos de uso);
 - la forma de instalar o configurar el proyecto;
 - las dependencias (agregá solo las nuevas, con la versión que declara el `pom.xml`);
-- la estructura del proyecto que el README describe.
+- la estructura del proyecto que el README describe;
+- la lista de historias o de reportes, si el README la tiene. El reporte de esta US todavía no existe, pero su ruta es siempre `docs/reports/{US_ID}-report.md`: agregá el enlace ahora.
 
 Si no cambió nada de eso, no lo toques.
 
@@ -138,7 +139,7 @@ Si algún ítem queda sin marcar, no cierres la fase.
 ## Paso 9 🔴 — Cerrar tracking
 
 ```bash
-.claude/kit track end-phase 8
+.claude/kit track end-phase 8 --approved
 ```
 
 Informá en una línea: `✅ Fase 8 completa: {N} archivos de documentación actualizados`. Devolvé el control al orquestador (`SKILL.md`), que decide la próxima fase.

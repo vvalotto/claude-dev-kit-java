@@ -24,7 +24,7 @@ record Phase(
         return new Phase(number, name, now, null, 0, Status.IN_PROGRESS, List.of(), true, 0);
     }
 
-    Phase complete(OffsetDateTime now) {
+    Phase complete(OffsetDateTime now, boolean approvedByUser) {
         return new Phase(
                 phaseNumber,
                 phaseName,
@@ -33,7 +33,7 @@ record Phase(
                 Times.seconds(startedAt, now),
                 Status.COMPLETED,
                 tasks,
-                autoApproved,
+                !approvedByUser,
                 userApprovalTimeSeconds);
     }
 

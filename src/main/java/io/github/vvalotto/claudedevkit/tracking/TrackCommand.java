@@ -74,9 +74,10 @@ public final class TrackCommand implements Callable<Integer> {
     @Command(name = "end-phase", description = "Cierra la fase en curso.")
     void endPhase(
             @Parameters(paramLabel = "N", description = "Número de fase, de 0 a 9.") int number,
+            @Option(names = "--approved", description = "La aprobó el usuario.") boolean approved,
             @Option(names = "--us-id", paramLabel = "US", description = US_HELP) String id) {
         Tracking tracking = find(id);
-        Phase phase = tracking.endPhase(number);
+        Phase phase = tracking.endPhase(number, approved);
         store().save(tracking);
         print(
                 "✅ Fase %d completada [%s] — %s",

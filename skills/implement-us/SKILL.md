@@ -113,7 +113,8 @@ Registra tiempo **real** por fase y por tarea (el skill no maneja estimaciones).
 |---------|--------|
 | `kit track init {US_ID} "{US_TITLE}" {STORY_POINTS} {PRODUCT}` | Solo en la Fase 0, antes de `start-phase 0` |
 | `kit track start-phase N "Nombre"` | Al empezar cada fase |
-| `kit track end-phase N` | Al cerrar cada fase, después de la aprobación |
+| `kit track end-phase N --approved` | Al cerrar cada fase que el usuario respondió con **[aprobar]** |
+| `kit track end-phase N` | Al cerrar una fase que no pide aprobación |
 | `kit track start-task {ID} "Nombre" {TIPO}` | Al iniciar cada tarea de la Fase 3 |
 | `kit track end-task {ID} [archivo]` | Al terminar cada tarea de la Fase 3 |
 | `kit track status` | Estado: fase en curso y fases completadas |

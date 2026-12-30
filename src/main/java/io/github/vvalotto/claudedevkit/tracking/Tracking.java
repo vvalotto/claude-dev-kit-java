@@ -48,13 +48,13 @@ final class Tracking {
         }
     }
 
-    Phase endPhase(int number) {
+    Phase endPhase(int number, boolean approvedByUser) {
         requireOpen();
         Phase phase =
                 openPhase(number)
                         .orElseThrow(
                                 () -> new KitException("La fase " + number + " no está abierta."));
-        Phase completed = phase.complete(now());
+        Phase completed = phase.complete(now(), approvedByUser);
         replace(phase, completed);
         return completed;
     }

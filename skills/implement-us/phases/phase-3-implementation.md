@@ -206,7 +206,7 @@ Si algún ítem queda sin marcar, no cierres la fase.
 ## Paso 6 🔴 — Cerrar tracking
 
 ```bash
-.claude/kit track end-phase 3
+.claude/kit track end-phase 3 --approved
 ```
 
 Informá en una línea: `✅ Fase 3 completa: {N} tareas implementadas`. Devolvé el control al orquestador (`SKILL.md`), que decide la próxima fase.
