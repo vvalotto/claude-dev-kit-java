@@ -1,6 +1,7 @@
 package csvtool;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import io.cucumber.java.After;
@@ -45,6 +46,11 @@ public class CsvToolSteps {
         Files.writeString(carpeta.resolve(nombre), contenido + "\n");
     }
 
+    @Given("un directorio de trabajo vacío")
+    public void unDirectorioDeTrabajoVacio() {
+        // la carpeta ya se crea vacía en @Before; no hace falta nada más
+    }
+
     @When("^ejecuto:(.*)$")
     public void ejecuto(String comando) {
         CsvTool programa =
@@ -73,6 +79,11 @@ public class CsvToolSteps {
         assertEquals(esperado + "\n", texto(salida));
     }
 
+    @Then("la salida no contiene {string}")
+    public void laSalidaNoContiene(String texto) {
+        assertFalse(texto(salida).contains(texto), texto(salida));
+    }
+
     @Then("el error contiene {string}")
     public void elErrorContiene(String texto) {
         assertTrue(texto(errores).contains(texto), texto(errores));
@@ -81,6 +92,11 @@ public class CsvToolSteps {
     @Then("el archivo {string} contiene:")
     public void elArchivoContiene(String nombre, String esperado) throws IOException {
         assertEquals(esperado + "\n", Files.readString(carpeta.resolve(nombre)));
+    }
+
+    @Then("no existe el archivo {string}")
+    public void noExisteElArchivo(String nombre) {
+        assertTrue(Files.notExists(carpeta.resolve(nombre)), nombre);
     }
 
     @Then("se muestran los comandos {string} y {string}")

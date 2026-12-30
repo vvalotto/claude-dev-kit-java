@@ -3,6 +3,8 @@ package csvtool;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
+import java.util.Arrays;
+import java.util.List;
 
 /** Programa: interpreta los argumentos, delega y muestra el resultado. */
 public final class CsvTool {
@@ -11,9 +13,12 @@ public final class CsvTool {
             """
             Uso: csvtool COMANDO ARGUMENTOS
 
-              convert entrada.csv salida.json    Convierte un CSV en JSON
-              filter entrada.csv columna valor   Muestra las filas con ese valor
-              --help                             Muestra esta ayuda
+              convert entrada.csv salida.json       Convierte un CSV en JSON
+              filter entrada.csv columna valor      Muestra las filas con ese valor
+              merge origen1.csv origen2.csv... salida.csv
+                                                     Combina archivos CSV en uno solo
+              stats entrada.csv                     Resume filas, columnas y valores vacíos
+              --help                                Muestra esta ayuda
             """;
 
     private final Archivos archivos;
@@ -60,10 +65,15 @@ public final class CsvTool {
     }
 
     private int elegir(String... argumentos) {
+        if (argumentos.length >= 4 && argumentos[0].equals("merge")) {
+            combinar(argumentos);
+            return 0;
+        }
         String pedido = argumentos.length == 0 ? "" : argumentos[0] + " " + argumentos.length;
         switch (pedido) {
             case "convert 3" -> convertir(argumentos[1], argumentos[2]);
             case "filter 4" -> filtrar(argumentos[1], argumentos[2], argumentos[3]);
+            case "stats 2" -> estadisticas(argumentos[1]);
             case "--help 1" -> salida.print(AYUDA);
             default -> {
                 errores.print(AYUDA);
@@ -82,5 +92,19 @@ public final class CsvTool {
     private void filtrar(String entrada, String columna, String valor) {
         Tabla tabla = FormatoCsv.leer(archivos.leer(entrada));
         salida.print(FormatoCsv.escribir(tabla.filtrar(columna, valor)));
+    }
+
+    private void combinar(String... argumentos) {
+        List<String> nombres = Arrays.asList(argumentos).subList(1, argumentos.length - 1);
+        String destino = argumentos[argumentos.length - 1];
+        List<Tabla> tablas = nombres.stream().map(archivos::leer).map(FormatoCsv::leer).toList();
+        Tabla combinada = Combinador.combinar(nombres, tablas);
+        archivos.escribir(destino, FormatoCsv.escribir(combinada));
+        salida.println(combinada.filas().size() + " filas combinadas en " + destino);
+    }
+
+    private void estadisticas(String entrada) {
+        Tabla tabla = FormatoCsv.leer(archivos.leer(entrada));
+        salida.print(FormatoResumen.escribir(Resumen.de(tabla)));
     }
 }
