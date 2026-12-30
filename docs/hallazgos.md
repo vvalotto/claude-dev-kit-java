@@ -39,5 +39,6 @@ Historia: [combinar y resumir archivos CSV](../examples/csv-tool/docs/user-stori
 | 6 | Todas | El tracking guardaba todas las fases como aprobadas sin el usuario, aunque las había aprobado | `kit track end-phase` recibe `--approved` |
 | 7 | 8 | El README quedó sin enlace al reporte, que recién se crea en la Fase 9 | La fase agrega el enlace, porque la ruta se conoce de antemano |
 | 8 | 3 | Un número salía con coma decimal en una computadora y con punto en otra. Lo detectó un test unitario | La guía de `generic-java` pide fijar el formato con `Locale.ROOT` |
+| 9 | 9 | El reporte mostraba menos tiempo que el tracking, porque se genera antes de cerrar la Fase 9 | El reporte lo aclara y dice dónde ver el tiempo final |
 
 No quedó registrado si se pidió algún ajuste o rechazo. El recorrido con tres aprobaciones todavía no se probó en una sesión real.
