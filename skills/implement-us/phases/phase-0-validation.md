@@ -19,12 +19,12 @@ Si **no existe**, seguí con el Paso 1.
 Si **existe** (la sesión anterior se interrumpió), validalo:
 
 ```bash
-python .claude/scripts/validate-setup.py --context {US_ID}
+.claude/kit context {US_ID}
 ```
 
 - Si es válido, preguntá al usuario:
-  - **[retomar]** — conservá el contexto existente, no repitas esta fase y devolvé el control al orquestador (`skill.md`), que determina la próxima fase según el **tracking**; los artefactos solo orientan si no hay tracking o no coincide con ellos. Si el tracking muestra la Fase 0 todavía en curso, primero completá el Checklist de Salida y cerrala con el Paso 9.
-  - **[rehacer]** — empezá desde el Paso 1; el contexto se sobrescribe en el Paso 7.
+  - **[retomar]** — conservá el contexto existente, no repitas esta fase y devolvé el control al orquestador (`SKILL.md`), que determina la próxima fase según el **tracking**; los artefactos solo orientan si no hay tracking o no coincide con ellos. Si el tracking muestra la Fase 0 todavía en curso, primero completá el Checklist de Salida y cerrala con el Paso 9.
+  - **[rehacer]** — empezá desde el Paso 1; el contexto se sobrescribe en el Paso 7 y el tracking anterior se descarta en el Paso 5.
 - Si es inválido, informá qué claves faltan y empezá desde el Paso 1.
 
 Esperá una de esas dos respuestas. No asumas ninguna.
@@ -33,15 +33,15 @@ Esperá una de esas dos respuestas. No asumas ninguna.
 
 ## Paso 1 🔴 — Determinar el perfil activo
 
-1. Leé la clave `profile` de `.claude/config.json` (la genera el instalador y `/adapt-project`). Ese valor es `{PROFILE}`.
+1. Leé la clave `profile` de `.claude/config.json` (la genera `kit install`). Ese valor es `{PROFILE}`.
    - Si el archivo o la clave no existen (instalación manual), preguntá al usuario qué perfil de `.claude/skills/implement-us/customizations/` aplica y registralo en `.claude/config.json` para no volver a preguntar.
 2. Confirmá que existe `.claude/skills/implement-us/customizations/{PROFILE}.json`.
 
    > **🚫 STOP — No avances si ese archivo no existe.** Informá al usuario y esperá su indicación.
 
-3. Si existe `docs/plans/PROJECT-CONTEXT.md` (lo genera `/adapt-project`), leelo.
+3. Si existe `docs/plans/PROJECT-CONTEXT.md`, leelo.
    - **Precedencia:** lo que `PROJECT-CONTEXT.md` documenta sobre arquitectura, rutas y estructura **prevalece sobre el perfil**. Anotá qué difiere del perfil para registrarlo en el Paso 7.
-4. Determiná `{ARCHITECTURE_PATTERN}`: el definido en `PROJECT-CONTEXT.md` si lo redefine; si no, `variables.architecture_pattern.default` del perfil; y si el perfil no lo define (ej. `generic-python`), el de `.claude/skills/implement-us/config.json`.
+4. Determiná `{ARCHITECTURE_PATTERN}`: el definido en `PROJECT-CONTEXT.md` si lo redefine; si no, `variables.architecture_pattern.default` del perfil; y si el perfil no lo define, `generic`.
 
 ---
 
@@ -50,147 +50,85 @@ Esperá una de esas dos respuestas. No asumas ninguna.
 Ejecutá:
 
 ```bash
-python .claude/scripts/validate-setup.py --tools
+.claude/kit tools
 ```
 
 El comando revisa, según el perfil activo:
 
 | Qué | Por qué |
 |-----|---------|
-| Intérprete de Python en uso (avisa si no es un entorno virtual) | Evita validar contra un Python distinto del que correrá los tests |
-| `pytest`, `pytest-cov`, `pylint`, `radon` | Fases 4 a 7 |
-| Plugins de test que declara el perfil (`pytest-qt`, `pytest-asyncio`, `pytest-flask`, …) | Fases 4 a 6 |
-| `git` | Fase 7 (alcance por archivos de la US); es un aviso, no bloquea |
-| `jq` | Lectura de JSON en las Fases 3 a 9; es un aviso, no bloquea |
-| `codeguard` | Primera opción para la puerta de calidad de la Fase 7. Se detecta si el ejecutable está instalado o el proyecto configura `[tool.codeguard]`; requiere Python 3.11 o superior |
+| Java 21 o posterior | Es el mínimo del kit y de CodeGuard |
+| Maven: el *wrapper* del proyecto (`mvnw`) o el del sistema (`mvn`) | Compila y corre los tests en las Fases 3 a 9 |
+| CodeGuard (`.claude/lib/codeguard.jar`) | Fases 7 y 8. Lo instala `kit install` |
+| JUnit | Fases 3 a 7 |
+| JaCoCo, el plugin que mide la cobertura | Fases 4 y 7 |
+| Failsafe, el plugin que corre los tests de integración | Fases 5 y 7 |
+| `git` | Es un aviso, no bloquea |
 
-Interpretá el resultado:
+Si termina con **código 1**, lista lo que falta. Según el caso:
 
-- **Exit code distinto de 0:** el comando lista cada herramienta que falta con su `pip install`.
+- **No hay `pom.xml`:** el proyecto es nuevo. Proponé crearlo a partir de `.claude/templates/maven/pom.xml` y preguntá los datos entre llaves (`groupId`, `artifactId` y nombre). Agregá `target/` a `.gitignore`: ahí deja Maven lo que genera.
+- **Falta Maven:** proponé agregar el *wrapper*, que descarga la versión de Maven que usa el proyecto, así nadie tiene que instalarla. Copiá `mvnw` y `mvnw.cmd` de `.claude/templates/maven/` a la raíz, `maven-wrapper.properties` a `.mvn/wrapper/`, y dale permiso de ejecución con `chmod +x mvnw`.
+- **Falta JUnit, JaCoCo o Failsafe:** proponé agregar al `pom.xml` de la raíz solo esos bloques de `.claude/templates/maven/pom.xml`. No cambies la versión de lo que ya está.
+- **Falta Java o CodeGuard:** los instala el usuario. Para CodeGuard, tiene que volver a ejecutar `.claude/kit install`.
 
-  > **🚫 STOP — Faltan herramientas.** Mostrale la lista al usuario y esperá a que las instale. Volvé a ejecutar el comando hasta que termine sin errores.
+> **🚫 STOP — Faltan herramientas.** Mostrale al usuario qué falta y el cambio que proponés, y esperá su confirmación antes de tocar el `pom.xml` o agregar archivos. Volvé a ejecutar el comando hasta que termine sin errores.
 
-- **Línea `CODEGUARD: detectado`:** proponeselo al usuario como **primera opción** de la puerta de calidad de la Fase 7 (mide solo los archivos de la US). Si acepta, registrá `codeguard: true`; si prefiere `pylint` y `radon`, registrá `codeguard: false`. Si el comando avisó que requiere Python 3.11 o superior, decíselo antes de preguntar.
-- **Línea `CODEGUARD: no detectado`:** registrá `codeguard: false`; la Fase 7 usará `pylint` y `radon`.
-
-`pytest-bdd` no se verifica acá: se verifica en el Paso 4, una vez decidido si la HU lleva BDD.
+Cucumber no se verifica acá: se verifica en el Paso 4, una vez decidido si la HU lleva BDD.
 
 ---
 
 ## Paso 3 🔴 — Preparar el proyecto para los quality gates
 
-Los umbrales de calidad son **del proyecto** y viven en `pyproject.toml`. Las herramientas leen sus propios umbrales de ahí, de modo que el valor es el mismo en tu máquina, en CI y en este skill. El perfil solo aporta valores **sugeridos** para cuando el proyecto todavía no definió los suyos.
+Los umbrales de calidad son **del proyecto** y viven en `softwarelimpio.toml`, en la raíz. CodeGuard y el kit los leen de ahí, de modo que el valor es el mismo en tu máquina, en CI y en este skill. El perfil solo aporta valores **sugeridos** para cuando el proyecto todavía no definió los suyos.
 
 ### 3.1 Leer lo que el proyecto ya define
 
-Si no existe `pyproject.toml`, creá uno mínimo (`[tool.claude-dev-kit]` vacío) y seguí. Si existe, buscá estas claves:
+Si existe `softwarelimpio.toml`, buscá estas claves:
 
-| Umbral | Clave en `pyproject.toml` |
-|--------|---------------------------|
-| Pylint mínimo | `[tool.pylint.main]` → `fail-under` |
-| Largo de línea | `[tool.pylint.format]` → `max-line-length` |
-| Coverage mínimo | `[tool.coverage.report]` → `fail_under` |
-| CC máximo por función | `[tool.claude-dev-kit.quality-gates]` → `cc_max` |
-| MI mínimo | `[tool.claude-dev-kit.quality-gates]` → `mi_min` |
-
-Con `codeguard: true`, el pylint mínimo y la complejidad se leen de `[tool.codeguard]` (`min_pylint_score`, `max_cyclomatic_complexity`, `max_line_length`); no los dupliques en las secciones de pylint ni del kit. El coverage sí va en `[tool.coverage.report]`, porque CodeGuard no lo mide.
+| Umbral | Clave |
+|--------|-------|
+| Complejidad ciclomática máxima por método | `[codeguard]` → `max_cyclomatic_complexity` |
+| Cobertura mínima, en porcentaje de líneas y ramas | `[claude-dev-kit]` → `min_coverage` |
 
 ### 3.2 Completar lo que falta con los valores sugeridos
 
-Si falta alguna clave, obtené los valores sugeridos (config base + perfil, el perfil tiene prioridad):
+Los valores sugeridos están en `quality_gates` del perfil: `cyclomatic_complexity.max_per_function` y `coverage.min_percent`.
 
-```bash
-python - <<'PY'
-import json
-base = json.load(open(".claude/skills/implement-us/config.json"))
-perfil = json.load(open(".claude/skills/implement-us/customizations/{PROFILE}.json"))
-qg = dict(base.get("quality_gates", {})); qg.update(perfil.get("quality_gates", {}))
-print("pylint_min   =", qg["pylint"]["min_score"])
-print("cc_max       =", qg["cyclomatic_complexity"]["max_per_function"])
-print("mi_min       =", qg.get("maintainability_index", {}).get("min_score", "N/A"))
-print("coverage_min =", qg["coverage"]["min_percent"])
-print("pylint_disable =", qg["pylint"].get("disable_checks", []))
-PY
-```
-
-Presentale al usuario **solo los valores que faltan**, junto con `max-line-length = 120` como valor sugerido, y pedile que los confirme o los ajuste. Esperá su respuesta. Después escribí en `pyproject.toml` únicamente las claves que faltaban, sin pisar las que ya estaban.
-
-Con `codeguard: true`:
+Presentale al usuario **solo los valores que faltan** y pedile que los confirme o los ajuste. Esperá su respuesta. Después escribí en `softwarelimpio.toml` (creálo si no existe) únicamente las claves que faltaban, sin pisar las que ya estaban:
 
 ```toml
-[tool.codeguard]
-min_pylint_score = {pylint_min}
+[codeguard]
 max_cyclomatic_complexity = {cc_max}
-max_line_length = 120
 
-[tool.coverage.report]
-fail_under = {coverage_min}
+[claude-dev-kit]
+min_coverage = {coverage_min}
 ```
 
-Con `codeguard: false`:
+> No desactives la verificación `javadoc` de CodeGuard: la Fase 8 la usa.
 
-```toml
-[tool.pylint.main]
-fail-under = {pylint_min}
+Esta decisión se toma **una sola vez por proyecto**: en las US siguientes los umbrales ya están y no se vuelven a preguntar.
 
-[tool.pylint.format]
-max-line-length = 120
+### 3.3 Comprobar la división en módulos
 
-[tool.coverage.report]
-fail_under = {coverage_min}
+Un módulo es una parte del proyecto con su propia carpeta y su propio `pom.xml`. El `pom.xml` de la raíz los lista en `<modules>`; si no tiene esa sección, el proyecto tiene uno solo.
 
-[tool.claude-dev-kit.quality-gates]
-cc_max = {cc_max}
-mi_min = {mi_min}   # omitir si ningún nivel define maintainability_index
-```
+Leé `module_layout` en `.claude/config.json`:
 
-Si el perfil sugiere `pylint_disable` (por ejemplo `too-few-public-methods`), mostralo junto con los demás valores. Con la confirmación del usuario, escribí también (con o sin CodeGuard, porque CodeGuard ejecuta pylint con la configuración del proyecto) solo los mensajes que el proyecto todavía no desactiva:
+- **No está:** el perfil no define divisiones. Vale la que muestran los `pom.xml`. Seguí.
+- **Está:** buscá esa opción en `module_layouts.options` del perfil y compará los módulos que describe con los del `pom.xml`. Un proyecto recién empezado puede no tener todavía todos los módulos; eso no es una diferencia.
 
-```toml
-[tool.pylint.messages_control]
-disable = ["{mensaje_1}", "{mensaje_2}"]
-```
+> **🚫 STOP — Si los módulos existentes siguen otra división**, mostrale la diferencia al usuario. Se corrige la configuración (`.claude/kit install --modules {division}`) o se reorganiza el código, que es una tarea aparte. No sigas con las dos versiones en desacuerdo.
 
-> No desactives los mensajes de docstring faltante (`C0114`, `C0115`, `C0116`): el gate de Pylint debe medir también eso, y la Fase 8 pide docstrings.
+### 3.4 Comprobar los nombres de los tests
 
-Esta decisión se toma **una sola vez por proyecto**: en las US siguientes los umbrales ya están en `pyproject.toml` y no se vuelven a preguntar.
-
-### 3.3 Configurar pytest
-
-Asegurate de que `pyproject.toml` tenga (`branch = true` porque la Fase 4 mide cobertura de ramas):
-
-```toml
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-markers = [
-  "unit: tests unitarios",
-  "integration: tests de integración",
-  "bdd: escenarios BDD",
-]
-
-[tool.coverage.run]
-branch = true
-```
-
-Registrá además los marcadores que declara el perfil (`test_framework_config.markers` de `.claude/skills/implement-us/customizations/{PROFILE}.json`, en formato `"nombre: descripción"`), agregando solo los que falten en `markers`. **No agregues `--strict-markers`**: un proyecto con marcadores propios dejaría de correr.
-
-> `testpaths = ["tests"]` es intencional: abarca los tests unitarios, de integración y los `step_defs/` BDD (Fases 4 a 7). No lo restrinjas a un subdirectorio o quedarían afuera los tests BDD.
-
-### 3.4 Detectar configuración que pisa a `pyproject.toml`
+El kit decide qué test corre en cada fase por el final del nombre de su clase: `*Test` (unitarios), `*IT` (integración) y `*BddTest` (escenarios). Buscá clases de test con otro final:
 
 ```bash
-ls .pylintrc pytest.ini tox.ini 2>/dev/null
+find . -path "*/src/test/java/*" -not -path "*/target/*" \( -name "Test*.java" -o -name "*Tests.java" -o -name "*TestCase.java" \)
 ```
 
-Si existe `.pylintrc`, pylint lo usa **y descarta** la sección de `pyproject.toml`. Si existe `pytest.ini`, pytest hace lo mismo. Si aparece alguno, avisale al usuario qué configuración quedaría ignorada y ofrecele migrar sus valores a `pyproject.toml`. **No borres ningún archivo** sin su confirmación.
-
-### 3.5 Directorios de tests
-
-```bash
-mkdir -p tests/unit tests/integration
-```
-
-Si falta `tests/conftest.py` y el perfil define `test_framework_config.required_fixtures`, avisale al usuario: esos fixtures los crea la Fase 4. No lo crees acá.
+Si aparece alguna, avisale al usuario que las fases **no la van a ejecutar** y ofrecele cambiarle el nombre. No renombres nada sin su confirmación.
 
 ---
 
@@ -198,10 +136,10 @@ Si falta `tests/conftest.py` y el perfil define `test_framework_config.required_
 
 ### 4.1 Fuente de la HU
 
-Buscá la fuente guardada del proyecto en `pyproject.toml`:
+Buscá la fuente guardada del proyecto en `softwarelimpio.toml`:
 
 ```toml
-[tool.claude-dev-kit.sources]
+[claude-dev-kit.sources]
 hu = "docs/user-stories/{US_ID}.md"   # ruta o patrón local, o: "github-issues", "jira"
 ```
 
@@ -267,11 +205,10 @@ Esperá una de esas respuestas. Si el usuario escribe otra cosa (una pregunta, u
 ### 4.5 Si BDD aplica
 
 ```bash
-python .claude/scripts/validate-setup.py --tools --bdd
-mkdir -p tests/features tests/step_defs
+.claude/kit tools --bdd
 ```
 
-Si el primer comando falla, aplicá el mismo 🚫 STOP del Paso 2.
+Si falta Cucumber, aplicá el mismo 🚫 STOP del Paso 2: los bloques están en `.claude/templates/maven/pom.xml`, marcados «Solo con BDD». Son cuatro: la BOM y tres dependencias.
 
 ---
 
@@ -280,9 +217,11 @@ Si el primer comando falla, aplicá el mismo 🚫 STOP del Paso 2.
 Recién ahora están disponibles el título y los puntos de la HU. `{PRODUCT}` es el valor de `--producto` o, si no se indicó, el default `main`.
 
 ```bash
-python .claude/tracking/tracker_cli.py init {US_ID} "{US_TITLE}" {STORY_POINTS} {PRODUCT}
-python .claude/tracking/tracker_cli.py start-phase 0 "Validación de Contexto"
+.claude/kit track init {US_ID} "{US_TITLE}" {STORY_POINTS} {PRODUCT}
+.claude/kit track start-phase 0 "Validación de Contexto"
 ```
+
+Si la US ya tiene tracking y el usuario eligió **[rehacer]**, agregá `--replace` a `init`: descarta el tiempo medido antes. Si `init` avisa que ya existe tracking y nadie eligió rehacer, no uses `--replace`: informá y preguntá.
 
 > Los pasos 1 a 4 quedan fuera del tracking: son verificaciones y una confirmación del usuario.
 
@@ -292,11 +231,11 @@ python .claude/tracking/tracker_cli.py start-phase 0 "Validación de Contexto"
 
 El objetivo es comprobar que el perfil activo describe la arquitectura real del proyecto.
 
-1. **Ubicá la documentación de arquitectura.** Buscá primero la fuente guardada en `pyproject.toml` (`[tool.claude-dev-kit.sources]` → `architecture`). Si no hay, buscá en este orden: `docs/architecture*.md`, `ARCHITECTURE.md`, la sección de arquitectura del `README.md`. Si no encontrás ninguna, preguntale una vez al usuario si existe y dónde, y guardá la respuesta; si no está documentada, guardá `none`.
-2. **Compará** el `{ARCHITECTURE_PATTERN}` del Paso 1 con esa documentación y con la estructura de carpetas real (por ejemplo, si existen las rutas base que define `component_structure` del perfil).
+1. **Ubicá la documentación de arquitectura.** Buscá primero la fuente guardada en `softwarelimpio.toml` (`[claude-dev-kit.sources]` → `architecture`). Si no hay, buscá en este orden: `docs/architecture*.md`, `ARCHITECTURE.md`, la sección de arquitectura del `README.md`. Si no encontrás ninguna, preguntale una vez al usuario si existe y dónde, y guardá la respuesta; si no está documentada, guardá `none`.
+2. **Compará** el `{ARCHITECTURE_PATTERN}` del Paso 1 con esa documentación y con la estructura real: módulos, paquetes y las rutas base que define `component_structure` del perfil.
 3. Registrá el resultado en `architecture_match`:
    - `true` — coinciden.
-   - `false` — hay una discrepancia. **Avisale al usuario en una línea**, indicando qué difiere, y sugerile ejecutar `/adapt-project`. **No frenes la ejecución.**
+   - `false` — hay una discrepancia. **Avisale al usuario en una línea**, indicando qué difiere, y sugerile documentarla en `docs/plans/PROJECT-CONTEXT.md`. **No frenes la ejecución.**
    - `unknown` — no hay documentación ni código con qué comparar (proyecto nuevo).
 
 ---
@@ -321,7 +260,6 @@ architecture_pattern: "{ARCHITECTURE_PATTERN}"
 architecture_doc: "{ruta | none}"
 architecture_match: {true | false | unknown}
 project_context: {true | false}
-codeguard: {true | false}
 ---
 
 # Contexto de Ejecución — {US_ID}
@@ -335,7 +273,7 @@ codeguard: {true | false}
 Reglas:
 
 - `phases` es la lista **final** de fases a ejecutar. Sin BDD se omiten la 1 y la 6: `[0, 2, 3, 4, 5, 7, 8, 9]`.
-- El contexto **no guarda umbrales**: las fases los leen de `pyproject.toml`, que es la única fuente.
+- El contexto **no guarda umbrales**: las fases los leen de `softwarelimpio.toml`, que es la única fuente.
 - Las rutas de los artefactos no se copian acá: se leen de `.claude/skills/implement-us/artifacts.md`, que es la fuente de verdad.
 
 ---
@@ -343,7 +281,7 @@ Reglas:
 ## Paso 8 🔴 — Validar el archivo de contexto
 
 ```bash
-python .claude/scripts/validate-setup.py --context {US_ID}
+.claude/kit context {US_ID}
 ```
 
 El comando verifica que estén todas las claves, que los valores tengan el tipo esperado y que `profile` apunte a un perfil existente. Si falla, indica qué clave falta o es inválida: corregila en `docs/plans/{US_ID}-context.md` y volvé a ejecutarlo **una vez**. Si sigue fallando, informá al usuario y no continúes.
@@ -354,19 +292,19 @@ El comando verifica que estén todas las claves, que los valores tengan el tipo 
 
 Antes de avanzar, confirmá que:
 - [ ] El perfil activo fue determinado y `customizations/{PROFILE}.json` existe
-- [ ] `validate-setup.py --tools` terminó sin errores
-- [ ] Los umbrales están definidos en `pyproject.toml`, confirmados por el usuario
-- [ ] No quedó configuración (`.pylintrc`, `pytest.ini`) pisando a `pyproject.toml` sin que el usuario lo haya visto
+- [ ] `kit tools` terminó sin errores
+- [ ] Los umbrales están definidos en `softwarelimpio.toml`, confirmados por el usuario
+- [ ] La división en módulos configurada coincide con los `pom.xml`
 - [ ] La HU fue leída, tiene criterios de aceptación y `us_file` existe en disco
 - [ ] El usuario confirmó explícitamente la decisión de BDD
-- [ ] `validate-setup.py --context {US_ID}` terminó sin errores (Paso 8)
+- [ ] `kit context {US_ID}` terminó sin errores (Paso 8)
 
 ---
 
 ## Paso 9 🔴 — Cerrar tracking
 
 ```bash
-python .claude/tracking/tracker_cli.py end-phase 0
+.claude/kit track end-phase 0
 ```
 
 ---

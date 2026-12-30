@@ -6,19 +6,20 @@
 
 **Principios**
 
-- Se mide **solo lo que esta US creó o modificó**: los archivos `.py` de producción que lista el plan. No se mide el árbol completo ni se calcula el alcance con `git diff`.
-- **Primera opción: CodeGuard.** Si `docs/plans/{US_ID}-context.md` dice `codeguard: true` y el ejecutable está disponible, el análisis estático lo hace CodeGuard. Si no, se usan `pylint` y `radon` con los umbrales del proyecto. La cobertura se mide siempre con `pytest-cov`, porque CodeGuard no la mide.
-- Los umbrales son **del proyecto**, en `pyproject.toml` (los dejó la Fase 0). Esta fase no los cambia ni los relaja.
-- Un script ejecuta las herramientas, compara y escribe el informe. El agente **no calcula ni escribe el JSON a mano**.
+- Se mide **solo lo que esta US creó o modificó**: los archivos `.java` de producción que lista el plan. No se mide el proyecto completo ni se calcula el alcance con `git diff`.
+- El análisis estático lo hace **CodeGuard**, de Software Limpio para Java. La cobertura la mide **JaCoCo** con todos los tests del proyecto, porque CodeGuard no la mide.
+- **DesignReviewer no se ejecuta acá.** Corre al final de cada iteración, y ArchitectAnalyst al cerrar el sprint: comparan clases entre sí y necesitan el código completo.
+- Los umbrales son **del proyecto**, en `softwarelimpio.toml` (los dejó la Fase 0). Esta fase no los cambia ni los relaja.
+- Un comando ejecuta las herramientas, compara y escribe el informe. El agente **no calcula ni escribe el JSON a mano**.
 
 ---
 
 ## Paso 1 🔴 — Verificar precondiciones
 
 ```bash
-python .claude/scripts/validate-setup.py --context {US_ID}
-python .claude/scripts/validate-setup.py --plan {US_ID} --criteria {M} --complete
-pytest -q
+.claude/kit context {US_ID}
+.claude/kit plan {US_ID} --criteria {M} --complete
+.claude/kit test all
 ```
 
 `{M}` es la cantidad de criterios de aceptación de la HU. Si alguno falla, **no avances**: volvé a la fase que corresponda (plan incompleto → Fase 3; tests rojos → la fase del test que falla).
@@ -28,7 +29,7 @@ pytest -q
 ## Paso 2 🔴 — Iniciar tracking
 
 ```bash
-python .claude/tracking/tracker_cli.py start-phase 7 "Quality Gates"
+.claude/kit track start-phase 7 "Quality Gates"
 ```
 
 ---
@@ -36,31 +37,32 @@ python .claude/tracking/tracker_cli.py start-phase 7 "Quality Gates"
 ## Paso 3 — Ejecutar la puerta de calidad
 
 ```bash
-python .claude/scripts/validate-setup.py --quality {US_ID}
+.claude/kit quality {US_ID}
 ```
 
-El script:
+El comando:
 
-1. toma los archivos `.py` de producción del plan (excluye `tests/`);
-2. elige la herramienta: **CodeGuard** si `codeguard: true` y está instalado; si el contexto lo pide y no está instalado, avisa y usa `pylint` y `radon`, dejando el motivo en `fallback` del informe;
-3. lee los umbrales de `pyproject.toml` (ver tabla) y falla si falta alguno;
-4. mide la cobertura (líneas y ramas) **solo de esos archivos**;
+1. toma los archivos `.java` de producción del plan (los de `src/main/java`, de cualquier módulo);
+2. los analiza con CodeGuard;
+3. corre todos los tests y mide la cobertura (líneas y ramas) **solo de esos archivos**, aunque los ejecuten tests de otro módulo;
+4. compara con los umbrales de `softwarelimpio.toml` y falla si falta la cobertura mínima;
 5. escribe `quality/reports/{US_ID}-quality.json` con `estado` calculado y termina con código 1 si es `RECHAZADO`.
 
-| Umbral | Con CodeGuard | Con `pylint` y `radon` |
-|--------|---------------|------------------------|
-| Nota mínima de pylint | `[tool.codeguard]` → `min_pylint_score` | `[tool.pylint.main]` → `fail-under` |
-| CC máxima por función | `[tool.codeguard]` → `max_cyclomatic_complexity` | `[tool.claude-dev-kit.quality-gates]` → `cc_max` |
-| MI mínimo (opcional) | no se usa | `[tool.claude-dev-kit.quality-gates]` → `mi_min` |
-| Cobertura mínima | `[tool.coverage.report]` → `fail_under` | `[tool.coverage.report]` → `fail_under` |
+| Umbral | Clave en `softwarelimpio.toml` |
+|--------|--------------------------------|
+| Complejidad ciclomática máxima por método | `[codeguard]` → `max_cyclomatic_complexity` |
+| Cobertura mínima | `[claude-dev-kit]` → `min_coverage` |
 
-**Qué bloquea con CodeGuard:** CodeGuard siempre termina con código 0 y su severidad `error` suele indicar una herramienta que no está instalada, así que el script decide por el JSON:
+**Qué rechaza:**
 
-- bloquean los hallazgos `warning` o `error` de los checks **Pylint** (nota bajo el mínimo), **Complexity** (función sobre el máximo) y **Security**, y todo hallazgo de seguridad que mencione un secreto fijo (`hardcoded`), aunque CodeGuard lo marque `info`;
-- si uno de esos tres checks no pudo ejecutarse (herramienta faltante u omitido), también bloquea: no se aprueba lo que no se midió;
-- el resto (PEP8, docstrings, imports sin usar, código muerto, ortografía, tipos) no bloquea: queda en `advertencias` y se muestra en el Paso 5. Un check no bloqueante que no se ejecutó (por ejemplo `vulture` o `codespell` sin instalar) también queda como advertencia.
+- un hallazgo de `security` o de `complexity`, de cualquier gravedad;
+- un hallazgo de gravedad `error` de cualquier otra verificación;
+- una cobertura menor que la mínima, o un archivo del plan excluido de JaCoCo;
+- lo que no se midió: CodeGuard no analizó todos los archivos, o no ejecutó `security` o `complexity`.
 
-Si el script termina con código 0, andá al Paso 5.
+El resto (estilo, Javadoc, imports sin uso, código muerto) no rechaza: queda en `advertencias` y se muestra en el Paso 5.
+
+Si el comando termina con código 0, andá al Paso 5.
 
 ---
 
@@ -70,18 +72,18 @@ Leé `hallazgos` en `quality/reports/{US_ID}-quality.json` y decidí según la m
 
 | Métrica en falla | Origen | Vuelve a |
 |------------------|--------|----------|
-| `pylint`, `cc`, `mi`, `codeguard` | La forma del código | **Fase 3**: reabrí la tarea del componente (`- [ ] T{n}`) y corregilo ahí |
+| `codeguard`, `cc` | La forma del código | **Fase 3**: reabrí la tarea del componente (`- [ ] T{n}`) y corregilo ahí |
 | `cobertura` | Faltan casos de caja blanca | **Fase 4**: los casos que cubren cada rama (una CC alta implica más casos mínimos) |
 
-Una CC alta se corrige **partiendo la función**, no subiendo el umbral. Después de corregir, volvé a ejecutar el Paso 1 y el Paso 3.
+Una complejidad alta se corrige **partiendo el método**, no subiendo el umbral. Después de corregir, volvé a ejecutar el Paso 1 y el Paso 3.
 
-**Nunca** edites `pyproject.toml` para que pase la puerta. Si el usuario decide que una métrica no aplica a un componente (por ejemplo, código heredado que no se toca), es una **excepción**: solo vale con sus palabras `[aceptar excepción {métrica}: {motivo}]`, y se registra volviendo a ejecutar con:
+**Nunca** edites `softwarelimpio.toml`, excluyas archivos de JaCoCo ni agregues `// NOPMD` para que pase la puerta. Si el usuario decide que una métrica no aplica a un componente (por ejemplo, código heredado que no se toca), es una **excepción**: solo vale con sus palabras `[aceptar excepción {métrica}: {motivo}]`, y se registra volviendo a ejecutar con:
 
 ```bash
-python .claude/scripts/validate-setup.py --quality {US_ID} --accept {métrica}="{motivo}"
+.claude/kit quality {US_ID} --accept {métrica}="{motivo}"
 ```
 
-`{métrica}` es una de `pylint`, `cc`, `mi`, `cobertura`, `codeguard`. La excepción cubre únicamente esa métrica y queda en `excepciones` y `observaciones` del informe. No propongas excepciones por tu cuenta: primero intentá corregir.
+`{métrica}` es una de `codeguard`, `cc`, `cobertura`. La excepción cubre únicamente esa métrica y queda en `excepciones` y `observaciones` del informe. No propongas excepciones por tu cuenta: primero intentá corregir.
 
 Si tras 2 intentos de corrección sigue rechazado, informá al usuario antes de continuar.
 
@@ -91,7 +93,6 @@ Si tras 2 intentos de corrección sigue rechazado, informá al usuario antes de 
 
 Presentá al usuario, tomándolo del informe (no de memoria):
 
-- la herramienta usada (`herramienta`) y, si hay, el `fallback`;
 - una tabla `métrica → valor → umbral → estado`;
 - las `advertencias` que no bloquean;
 - las `excepciones` aceptadas, si las hay.
@@ -108,9 +109,9 @@ Cualquier otra respuesta no se interpreta: preguntá cuál de las tres opciones 
 
 ## ✅ Checklist de Salida
 
-- [ ] `validate-setup.py --quality {US_ID}` terminó con `estado: APROBADO`.
+- [ ] `kit quality {US_ID}` terminó con `estado: APROBADO`.
 - [ ] El informe `quality/reports/{US_ID}-quality.json` existe y no fue editado a mano.
-- [ ] `pyproject.toml` no fue modificado para que pase la puerta.
+- [ ] `softwarelimpio.toml` y las exclusiones de JaCoCo no fueron modificados para que pase la puerta.
 - [ ] Toda excepción fue pedida por el usuario con `[aceptar excepción …]` y figura en el informe.
 - [ ] El usuario respondió **[aprobar]**.
 
@@ -121,10 +122,10 @@ Si algún ítem queda sin marcar, no cierres la fase.
 ## Paso 6 🔴 — Cerrar tracking
 
 ```bash
-python .claude/tracking/tracker_cli.py end-phase 7
+.claude/kit track end-phase 7
 ```
 
-Informá en una línea: `✅ Fase 7 completa: {herramienta}, {N} archivos, cobertura {X}%`. Devolvé el control al orquestador (`skill.md`), que decide la próxima fase.
+Informá en una línea: `✅ Fase 7 completa: {N} archivos, complejidad máxima {CC}, cobertura {X}%`. Devolvé el control al orquestador (`SKILL.md`), que decide la próxima fase.
 
 ---
 

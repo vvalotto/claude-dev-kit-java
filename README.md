@@ -2,14 +2,17 @@
 
 Framework para desarrollo asistido con Claude Code en proyectos Java: lleva una historia de usuario de punta a punta, con BDD, tests y control de calidad. Es la versión Java de [claude-dev-kit](https://github.com/vvalotto/claude-dev-kit).
 
-> **Estado:** en construcción, hito 1 de 6. Todavía no se puede usar en un proyecto. La primera versión utilizable será la v0.1.
+> **Estado:** en construcción, hito 2 de 6. Ya se puede instalar en un proyecto, pero todavía no se completó una historia real de punta a punta. Eso es la v0.1.
 
 ## Qué hay hoy
 
 | Carpeta | Contenido |
 | --- | --- |
-| `src/` | Programa `kit`, que va a instalar, medir y verificar. Por ahora mide el tiempo de cada historia, verifica su contexto, sus escenarios y su plan, corre los tests con Maven, controla la calidad y la documentación, y genera el reporte final. El instalador ya está, pero falta el primer perfil (hito 2) |
-| `skills/`, `templates/` | Copias del kit base, sin adaptar a Java. Ver [UPSTREAM.md](UPSTREAM.md) |
+| `src/` | Programa `kit`: instala, mide el tiempo, corre los tests con Maven, verifica cada fase y genera el reporte final |
+| `skills/implement-us/` | Las diez fases, el perfil `generic-java` y su guía de diseño |
+| `skills/track-*` | Pausar, reanudar y ver el tiempo de cada historia |
+| `skills/adapt-project/` | Copia del kit base, sin adaptar. No se instala. Ver [UPSTREAM.md](UPSTREAM.md) |
+| `templates/` | Plantillas de escenarios, tests, plan, reporte y `pom.xml` |
 | `docs/decisiones/` | [Registro de decisiones](docs/decisiones/README.md) |
 
 ## Cómo compilar
@@ -20,6 +23,16 @@ Hace falta Java 21 o posterior. Maven se descarga solo.
 ./mvnw verify
 java -jar target/kit.jar --help
 ```
+
+## Cómo probarlo en un proyecto
+
+Desde la raíz del proyecto, con la ruta donde compilaste el kit:
+
+```bash
+java -jar ruta/a/claude-dev-kit-java/target/kit.jar install
+```
+
+Después, en Claude Code: `/implement-us US-001`. La Fase 0 revisa el `pom.xml` y propone lo que falte.
 
 ## Hitos
 

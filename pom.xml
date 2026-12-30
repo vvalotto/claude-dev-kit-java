@@ -62,11 +62,31 @@
       <!-- Lo que instala el kit en un proyecto. -->
       <resource>
         <directory>${project.basedir}/skills</directory>
+        <excludes>
+          <!-- Todavía no está adaptado a Java (hito 5). -->
+          <exclude>adapt-project/**</exclude>
+        </excludes>
         <targetPath>kit/skills</targetPath>
       </resource>
       <resource>
         <directory>${project.basedir}/templates</directory>
         <targetPath>kit/templates</targetPath>
+      </resource>
+      <!-- Maven Wrapper, para los proyectos que no lo tienen. -->
+      <resource>
+        <directory>${project.basedir}</directory>
+        <includes>
+          <include>mvnw</include>
+          <include>mvnw.cmd</include>
+        </includes>
+        <targetPath>kit/templates/maven</targetPath>
+      </resource>
+      <resource>
+        <directory>${project.basedir}/.mvn/wrapper</directory>
+        <includes>
+          <include>maven-wrapper.properties</include>
+        </includes>
+        <targetPath>kit/templates/maven</targetPath>
       </resource>
     </resources>
     <plugins>

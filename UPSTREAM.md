@@ -2,24 +2,25 @@
 
 El método viene de [claude-dev-kit](https://github.com/vvalotto/claude-dev-kit), v2.0.0, commit `7a18c623`.
 
-Las piezas importadas son **copias sin adaptar**: todavía llaman a Python y a `pytest`, y no se pueden usar en un proyecto Java.
+`skills/adapt-project/` es todavía una **copia sin adaptar**: llama a Python y no se incluye en `kit.jar`.
 
 | Pieza | Estado | Se adapta en |
 | --- | --- | --- |
-| `skills/implement-us/` (`skill.md`, `artifacts.md`, `conventions.md`, `phases/`) | Copia sin adaptar | Hito 2 |
-| `skills/track-*` | Copia sin adaptar | Hito 2 |
+| `skills/implement-us/` (`SKILL.md`, `artifacts.md`, `conventions.md`, `phases/`) | Adaptado | Hecho |
+| `skills/track-*` | Reescritos sobre `kit track` | Hecho |
 | `skills/adapt-project/` | Copia sin adaptar | Hito 5 |
-| `templates/bdd/scenario.feature`, `templates/planning/`, `templates/reporting/` | Copia sin adaptar | Hito 2 |
+| `templates/bdd/scenario.feature`, `templates/planning/`, `templates/reporting/` | Adaptados | Hecho |
 | `tracking/` | Portada a `kit track` | Hecho |
 | `scripts/validate-setup.py`: `--context`, `--feature`, `--plan`, `--bdd-results`, `--profile` | Portados a `kit context`, `feature`, `plan`, `bdd-results` y `profile` | Hecho |
 | `scripts/validate-setup.py`: `--tools` | Rehecho como `kit tools` | Hecho |
-| Llamadas a `pytest` de las fases | Rehechas como `kit test unit`, `integration`, `bdd` y `all`; las fases se adaptan después | Hecho |
+| Llamadas a `pytest` de las fases | Rehechas como `kit test unit`, `integration`, `bdd` y `all`; la cobertura de la Fase 4, como `kit coverage` | Hecho |
 | `scripts/validate-setup.py`: `--edges` | Rehecho como `kit edges` | Hecho |
 | `scripts/validate-setup.py`: `--quality` | Rehecho como `kit quality` | Hecho |
 | `scripts/validate-setup.py`: `--docs`, `--report` | Rehechos como `kit docs` y `kit report` | Hecho |
 | `install/` | Rehecho como `kit install` | Hecho |
 | `scripts/validate-setup.py`: verificación de la instalación | No se porta: `kit install` copia todo o nada | — |
-| Perfiles, guías, templates de tests y ejemplos | No se copian; se escriben para Java | Hitos 2 a 5 |
+| Perfil y guía `generic-java`; plantillas de tests, de Cucumber y de `pom.xml` | Escritos para Java | Hecho |
+| Otros perfiles, sus guías y ejemplos | No se copian; se escriben para Java | Hitos 3 a 5 |
 
 ## Qué cambia en `kit track`
 
@@ -61,6 +62,23 @@ Lee los archivos de tracking de claude-dev-kit y guarda los mismos campos. Se co
 | `kit install` | Al actualizar conserva el tracking, los perfiles y skills propios, y las claves propias de `config.json`. Si alguien modificó un archivo del kit, no cambia nada salvo con `--force` |
 | `kit install` | Crea el lanzador `.claude/kit`, que fija UTF-8. Es el que van a usar los skills |
 | `kit install` | Todavía no escribe las capas en `CLAUDE.md`: se agrega con el perfil hexagonal |
+
+## Qué cambia en los skills
+
+| Pieza | Diferencia con claude-dev-kit |
+| --- | --- |
+| Todos | El archivo es `SKILL.md`, con encabezado. Solo se invocan a mano: Claude no los inicia por su cuenta |
+| Todos | El encabezado autoriza los comandos `.claude/kit`, así Claude Code no pide permiso en cada paso |
+| Perfiles | Cada perfil está completo: no hay un `config.json` base del que tomar lo que falta |
+| Fase 0 | Los umbrales y las fuentes del proyecto van en `softwarelimpio.toml`. Comprueba también la división en módulos y los nombres de los tests |
+| Fase 0 | Si faltan Maven, JUnit, JaCoCo o Failsafe, propone agregarlos desde una plantilla |
+| Fase 2 | El plan ubica cada archivo en su módulo |
+| Fase 3 | El rojo se distingue de un error de compilación. Al cerrar cada tarea corre toda la suite unitaria |
+| Fase 4 | `kit coverage` muestra las líneas y ramas sin ejercer. Los archivos que solo se integran se excluyen con `--skip` |
+| Fase 5 | Una dependencia hacia una clase que solo guarda datos se justifica con `n/a` |
+| Fase 6 | Hay una sola clase por módulo que ejecuta todos los `.feature` |
+| Fase 7 | Solo CodeGuard y JaCoCo; DesignReviewer queda para el final de la iteración |
+| Fases 8 y 9 | `kit quality --check` comprueba que la calidad esté aprobada |
 
 ## Cómo revisar qué cambió en el origen
 

@@ -36,6 +36,15 @@ public record MavenRun(int exitCode, String output) {
         }
     }
 
+    /**
+     * Informa cómo correr solo los tests unitarios de todo el proyecto.
+     *
+     * @return argumentos de Maven
+     */
+    public static List<String> unitTests() {
+        return Suite.UNIT.arguments("", List.of());
+    }
+
     static MavenRun execute(MavenProject project, List<String> arguments) {
         List<String> command =
                 new ArrayList<>(
