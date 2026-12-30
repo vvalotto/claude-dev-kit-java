@@ -22,7 +22,12 @@ public final class ToolsCommand implements Callable<Integer> {
     private static final int MIN_JAVA = 21;
     private static final String CODEGUARD = ".claude/lib/codeguard.jar";
     private static final List<String> JUNIT =
-            List.of("junit-jupiter", "junit-jupiter-api", "spring-boot-starter-test");
+            List.of(
+                    "junit-jupiter",
+                    "junit-jupiter-api",
+                    "spring-boot-starter-test",
+                    "spring-boot-starter-webmvc-test",
+                    "spring-boot-starter-data-jpa-test");
 
     @ParentCommand private KitCommand kit;
     @Spec private CommandSpec spec;

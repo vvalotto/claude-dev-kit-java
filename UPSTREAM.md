@@ -22,7 +22,8 @@ El método viene de [claude-dev-kit](https://github.com/vvalotto/claude-dev-kit)
 | Perfil y guía `generic-java`; plantillas de tests, de Cucumber y de `pom.xml` | Escritos para Java | Hecho |
 | `examples/csv-tool` | Rehecho en Java, con la misma idea | Hecho |
 | Perfil y guía `hexagonal-ddd-bc` | Reescritos para Java ([0008](docs/decisiones/0008-perfil-hexagonal.md)) | Hecho |
-| Otros perfiles, sus guías y ejemplos | No se copian; se escriben para Java | Hitos 4 y 5 |
+| Perfil y guía `flask-rest`, y `examples/code/flask-contacts-api` | Reemplazados por `spring-rest` y `examples/contactos-spring` ([0009](docs/decisiones/0009-perfil-spring-rest.md)) | Hecho |
+| Otros perfiles, sus guías y ejemplos | No se copian; se escriben para Java | Hito 5 |
 
 ## Qué cambia en `kit track`
 

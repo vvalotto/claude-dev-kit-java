@@ -1,0 +1,10 @@
+target/
+
+# Lo instala `kit install`: acá no se sube, para no repetir el kit dentro de su propio repositorio.
+.claude/kit
+.claude/lib/
+.claude/skills/
+.claude/templates/
+
+# La base de datos local.
+datos/
