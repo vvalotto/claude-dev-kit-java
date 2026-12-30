@@ -6,6 +6,8 @@ Herramienta de línea de comandos para archivos CSV. Usa solo la biblioteca est�
 | --- | --- |
 | `convert entrada.csv salida.json` | Convierte un CSV en una lista de objetos JSON |
 | `filter entrada.csv columna valor` | Muestra las filas donde la columna tiene ese valor exacto |
+| `merge origen1.csv origen2.csv... salida.csv` | Combina dos o más archivos CSV en uno solo, en el orden indicado |
+| `stats entrada.csv` | Muestra la cantidad de filas, columnas y valores vacíos, y el promedio, mínimo y máximo de cada columna numérica |
 | `--help` | Muestra la ayuda |
 
 Termina con código 0 si salió bien y 1 si hubo un error. Los archivos están en UTF-8.
@@ -21,21 +23,21 @@ java -jar target/csv-tool-0.1.0-SNAPSHOT.jar --help
 
 ## Cómo se hizo
 
-Es el ejemplo de [claude-dev-kit-java](../../README.md): la historia [US-001](docs/user-stories/US-001.md) pasó por las diez fases de `/implement-us`. Los artefactos quedaron en el repositorio:
+Es el ejemplo de [claude-dev-kit-java](../../README.md): las historias [US-001](docs/user-stories/US-001.md) y [US-002](docs/user-stories/US-002.md) pasaron por las diez fases de `/implement-us`. Los artefactos quedaron en el repositorio:
 
 | Fase | Artefacto |
 | --- | --- |
-| 0 y 2 | [Contexto](docs/plans/US-001-context.md) y [plan](docs/plans/US-001-plan.md) |
-| 1 y 6 | [Escenarios](src/test/resources/features/US-001-filtrar-y-convertir-archivos-csv.feature) |
-| 3 a 5 | [Diseño de los tests](docs/plans/US-001-test-design.md) |
-| 7 | [Informe de calidad](quality/reports/US-001-quality.json) |
-| 9 | [Reporte final](docs/reports/US-001-report.md) |
+| 0 y 2 | Contexto ([US-001](docs/plans/US-001-context.md), [US-002](docs/plans/US-002-context.md)) y plan ([US-001](docs/plans/US-001-plan.md), [US-002](docs/plans/US-002-plan.md)) |
+| 1 y 6 | Escenarios ([US-001](src/test/resources/features/US-001-filtrar-y-convertir-archivos-csv.feature), [US-002](src/test/resources/features/US-002-combinar-y-resumir-archivos-csv.feature)) |
+| 3 a 5 | Diseño de los tests ([US-001](docs/plans/US-001-test-design.md), [US-002](docs/plans/US-002-test-design.md)) |
+| 7 | Informe de calidad ([US-001](quality/reports/US-001-quality.json), [US-002](quality/reports/US-002-quality.json)) |
+| 9 | Reporte final ([US-001](docs/reports/US-001-report.md)) |
 
-La historia [US-002](docs/user-stories/US-002.md) está sin implementar, para probar el kit. Compilá el kit, instalalo en esta carpeta y abrí Claude Code acá:
+Para probar el kit con una historia nueva, compilalo, instalalo en esta carpeta y abrí Claude Code acá:
 
 ```bash
 java -jar ../../target/kit.jar install --profile generic-java
 claude
 ```
 
-Después, en Claude Code: `/implement-us US-002`.
+Después, en Claude Code: `/implement-us {US_ID}`.

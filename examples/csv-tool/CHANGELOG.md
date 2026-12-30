@@ -7,3 +7,4 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 ### Agregado
 
 - [US-001] Filtrar y convertir archivos CSV: los comandos `filter` y `convert`, para automatizar el procesamiento desde la línea de comandos.
+- [US-002] Combinar y resumir archivos CSV: los comandos `merge` y `stats`, para unir varios archivos y revisar su contenido antes de procesarlo.
