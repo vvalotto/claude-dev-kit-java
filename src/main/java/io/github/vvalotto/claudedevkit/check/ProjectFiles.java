@@ -11,6 +11,7 @@ import java.nio.file.attribute.BasicFileAttributes;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /** Dónde está cada artefacto, en proyectos de uno o de varios módulos. */
@@ -64,6 +65,16 @@ final class ProjectFiles {
             module = module.getParent();
         }
         return module.resolve(RESULTS);
+    }
+
+    /** Contenido de una sección {@code ## Título} de un archivo Markdown; vacío si no está. */
+    static String section(String text, String title) {
+        return Pattern.compile("(?ms)^## " + Pattern.quote(title) + "[ \\t]*$(.*?)(?=^## |\\z)")
+                .matcher(text)
+                .results()
+                .map(match -> match.group(1))
+                .findFirst()
+                .orElse("");
     }
 
     static String read(Path file) {

@@ -1,6 +1,6 @@
 # Reporte de Implementación: {US_ID} - {US_TITLE}
 
-<!-- Plantilla del reporte final (Fase 9). La completa `validate-setup.py --report {US_ID}`: reemplaza las
+<!-- Plantilla del reporte final (Fase 9). La completa `kit report {US_ID}`: reemplaza las
   variables {EN_MAYÚSCULAS} con datos de los artefactos de la US. Las secciones marcadas con un comentario
   de tipo AGENTE las escribe el agente, solo con hechos de esta US. -->
 
@@ -52,4 +52,4 @@
 
 ---
 
-*Generado con el skill /implement-us. Datos tomados de `docs/plans/{US_ID}-plan.md`, el JUnit de BDD, `quality/reports/{US_ID}-quality.json` y el tracking.*
+*Generado con el skill /implement-us. Datos tomados de `docs/plans/{US_ID}-plan.md`, los resultados de Cucumber, `quality/reports/{US_ID}-quality.json` y el tracking.*

@@ -6,6 +6,7 @@ import io.github.vvalotto.claudedevkit.maven.JavaSource;
 import io.github.vvalotto.claudedevkit.maven.MavenProject;
 import io.github.vvalotto.claudedevkit.maven.MavenRun;
 import io.github.vvalotto.claudedevkit.maven.Module;
+import io.github.vvalotto.claudedevkit.maven.TestCounts;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -25,14 +26,16 @@ final class Coverage {
     private static final double ROUNDING = 100.0;
 
     private final Path project;
+    private final TestCounts counts;
     private final List<Integer> complexities = new ArrayList<>();
     private final List<String> unmeasured = new ArrayList<>();
     private final List<RecordConstructor> constructors = new ArrayList<>();
     private int covered;
     private int total;
 
-    private Coverage(Path project) {
+    private Coverage(Path project, TestCounts counts) {
         this.project = project;
+        this.counts = counts;
     }
 
     /**
@@ -42,6 +45,7 @@ final class Coverage {
     static Coverage measure(MavenProject project, List<JavaSource> sources) {
         Path data = project.root().toAbsolutePath().normalize().resolve(DATA);
         deleteOld(project, data);
+        TestCounts.clear(project);
         MavenRun.require(
                 project, List.of("verify", "-Djacoco.destFile=" + data, "-Djacoco.append=true"));
         if (!Files.isRegularFile(data)) {
@@ -52,7 +56,7 @@ final class Coverage {
         MavenRun.require(
                 project,
                 List.of("org.jacoco:jacoco-maven-plugin:report", "-Djacoco.dataFile=" + data));
-        Coverage coverage = new Coverage(project.root());
+        Coverage coverage = new Coverage(project.root(), TestCounts.read(project));
         sources.stream().filter(source -> !source.isDescriptor()).forEach(coverage::read);
         return coverage;
     }
@@ -62,6 +66,11 @@ final class Coverage {
         return total == 0
                 ? OptionalDouble.empty()
                 : OptionalDouble.of(round(PERCENT * covered / total));
+    }
+
+    /** Tests que corrieron al medir. */
+    QualityReport.Tests tests() {
+        return new QualityReport.Tests(counts.unit(), counts.integration());
     }
 
     int maxComplexity() {

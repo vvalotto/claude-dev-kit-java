@@ -59,6 +59,15 @@
         </includes>
         <targetPath>META-INF/licenses</targetPath>
       </resource>
+      <!-- Lo que instala el kit en un proyecto. -->
+      <resource>
+        <directory>${project.basedir}/skills</directory>
+        <targetPath>kit/skills</targetPath>
+      </resource>
+      <resource>
+        <directory>${project.basedir}/templates</directory>
+        <targetPath>kit/templates</targetPath>
+      </resource>
     </resources>
     <plugins>
       <plugin>

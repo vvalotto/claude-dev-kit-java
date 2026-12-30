@@ -16,7 +16,9 @@ Las piezas importadas son **copias sin adaptar**: todavía llaman a Python y a `
 | Llamadas a `pytest` de las fases | Rehechas como `kit test unit`, `integration`, `bdd` y `all`; las fases se adaptan después | Hecho |
 | `scripts/validate-setup.py`: `--edges` | Rehecho como `kit edges` | Hecho |
 | `scripts/validate-setup.py`: `--quality` | Rehecho como `kit quality` | Hecho |
-| `scripts/validate-setup.py`: los demás modos; `install/` | No se copian; se portan a `kit.jar` | Hito 1 |
+| `scripts/validate-setup.py`: `--docs`, `--report` | Rehechos como `kit docs` y `kit report` | Hecho |
+| `install/` | Rehecho como `kit install` | Hecho |
+| `scripts/validate-setup.py`: verificación de la instalación | No se porta: `kit install` copia todo o nada | — |
 | Perfiles, guías, templates de tests y ejemplos | No se copian; se escriben para Java | Hitos 2 a 5 |
 
 ## Qué cambia en `kit track`
@@ -47,6 +49,18 @@ Lee los archivos de tracking de claude-dev-kit y guarda los mismos campos. Se co
 | `kit quality` | Las métricas para `--accept` son `codeguard`, `cc` y `cobertura`. El informe no tiene `fallback`, `pylint` ni `mi_promedio` |
 | `kit quality` | La cobertura mínima va en `softwarelimpio.toml`, sección `[claude-dev-kit]`, clave `min_coverage` |
 | `kit profile` | Las métricas del perfil son complejidad y cobertura; no hay `pylint` ni índice de mantenibilidad |
+
+## Qué cambia al documentar e instalar
+
+| Comando | Diferencia con claude-dev-kit |
+| --- | --- |
+| `kit docs` | El Javadoc lo revisa CodeGuard. Los getters, setters y métodos con `@Override` no lo necesitan |
+| `kit report` | La cantidad de tests sale del informe de calidad: es la de la corrida que se aprobó |
+| `kit install` | Se instala desde `kit.jar`, sin copiar el repositorio. Descarga CodeGuard y comprueba su huella |
+| `kit install` | Pregunta también la división en módulos, si el perfil define más de una (`module_layouts`) |
+| `kit install` | Al actualizar conserva el tracking, los perfiles y skills propios, y las claves propias de `config.json`. Si alguien modificó un archivo del kit, no cambia nada salvo con `--force` |
+| `kit install` | Crea el lanzador `.claude/kit`, que fija UTF-8. Es el que van a usar los skills |
+| `kit install` | Todavía no escribe las capas en `CLAUDE.md`: se agrega con el perfil hexagonal |
 
 ## Cómo revisar qué cambió en el origen
 

@@ -86,6 +86,7 @@ public final class QualityCommand implements Callable<Integer> {
                         coverage.maxComplexity(),
                         coverage.averageComplexity(),
                         percent.isPresent() ? percent.getAsDouble() : null),
+                coverage.tests(),
                 new QualityReport.Limits(thresholds.maxComplexity(), thresholds.minCoverage()),
                 failures,
                 findings.warnings(),

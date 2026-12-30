@@ -8,7 +8,7 @@ Framework para desarrollo asistido con Claude Code en proyectos Java: lleva una 
 
 | Carpeta | Contenido |
 | --- | --- |
-| `src/` | Programa `kit`, que va a instalar, medir y verificar. Por ahora mide el tiempo de cada historia, verifica su contexto, sus escenarios y su plan, corre los tests con Maven y controla la calidad de su código |
+| `src/` | Programa `kit`, que va a instalar, medir y verificar. Por ahora mide el tiempo de cada historia, verifica su contexto, sus escenarios y su plan, corre los tests con Maven, controla la calidad y la documentación, y genera el reporte final. El instalador ya está, pero falta el primer perfil (hito 2) |
 | `skills/`, `templates/` | Copias del kit base, sin adaptar a Java. Ver [UPSTREAM.md](UPSTREAM.md) |
 | `docs/decisiones/` | [Registro de decisiones](docs/decisiones/README.md) |
 

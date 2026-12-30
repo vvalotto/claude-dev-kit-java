@@ -13,6 +13,7 @@ final class PlanTask {
             Pattern.compile("ninguno\\s*[—-]\\s*\\S.*", Pattern.CASE_INSENSITIVE);
 
     private final int number;
+    private final String name;
     private final int line;
     private final boolean done;
     private final Set<Integer> covers = new TreeSet<>();
@@ -20,14 +21,19 @@ final class PlanTask {
     private String contract;
     private int signatures;
 
-    PlanTask(int number, int line, boolean done) {
+    PlanTask(int number, String name, int line, boolean done) {
         this.number = number;
+        this.name = name;
         this.line = line;
         this.done = done;
     }
 
     int number() {
         return number;
+    }
+
+    String name() {
+        return name;
     }
 
     boolean done() {
