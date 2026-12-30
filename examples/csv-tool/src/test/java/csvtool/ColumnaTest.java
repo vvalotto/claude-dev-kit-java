@@ -36,7 +36,10 @@ class ColumnaTest {
         @CsvSource({
             "todos números, 30|-2|8.5",
             "números y vacíos, |30||25",
-            "un solo valor, 30"
+            "un solo valor, 30",
+            "signo y exponente, +3|1.5E+3",
+            "sin cero adelante, .5",
+            "con espacios, ' 30'"
         })
         void esNumericaSiTodosLosNoVaciosSonNumeros(String caso, String valores) {
             assertTrue(columna(valores).esNumerica());
@@ -47,6 +50,11 @@ class ColumnaTest {
             "todos textos, Ana|Luis",
             "número y después texto, 30|A1",
             "texto y después número, A1|30",
+            "NaN, 30|NaN",
+            "infinito, 30|Infinity",
+            "sufijo de Java, 10d|5f",
+            "hexadecimal, 0x1p3",
+            "fuera de rango, 1e999",
             "todos vacíos, '|'",
             "un solo vacío, ''"
         })

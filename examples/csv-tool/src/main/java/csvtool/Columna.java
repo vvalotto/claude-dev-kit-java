@@ -1,6 +1,7 @@
 package csvtool;
 
 import java.util.List;
+import java.util.regex.Pattern;
 
 /**
  * Una columna de una tabla.
@@ -9,6 +10,10 @@ import java.util.List;
  * @param valores un valor por fila, en el orden de las filas; puede haber vacíos
  */
 record Columna(String nombre, List<String> valores) {
+
+    /** Java acepta además textos que nadie llamaría números: {@code NaN}, {@code 10d}. */
+    private static final Pattern NUMERO =
+            Pattern.compile("[+-]?(\\d+\\.?\\d*|\\.\\d+)([eE][+-]?\\d+)?");
 
     /** Copia la lista de valores. */
     Columna {
@@ -27,11 +32,7 @@ record Columna(String nombre, List<String> valores) {
     }
 
     private static boolean esNumero(String valor) {
-        try {
-            Double.parseDouble(valor);
-            return true;
-        } catch (NumberFormatException noEsNumero) {
-            return false;
-        }
+        return NUMERO.matcher(valor.strip()).matches()
+                && Double.isFinite(Double.parseDouble(valor));
     }
 }

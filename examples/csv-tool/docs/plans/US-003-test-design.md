@@ -5,7 +5,7 @@
 | Método | Particiones de equivalencia | Valores límite | Dobles |
 |---|---|---|---|
 | `Columna(nombre, valores)` | copia la lista: cambiar la original no la afecta | n/a — sin dominio ordenado | — |
-| `esNumerica()` | todos números (enteros, decimales, negativos); números y vacíos; todos textos; números y textos mezclados; todos vacíos | 0 valores; 1 valor numérico; 1 valor vacío | — |
+| `esNumerica()` | todos números (enteros, decimales, negativos); números y vacíos; todos textos; números y textos mezclados; todos vacíos; textos que Java lee como números (`NaN`, `10d`, `0x1p3`) y números fuera de rango, agregados después del cierre | 0 valores; 1 valor numérico; 1 valor vacío | — |
 
 ### Caja blanca
 

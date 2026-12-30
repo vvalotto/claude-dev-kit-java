@@ -41,4 +41,20 @@ Historia: [combinar y resumir archivos CSV](../examples/csv-tool/docs/user-stori
 | 8 | 3 | Un número salía con coma decimal en una computadora y con punto en otra. Lo detectó un test unitario | La guía de `generic-java` pide fijar el formato con `Locale.ROOT` |
 | 9 | 9 | El reporte mostraba menos tiempo que el tracking, porque se genera antes de cerrar la Fase 9 | El reporte lo aclara y dice dónde ver el tiempo final |
 
-No quedó registrado si se pidió algún ajuste o rechazo. El recorrido con tres aprobaciones todavía no se probó en una sesión real.
+No quedó registrado si se pidió algún ajuste o rechazo.
+
+## Corrida 3: `csv-tool`, US-003
+
+Historia: [ordenar filas y elegir columnas](../examples/csv-tool/docs/user-stories/US-003.md). Cinco criterios, cuatro tareas, fases 0 a 9. La hizo una persona en una sesión real de Claude Code. Terminó aprobada, con 97,52 % de cobertura, sin tocar los archivos del kit.
+
+### Problemas encontrados
+
+| # | Fase | Qué pasó | Qué se cambió |
+| --- | --- | --- | --- |
+| 10 | 7 | Si una fase obligaba a repetir otras, ese tiempo se contaba dos veces en la tabla por fase | Los reportes muestran el tiempo propio de cada fase, sin el de las otras ni las pausas |
+| 11 | 3 | `stats` y `sort` tomaban `NaN` y `10d` como números, porque Java los acepta. El error viene de la US-002 y pasó dos veces por las diez fases | La Fase 3 pide probar lo que la biblioteca acepta y el usuario no espera. El ejemplo quedó corregido |
+
+### Lo que funcionó
+
+- **Tres aprobaciones:** el tracking registra al usuario solo en los escenarios, el plan y la documentación.
+- **El control de calidad sin supervisión:** la Fase 7 rechazó un método demasiado complejo. El agente lo dividió sin cambiar el umbral y repitió las fases 3 a 6 antes de seguir.
