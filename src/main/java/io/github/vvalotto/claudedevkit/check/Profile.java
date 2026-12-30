@@ -46,6 +46,7 @@ final class Profile {
         profile.checkStructure();
         profile.checkRunner();
         profile.checkGates();
+        profile.checkLayouts();
         profile.checkGuide();
         profile.checkActive();
         profile.checkAdapted();
@@ -107,6 +108,18 @@ final class Profile {
         }
     }
 
+    /** Divisiones en módulos que admite el perfil. Es opcional. */
+    private void checkLayouts() {
+        JsonNode layouts = data.path("module_layouts");
+        if (layouts.isMissingNode()) {
+            return;
+        }
+        String suggested = layouts.path("suggested").asString("");
+        if (!layouts.path("options").has(suggested)) {
+            findings.error("module_layouts.suggested debe ser una de module_layouts.options");
+        }
+    }
+
     private void checkGuide() {
         String guide = data.path("design_guide").asString("");
         if (guide.isEmpty()) {
@@ -125,6 +138,13 @@ final class Profile {
         String active = readJson(config).path("profile").asString("");
         if (!name.equals(active)) {
             findings.error(CONFIG + " apunta a «" + active + "», no a «" + name + "»");
+            return;
+        }
+        JsonNode options = data.path("module_layouts").path("options");
+        String layout = readJson(config).path("module_layout").asString("");
+        if (!options.isEmpty() && !options.has(layout)) {
+            findings.error(
+                    CONFIG + " define module_layout «" + layout + "», que el perfil no admite");
         }
     }
 

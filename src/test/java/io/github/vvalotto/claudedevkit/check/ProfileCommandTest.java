@@ -46,6 +46,20 @@ class ProfileCommandTest {
         kit.passes("Perfil mi-proyecto-custom — válido" + System.lineSeparator(), "profile", NAME);
     }
 
+    @Test
+    void laDivisionEnModulosEsUnaDeLasDelPerfil() throws IOException {
+        String layouts =
+                "\"module_layouts\": {\"suggested\": \"%s\", \"options\": {\"por-bc\": {}}},";
+        write(VALID.replaceFirst("\\{", "{" + layouts.formatted("por-bc")));
+        kit.fails("define module_layout «», que el perfil no admite", "profile", NAME);
+        kit.write(
+                ".claude/config.json",
+                "{\"profile\": \"mi-proyecto-custom\", \"module_layout\": \"por-bc\"}");
+        kit.passes("válido", "profile", NAME);
+        write(VALID.replaceFirst("\\{", "{" + layouts.formatted("otra")));
+        kit.fails("module_layouts.suggested debe ser una", "profile", NAME);
+    }
+
     @ParameterizedTest
     @CsvSource(
             delimiter = '|',

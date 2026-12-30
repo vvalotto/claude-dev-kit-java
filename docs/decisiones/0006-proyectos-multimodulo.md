@@ -30,8 +30,8 @@ Un proyecto con DDD y arquitectura hexagonal se organiza en varios módulos Mave
 Una prueba con tres módulos mostró qué tiene que resolver el kit:
 
 - Correr un test de un módulo exige compilar antes los módulos de los que depende (`-pl <módulo> -am`) y agregar `-Dsurefire.failIfNoSpecifiedTests=false`. Sin esa opción, Maven falla en el primer módulo que no contiene el test.
-- El reporte de JaCoCo de un módulo no cuenta lo que cubren los tests de otro. La cobertura se lee del reporte agregado.
-- `jdeps` necesita las clases compiladas de todos los módulos para ubicar las dependencias entre ellos.
+- El reporte de JaCoCo de un módulo no cuenta lo que cubren los tests de otro. `kit quality` hace que todos los módulos anoten en el mismo archivo, así no hace falta un reporte agregado.
+- `jdeps` no sabe en qué módulo está cada clase. `kit edges` la ubica por su archivo fuente.
 - Usar una clase de un módulo que no se declaró como dependencia no compila.
 - Cambiar la división con el proyecto en marcha obliga a mover código: es una tarea propia y no parte de una historia.
 - Cada división que se agrega a un perfil necesita su ejemplo de prueba.

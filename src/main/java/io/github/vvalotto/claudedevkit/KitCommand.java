@@ -6,6 +6,7 @@ import io.github.vvalotto.claudedevkit.check.EdgesCommand;
 import io.github.vvalotto.claudedevkit.check.FeatureCommand;
 import io.github.vvalotto.claudedevkit.check.PlanCommand;
 import io.github.vvalotto.claudedevkit.check.ProfileCommand;
+import io.github.vvalotto.claudedevkit.install.InstallCommand;
 import io.github.vvalotto.claudedevkit.maven.TestCommand;
 import io.github.vvalotto.claudedevkit.maven.ToolsCommand;
 import io.github.vvalotto.claudedevkit.quality.DocsCommand;
@@ -14,6 +15,7 @@ import io.github.vvalotto.claudedevkit.report.ReportCommand;
 import io.github.vvalotto.claudedevkit.tracking.TrackCommand;
 import java.io.FileDescriptor;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
@@ -33,6 +35,7 @@ import picocli.CommandLine.Spec;
         mixinStandardHelpOptions = true,
         versionProvider = Version.class,
         subcommands = {
+            InstallCommand.class,
             ToolsCommand.class,
             ContextCommand.class,
             FeatureCommand.class,
@@ -151,6 +154,10 @@ public final class KitCommand implements Callable<Integer> {
             throws Exception {
         if (error instanceof KitException) {
             command.getErr().println("❌ " + error.getMessage());
+            return CommandLine.ExitCode.SOFTWARE;
+        }
+        if (error instanceof IOException) {
+            command.getErr().println("❌ No se pudo leer o escribir un archivo: " + error);
             return CommandLine.ExitCode.SOFTWARE;
         }
         throw error;
