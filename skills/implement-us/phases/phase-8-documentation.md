@@ -110,6 +110,7 @@ Verifica que todos los elementos públicos de los archivos del plan tengan Javad
 
 > **🚫 STOP — Presentar y obtener aprobación.** Mostrale al usuario:
 >
+> - un resumen de lo hecho desde que aprobó el plan: tareas, archivos creados y modificados (`git status --short`), tests, cobertura y advertencias de `quality/reports/{US_ID}-quality.json`, y las ramas `inalcanzable` de `test-design.md`, si hay. Es la última aprobación, y las fases 3 a 7 no la pidieron;
 > - la lista de archivos de documentación modificados (`git status --short`) y su diff resumido;
 > - qué pasos no aplicaron y por qué (por ejemplo, `architecture_doc: none`);
 > - cualquier desvío entre el código y el documento de arquitectura que no pudiste resolver.
@@ -117,7 +118,7 @@ Verifica que todos los elementos públicos de los archivos del plan tengan Javad
 Pedí una de estas tres respuestas (vocabulario común, ver `conventions.md`):
 
 - **[aprobar]** — se avanza.
-- **[ajustar {indicación}]** — aplicá lo indicado, repetí el Paso 8 y volvé a presentar.
+- **[ajustar {indicación}]** — aplicá lo indicado, repetí el Paso 8 y volvé a presentar. Si el pedido es sobre el código o los tests, volvé a la fase que corresponda (ver `SKILL.md`, «Volver a una fase anterior»).
 - **[rechazar]** — preguntá el motivo y volvé al paso que corresponda.
 
 Cualquier otra respuesta no se interpreta: preguntá cuál de las tres opciones corresponde. Solo **[aprobar]** avanza.

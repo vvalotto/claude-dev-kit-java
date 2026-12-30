@@ -115,21 +115,14 @@ Falla si alguna arista propia no tiene fila en `## Integración`. Corregí la ta
 
 ---
 
-## Paso 9 🔴 — STOP — Presentar y obtener aprobación
+## Paso 9 — Informar el resultado
 
-Presentá al usuario:
+Mostrale al usuario, sin esperar respuesta:
 
-- la sección `## Integración` completa;
 - la cantidad de tests de integración y de la suite;
-- las aristas con `n/a` y las que el Paso 4 marcó como prohibidas, si hay.
+- las aristas con `n/a` y su motivo;
+- la ruta de `docs/plans/{US_ID}-test-design.md`, donde está la tabla completa.
 
-Pedí una de estas tres respuestas (vocabulario común, ver `conventions.md`):
-
-- **[aprobar]** — se avanza.
-- **[ajustar {indicación}]** — modificá, repetí los Pasos 7 y 8, y volvé a presentar.
-- **[rechazar]** — preguntá el motivo y volvé al Paso 5, o a la Fase 3 si el problema está en la implementación.
-
-Cualquier otra respuesta no se interpreta: preguntá cuál de las tres opciones corresponde. Solo **[aprobar]** avanza.
 
 ---
 
@@ -139,7 +132,6 @@ Cualquier otra respuesta no se interpreta: preguntá cuál de las tres opciones 
 - [ ] `kit test integration` y `kit test all` pasan, y dos corridas seguidas dan el mismo resultado.
 - [ ] Cada arista propia tiene un caso feliz y uno de falla (o `n/a` con motivo).
 - [ ] Ningún test de integración sustituye código propio por un doble.
-- [ ] El usuario respondió **[aprobar]**.
 
 Si algún ítem queda sin marcar, no cierres la fase.
 
@@ -159,7 +151,7 @@ Si algún ítem queda sin marcar, no cierres la fase.
 ## Paso 10 🔴 — Cerrar tracking
 
 ```bash
-.claude/kit track end-phase 5 --approved
+.claude/kit track end-phase 5
 ```
 
 Informá en una línea: `✅ Fase 5 completa: {N} aristas, {K} tests de integración`. Devolvé el control al orquestador (`SKILL.md`), que decide la próxima fase.

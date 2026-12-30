@@ -70,7 +70,7 @@ Escribí solo hechos de esta US. No agregues métricas ni tiempos a mano: ya est
 
 ---
 
-## Paso 5 🔴 — Verificar y obtener aprobación
+## Paso 5 🔴 — Verificar e informar
 
 ```bash
 .claude/kit report {US_ID} --check
@@ -78,15 +78,7 @@ Escribí solo hechos de esta US. No agregues métricas ni tiempos a mano: ya est
 
 Falla si quedan secciones del agente sin completar o variables sin reemplazar. Corregí y repetí.
 
-> **🚫 STOP — Presentar y obtener aprobación.** Mostrale al usuario el reporte completo y su ruta: `docs/reports/{US_ID}-report.md`.
-
-Pedí una de estas tres respuestas (vocabulario común, ver `conventions.md`):
-
-- **[aprobar]** — se cierra la US.
-- **[ajustar {indicación}]** — aplicá lo indicado en las secciones del agente, repetí el Paso 5 y volvé a presentar.
-- **[rechazar]** — preguntá el motivo y volvé al paso que corresponda.
-
-Cualquier otra respuesta no se interpreta: preguntá cuál de las tres opciones corresponde. Solo **[aprobar]** avanza.
+Mostrale al usuario el resumen ejecutivo, la deuda técnica y la ruta del reporte, y seguí sin esperar respuesta. Si después pide un cambio, aplicalo en las secciones del agente y repetí este paso.
 
 ---
 
@@ -94,7 +86,6 @@ Cualquier otra respuesta no se interpreta: preguntá cuál de las tres opciones 
 
 - [ ] `kit report {US_ID} --check` pasó sin errores.
 - [ ] Las secciones generadas no fueron editadas a mano.
-- [ ] El usuario respondió **[aprobar]**.
 
 Si algún ítem queda sin marcar, no cierres la fase.
 
@@ -103,7 +94,7 @@ Si algún ítem queda sin marcar, no cierres la fase.
 ## Paso 6 🔴 — Cerrar tracking
 
 ```bash
-.claude/kit track end-phase 9 --approved
+.claude/kit track end-phase 9
 .claude/kit track end
 ```
 

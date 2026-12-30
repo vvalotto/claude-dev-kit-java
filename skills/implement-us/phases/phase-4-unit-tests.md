@@ -105,21 +105,14 @@ Repetí los Pasos 5 y 6 hasta que:
 
 ---
 
-## Paso 8 🔴 — STOP — Presentar y obtener aprobación
+## Paso 8 — Informar el resultado
 
-Presentá al usuario:
+Mostrale al usuario, sin esperar respuesta:
 
-- la tabla completa de `docs/plans/{US_ID}-test-design.md`: por método, caja negra (particiones y límites) y caja blanca;
 - la cantidad de tests y la cobertura de líneas y ramas contra el umbral, con los archivos que quedaron fuera por `--skip`;
-- las ramas `inalcanzable` y los casos `pasa a Fase 5`, si hay.
+- las ramas `inalcanzable` y los casos `pasa a Fase 5`, si hay;
+- la ruta de `docs/plans/{US_ID}-test-design.md`, donde está la tabla completa.
 
-Pedí una de estas tres respuestas (vocabulario común, ver `conventions.md`):
-
-- **[aprobar]** — se avanza.
-- **[ajustar {indicación}]** — modificá, repetí el Paso 7 y volvé a presentar.
-- **[rechazar]** — preguntá el motivo y volvé al Paso 5, o a la Fase 3 si el problema está en la implementación.
-
-Cualquier otra respuesta no se interpreta: preguntá cuál de las tres opciones corresponde. Solo **[aprobar]** avanza.
 
 ---
 
@@ -130,7 +123,6 @@ Cualquier otra respuesta no se interpreta: preguntá cuál de las tres opciones 
 - [ ] Toda rama alcanzable está ejercida; las demás están anotadas en `docs/plans/{US_ID}-test-design.md`.
 - [ ] Cada método no trivial tiene su fila de caja negra y, si corresponde, de caja blanca.
 - [ ] Ningún test unitario usa base de datos, red ni archivos reales.
-- [ ] El usuario respondió **[aprobar]**.
 
 Si algún ítem queda sin marcar, no cierres la fase.
 
@@ -151,7 +143,7 @@ Si algún ítem queda sin marcar, no cierres la fase.
 ## Paso 9 🔴 — Cerrar tracking
 
 ```bash
-.claude/kit track end-phase 4 --approved
+.claude/kit track end-phase 4
 ```
 
 Informá en una línea: `✅ Fase 4 completa: {N} tests, cobertura {X}%`. Devolvé el control al orquestador (`SKILL.md`), que decide la próxima fase.

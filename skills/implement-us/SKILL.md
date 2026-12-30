@@ -54,15 +54,15 @@ Valores que viajan entre fases: `{US_ID}`, `{US_TITLE}`, `{STORY_POINTS}`, `{PRO
 | 0 | [`phase-0-validation.md`](./phases/phase-0-validation.md) | Contexto de la US y tracking iniciado | — |
 | 1 | [`phase-1-bdd.md`](./phases/phase-1-bdd.md) | Escenarios `.feature` y diseño de pruebas | Escenarios |
 | 2 | [`phase-2-planning.md`](./phases/phase-2-planning.md) | Plan de implementación | Plan |
-| 3 | [`phase-3-implementation.md`](./phases/phase-3-implementation.md) | Código, tarea por tarea, con tests de caja negra primero | Cada componente |
-| 4 | [`phase-4-unit-tests.md`](./phases/phase-4-unit-tests.md) | Tests unitarios de caja blanca y cobertura de ramas | Tests |
-| 5 | [`phase-5-integration-tests.md`](./phases/phase-5-integration-tests.md) | Tests de integración por dependencia | Tests |
-| 6 | [`phase-6-bdd-validation.md`](./phases/phase-6-bdd-validation.md) | Escenarios ejecutados y verificaciones manuales | Resultado |
-| 7 | [`phase-7-quality-gates.md`](./phases/phase-7-quality-gates.md) | `quality.json` (solo archivos del plan) | Resultado |
+| 3 | [`phase-3-implementation.md`](./phases/phase-3-implementation.md) | Código, tarea por tarea, con tests de caja negra primero | — |
+| 4 | [`phase-4-unit-tests.md`](./phases/phase-4-unit-tests.md) | Tests unitarios de caja blanca y cobertura de ramas | — |
+| 5 | [`phase-5-integration-tests.md`](./phases/phase-5-integration-tests.md) | Tests de integración por dependencia | — |
+| 6 | [`phase-6-bdd-validation.md`](./phases/phase-6-bdd-validation.md) | Escenarios ejecutados y verificaciones manuales | Solo si hay verificaciones manuales |
+| 7 | [`phase-7-quality-gates.md`](./phases/phase-7-quality-gates.md) | `quality.json` (solo archivos del plan) | — |
 | 8 | [`phase-8-documentation.md`](./phases/phase-8-documentation.md) | Docs y CHANGELOG actualizados | Documentación |
-| 9 | [`phase-9-final-report.md`](./phases/phase-9-final-report.md) | Reporte final y cierre del tracking | Reporte |
+| 9 | [`phase-9-final-report.md`](./phases/phase-9-final-report.md) | Reporte final y cierre del tracking | — |
 
-La convención común de los archivos de fase (estructura, aprobación, fallas, cierre) está en [`conventions.md`](./conventions.md). El usuario responde con **aprobar**, **ajustar** o **rechazar**; ninguna otra respuesta avanza.
+La convención común de los archivos de fase (estructura, aprobación, fallas, cierre) está en [`conventions.md`](./conventions.md). En las fases que piden aprobación, el usuario responde con **aprobar**, **ajustar** o **rechazar**; ninguna otra respuesta avanza. Las demás informan el resultado y siguen solas, salvo en los casos de `conventions.md` §3.
 
 ---
 
@@ -71,7 +71,7 @@ La convención común de los archivos de fase (estructura, aprobación, fallas, 
 1. **Empezar siempre por la Fase 0.** Si ya existe un contexto para la US, la Fase 0 pregunta si se retoma o se rehace.
 2. Leer `phases` de `docs/plans/{US_ID}-context.md`: es la lista **final** de fases a correr (sin BDD faltan la 1 y la 6).
 3. Ejecutar la fase siguiente de esa lista, leyendo su archivo completo y siguiéndolo en orden.
-4. Cada fase termina con su aprobación, cierra su tracking, informa una línea y **devuelve el control** acá. Ninguna fase decide la siguiente.
+4. Cada fase termina con sus verificaciones y, si la tabla lo indica, con la aprobación del usuario. Después cierra su tracking, informa una línea y **devuelve el control** acá, que inicia la siguiente sin preguntar. Ninguna fase decide cuál sigue.
 5. Tras la última fase de la lista (la 9), la US está terminada.
 
 Una fase con checklist de salida incompleto no cierra. El orquestador no salta fases de la lista ni da por hecho lo que no se verificó.
@@ -80,7 +80,7 @@ Una fase con checklist de salida incompleto no cierra. El orquestador no salta f
 
 ## Retomar una US interrumpida
 
-El **tracking es la autoridad**: `end-phase` solo corre después de la aprobación del usuario, así que una fase completada en el tracking es una fase aprobada.
+El **tracking es la autoridad**: `end-phase` solo corre cuando la fase pasó sus verificaciones y, si la pide, tuvo la aprobación del usuario. Una fase completada en el tracking no se repite.
 
 ```bash
 .claude/kit track status

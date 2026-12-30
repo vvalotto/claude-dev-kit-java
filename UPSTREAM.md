@@ -71,6 +71,7 @@ Lee los archivos de tracking de claude-dev-kit y guarda los mismos campos. Se co
 | --- | --- |
 | Todos | El archivo es `SKILL.md`, con encabezado. Solo se invocan a mano: Claude no los inicia por su cuenta |
 | Todos | El encabezado autoriza los comandos `.claude/kit`, así Claude Code no pide permiso en cada paso |
+| Aprobaciones | Solo en las fases 1, 2 y 8. El kit base la pide en cada fase y en cada componente ([0007](docs/decisiones/0007-tres-aprobaciones.md)) |
 | Perfiles | Cada perfil está completo: no hay un `config.json` base del que tomar lo que falta |
 | Fase 0 | Los umbrales y las fuentes del proyecto van en `softwarelimpio.toml`. Comprueba también la división en módulos y los nombres de los tests |
 | Fase 0 | Si faltan Maven, JUnit, JaCoCo o Failsafe, propone agregarlos desde una plantilla |
