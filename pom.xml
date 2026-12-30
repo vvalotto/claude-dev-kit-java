@@ -6,7 +6,7 @@
 
   <groupId>io.github.vvalotto</groupId>
   <artifactId>claude-dev-kit-java</artifactId>
-  <version>0.1.0-SNAPSHOT</version>
+  <version>0.2.0</version>
 
   <name>Claude Dev Kit para Java</name>
   <description>Desarrollo asistido con Claude Code en proyectos Java, de la historia de usuario al reporte final.</description>
@@ -56,6 +56,7 @@
         <directory>${project.basedir}</directory>
         <includes>
           <include>LICENSE</include>
+          <include>TERCEROS.md</include>
         </includes>
         <targetPath>META-INF/licenses</targetPath>
       </resource>
@@ -134,6 +135,29 @@
         <artifactId>maven-jar-plugin</artifactId>
         <version>3.5.1</version>
       </plugin>
+      <!-- Las licencias de cada biblioteca van en su carpeta. Juntas en una sola se pisarían. -->
+      <plugin>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <version>3.9.0</version>
+        <executions>
+          <execution>
+            <id>licencias</id>
+            <phase>prepare-package</phase>
+            <goals>
+              <goal>unpack-dependencies</goal>
+            </goals>
+            <configuration>
+              <includeScope>runtime</includeScope>
+              <includes>META-INF/*LICENSE*,META-INF/*NOTICE*</includes>
+              <outputDirectory>${project.build.outputDirectory}/META-INF/licenses</outputDirectory>
+              <useSubDirectoryPerArtifact>true</useSubDirectoryPerArtifact>
+              <fileMappers>
+                <org.codehaus.plexus.components.io.filemappers.FlattenFileMapper/>
+              </fileMappers>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
       <!-- Un solo archivo ejecutable: quien usa el kit necesita nada más que Java. -->
       <plugin>
         <artifactId>maven-shade-plugin</artifactId>
@@ -153,6 +177,8 @@
                   <artifact>*:*</artifact>
                   <excludes>
                     <exclude>META-INF/MANIFEST.MF</exclude>
+                    <exclude>META-INF/*LICENSE*</exclude>
+                    <exclude>META-INF/*NOTICE*</exclude>
                     <exclude>module-info.class</exclude>
                     <exclude>META-INF/versions/*/module-info.class</exclude>
                   </excludes>

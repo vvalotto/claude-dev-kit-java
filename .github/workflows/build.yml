@@ -34,6 +34,14 @@ jobs:
         run: ./mvnw --batch-mode --no-transfer-progress verify
       - name: Ejecutar kit.jar
         run: java -jar target/kit.jar --version
+      - name: Comprobar que TERCEROS.md nombra cada biblioteca incluida
+        run: |
+          ./mvnw --batch-mode --quiet dependency:list -DincludeScope=runtime -DoutputFile=target/bibliotecas.txt
+          bibliotecas=$(grep -oE '[^ :]+:[^:]+:jar' target/bibliotecas.txt | cut -d: -f2)
+          test -n "$bibliotecas"
+          for biblioteca in $bibliotecas; do
+            grep -qF "[$biblioteca]" TERCEROS.md || { echo "Falta $biblioteca"; exit 1; }
+          done
       - name: Instalar el kit en el ejemplo
         working-directory: examples/csv-tool
         run: java -jar ../../target/kit.jar install --profile generic-java
