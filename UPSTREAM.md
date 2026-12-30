@@ -66,7 +66,7 @@ Lee los archivos de tracking de claude-dev-kit y guarda los mismos campos. Se co
 | `kit install` | Pregunta también la división en módulos, si el perfil define más de una (`module_layouts`) |
 | `kit install` | Al actualizar conserva el tracking, los perfiles y skills propios, y las claves propias de `config.json`. Si alguien modificó un archivo del kit, no cambia nada salvo con `--force` |
 | `kit install` | Crea el lanzador `.claude/kit`, que fija UTF-8. Es el que van a usar los skills |
-| `kit install` | Todavía no escribe las capas en `CLAUDE.md`: se agrega con el perfil hexagonal |
+| `kit install` | No escribe las capas en `CLAUDE.md`: están en la guía del perfil |
 
 ## Qué cambia en los skills
 

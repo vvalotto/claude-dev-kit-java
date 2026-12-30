@@ -2,7 +2,7 @@
 
 Framework para desarrollo asistido con Claude Code en proyectos Java: lleva una historia de usuario de punta a punta, con BDD, tests y control de calidad. Es la versión Java de [claude-dev-kit](https://github.com/vvalotto/claude-dev-kit).
 
-> **Estado:** en construcción, hito 4 de 6. Tres historias ya pasaron por las diez fases en [`examples/csv-tool`](examples/csv-tool/README.md), dos de ellas en sesiones reales de Claude Code. Una cuarta, en [`examples/reservas-hexagonal`](examples/reservas-hexagonal/README.md), prueba el perfil hexagonal, y [`examples/contactos-spring`](examples/contactos-spring/README.md), el de API web con Spring: se puede usar desde el navegador.
+> **Estado:** v0.2, hito 4 de 6. Faltan tres perfiles y `/adapt-project`. Tres historias ya pasaron por las diez fases en [`examples/csv-tool`](examples/csv-tool/README.md), dos de ellas en sesiones reales de Claude Code. Una cuarta, en [`examples/reservas-hexagonal`](examples/reservas-hexagonal/README.md), prueba el perfil hexagonal, y [`examples/contactos-spring`](examples/contactos-spring/README.md), el de API web con Spring: se puede usar desde el navegador.
 
 ## Qué hay hoy
 
@@ -17,6 +17,7 @@ Framework para desarrollo asistido con Claude Code en proyectos Java: lleva una 
 | `examples/reservas-hexagonal/` | Ejemplo de `hexagonal-ddd-bc`: varios módulos, con las capas controladas por un test |
 | `examples/contactos-spring/` | Ejemplo de `spring-rest`: una API con base de datos y una página para probarla |
 | `docs/hallazgos.md` | [Qué falló al usar el kit y qué se corrigió](docs/hallazgos.md) |
+| `CHANGELOG.md` | [Qué trae cada versión](CHANGELOG.md) |
 | `docs/decisiones/` | [Registro de decisiones](docs/decisiones/README.md) |
 
 ## Cómo compilar
@@ -30,10 +31,10 @@ java -jar target/kit.jar --help
 
 ## Cómo probarlo en un proyecto
 
-Desde la raíz del proyecto, con la ruta donde compilaste el kit:
+Descargá `kit.jar` de la [última versión](https://github.com/vvalotto/claude-dev-kit-java/releases/latest). Desde la raíz del proyecto, con la ruta donde lo guardaste:
 
 ```bash
-java -jar ruta/a/claude-dev-kit-java/target/kit.jar install
+java -jar ruta/a/kit.jar install
 ```
 
 Después, en Claude Code: `/implement-us US-001`. La Fase 0 revisa el `pom.xml` y propone lo que falte.
@@ -45,11 +46,11 @@ Después, en Claude Code: `/implement-us US-001`. La Fase 0 revisa el `pom.xml` 
 | 0 | Repositorio, decisiones e integración continua |
 | 1 | Programa `kit` completo |
 | 2 | Fases, templates y perfil `generic-java` |
-| 3 | Primera historia completa: **v0.1** |
+| 3 | Primera historia completa |
 | 4 | Perfiles `hexagonal-ddd-bc` y `spring-rest`: **v0.2** |
 | 5 | Perfiles restantes y `/adapt-project`: **v0.3** |
 | 6 | Documentación y publicación: **v1.0** |
 
 ## Licencia
 
-[MIT](LICENSE)
+[MIT](LICENSE). Las bibliotecas que incluye `kit.jar` y sus licencias están en [TERCEROS.md](TERCEROS.md).
