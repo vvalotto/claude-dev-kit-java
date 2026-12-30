@@ -9,6 +9,7 @@ import io.github.vvalotto.claudedevkit.check.ProfileCommand;
 import io.github.vvalotto.claudedevkit.install.InstallCommand;
 import io.github.vvalotto.claudedevkit.maven.TestCommand;
 import io.github.vvalotto.claudedevkit.maven.ToolsCommand;
+import io.github.vvalotto.claudedevkit.quality.CoverageCommand;
 import io.github.vvalotto.claudedevkit.quality.DocsCommand;
 import io.github.vvalotto.claudedevkit.quality.QualityCommand;
 import io.github.vvalotto.claudedevkit.report.ReportCommand;
@@ -43,6 +44,7 @@ import picocli.CommandLine.Spec;
             TestCommand.class,
             EdgesCommand.class,
             BddResultsCommand.class,
+            CoverageCommand.class,
             QualityCommand.class,
             DocsCommand.class,
             ReportCommand.class,

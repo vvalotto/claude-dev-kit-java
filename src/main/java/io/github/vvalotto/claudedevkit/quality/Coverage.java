@@ -11,7 +11,10 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.OptionalDouble;
 import java.util.regex.Pattern;
@@ -29,6 +32,7 @@ final class Coverage {
     private final TestCounts counts;
     private final List<Integer> complexities = new ArrayList<>();
     private final List<String> unmeasured = new ArrayList<>();
+    private final Map<String, List<String>> gaps = new LinkedHashMap<>();
     private final List<RecordConstructor> constructors = new ArrayList<>();
     private int covered;
     private int total;
@@ -43,11 +47,23 @@ final class Coverage {
      * de un módulo también lo ejecutan los tests de los otros.
      */
     static Coverage measure(MavenProject project, List<JavaSource> sources) {
+        return measure(project, sources, List.of("verify"));
+    }
+
+    /** Corre solo los tests unitarios y mide. */
+    static Coverage measureUnit(MavenProject project, List<JavaSource> sources) {
+        return measure(project, sources, MavenRun.unitTests());
+    }
+
+    private static Coverage measure(
+            MavenProject project, List<JavaSource> sources, List<String> goals) {
         Path data = project.root().toAbsolutePath().normalize().resolve(DATA);
         deleteOld(project, data);
         TestCounts.clear(project);
-        MavenRun.require(
-                project, List.of("verify", "-Djacoco.destFile=" + data, "-Djacoco.append=true"));
+        List<String> arguments = new ArrayList<>(goals);
+        arguments.add("-Djacoco.destFile=" + data);
+        arguments.add("-Djacoco.append=true");
+        MavenRun.require(project, arguments);
         if (!Files.isRegularFile(data)) {
             throw new KitException(
                     "JaCoCo no midió nada. Revisá en el pom.xml que ejecute prepare-agent, que no"
@@ -66,6 +82,11 @@ final class Coverage {
         return total == 0
                 ? OptionalDouble.empty()
                 : OptionalDouble.of(round(PERCENT * covered / total));
+    }
+
+    /** Líneas y ramas sin ejecutar de cada archivo. No incluye los que están completos. */
+    Map<String, List<String>> gaps() {
+        return Collections.unmodifiableMap(gaps);
     }
 
     /** Tests que corrieron al medir. */
@@ -120,9 +141,31 @@ final class Coverage {
         }
         add(measured.get(), "LINE");
         add(measured.get(), "BRANCH");
+        List<String> missing =
+                Xml.children(measured.get(), "line").stream()
+                        .map(Coverage::gap)
+                        .flatMap(Optional::stream)
+                        .toList();
+        if (!missing.isEmpty()) {
+            gaps.put(source.path(), missing);
+        }
         Xml.children(folder.orElseThrow(), "class").stream()
                 .filter(item -> item.getAttribute("sourcefilename").equals(fileName))
                 .forEach(item -> readMethods(item, source));
+    }
+
+    /** Lo que falta ejecutar en una línea. JaCoCo cuenta aparte sus instrucciones y sus ramas. */
+    private static Optional<String> gap(Element line) {
+        String place = "línea " + line.getAttribute("nr") + ": ";
+        int missedBranches = number(line, "mb");
+        if (number(line, "ci") == 0) {
+            return Optional.of(place + "no se ejecuta");
+        }
+        if (missedBranches == 0) {
+            return Optional.empty();
+        }
+        int branches = missedBranches + number(line, "cb");
+        return Optional.of(place + "faltan " + missedBranches + " de " + branches + " ramas");
     }
 
     private void add(Element element, String type) {

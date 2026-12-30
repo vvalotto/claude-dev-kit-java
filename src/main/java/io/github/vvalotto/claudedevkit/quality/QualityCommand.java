@@ -39,6 +39,11 @@ public final class QualityCommand implements Callable<Integer> {
                     "Excepción que pidió el usuario para una métrica: ${COMPLETION-CANDIDATES}.")
     private Map<Metric, String> accepted = Map.of();
 
+    @Option(
+            names = "--check",
+            description = "No mide: verifica que el informe existente esté aprobado.")
+    private boolean check;
+
     /** Constructor que usa picocli. */
     public QualityCommand() {
         // Los campos los completa picocli.
@@ -48,6 +53,9 @@ public final class QualityCommand implements Callable<Integer> {
     public Integer call() {
         if (accepted.values().stream().anyMatch(String::isBlank)) {
             throw new ParameterException(spec.commandLine(), "Falta el motivo de la excepción.");
+        }
+        if (check) {
+            return checkReport();
         }
         List<JavaSource> sources = PlanFiles.production(kit.project(), story);
         Thresholds thresholds = Thresholds.read(kit.project());
@@ -61,6 +69,12 @@ public final class QualityCommand implements Callable<Integer> {
         report.write(kit.project());
         print(report);
         return QualityReport.APPROVED.equals(report.state()) ? 0 : 1;
+    }
+
+    private int checkReport() {
+        String state = QualityReport.read(kit.project(), story).state();
+        spec.commandLine().getOut().println(state + " — " + QualityReport.pathOf(story));
+        return QualityReport.APPROVED.equals(state) ? 0 : 1;
     }
 
     private QualityReport report(

@@ -1,6 +1,7 @@
 package io.github.vvalotto.claudedevkit.quality;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import io.github.vvalotto.claudedevkit.KitRunner;
@@ -102,6 +103,38 @@ class QualityCommandTest {
     }
 
     @Test
+    void verificaElInformeSinMedirDeNuevo() throws IOException {
+        kit.fails("falta la Fase 7", "quality", "US-001", "--check");
+        kit.passes("APROBADO", "quality", "US-001");
+        jacoco(1, 2, 1);
+        kit.passes("APROBADO", "quality", "US-001", "--check");
+        kit.fails("RECHAZADO", "quality", "US-001");
+        kit.fails("RECHAZADO", "quality", "US-001", "--check");
+    }
+
+    @Test
+    void muestraLoQueNoEjercenLosTestsUnitarios() throws IOException {
+        kit.passes("90.0% (mínimo 80.0%)", "coverage", "US-001");
+        assertTrue(kit.out().contains("línea 7: no se ejecuta"), kit.out());
+        assertTrue(kit.out().contains("línea 8: faltan 1 de 4 ramas"), kit.out());
+        assertFalse(kit.out().contains("línea 9"), kit.out());
+        assertFalse(Files.exists(project.resolve("quality")));
+        String maven = Files.readString(project.resolve("maven.txt"));
+        assertTrue(maven.startsWith("--batch-mode --no-transfer-progress --fail-at-end test "));
+        jacoco(1, 2, 1);
+        kit.fails("❌ Cobertura de los tests unitarios: 33.33%", "coverage", "US-001");
+    }
+
+    @Test
+    void dejaAfueraLosArchivosQueSoloSeIntegran() throws IOException {
+        jacoco(1, 2, 1);
+        kit.passes("No hay código que ejecutar", "coverage", "US-001", "--skip", RANGO);
+        kit.fails("no está en el plan", "coverage", "US-001", "--skip", "Otro.java");
+        kit.fails(
+                "deja afuera todos", "coverage", "US-001", "--skip", RANGO + "," + PUERTO);
+    }
+
+    @Test
     void mideElConstructorDelRecord() throws IOException {
         jacoco(9, 1, 5);
         kit.fails("record 'Rango' tiene complejidad 5", "quality", "US-001");
@@ -199,6 +232,9 @@ class QualityCommandTest {
                   </class>
                   <class name="r/Puerto" sourcefilename="Puerto.java"/>
                   <sourcefile name="Rango.java">
+                    <line nr="7" mi="3" ci="0" mb="2" cb="0"/>
+                    <line nr="8" mi="0" ci="3" mb="1" cb="3"/>
+                    <line nr="9" mi="0" ci="3" mb="0" cb="0"/>
                     <counter type="INSTRUCTION" missed="50" covered="0"/>
                     <counter type="LINE" missed="0" covered="1"/>
                     <counter type="BRANCH" missed="%d" covered="%d"/>
