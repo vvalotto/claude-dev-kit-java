@@ -6,6 +6,7 @@ import io.github.vvalotto.claudedevkit.maven.JavaSource;
 import io.github.vvalotto.claudedevkit.maven.MavenProject;
 import io.github.vvalotto.claudedevkit.maven.MavenRun;
 import io.github.vvalotto.claudedevkit.maven.Module;
+import io.github.vvalotto.claudedevkit.maven.TestCounts;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -42,6 +43,7 @@ final class Coverage {
     static Coverage measure(MavenProject project, List<JavaSource> sources) {
         Path data = project.root().toAbsolutePath().normalize().resolve(DATA);
         deleteOld(project, data);
+        TestCounts.clear(project);
         MavenRun.require(
                 project, List.of("verify", "-Djacoco.destFile=" + data, "-Djacoco.append=true"));
         if (!Files.isRegularFile(data)) {

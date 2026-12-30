@@ -25,6 +25,7 @@ final class CodeGuard {
     private static final Map<String, Metric> GATES =
             Map.of("security", Metric.CODEGUARD, "complexity", Metric.CC);
 
+    private static final String JAVADOC = "javadoc";
     private static final String JAR = ".claude/lib/codeguard.jar";
 
     private final JsonNode report;
@@ -97,6 +98,18 @@ final class CodeGuard {
      * @param findings dónde anotarlos
      */
     void check(int expected, Findings findings) {
+        checkComplete(expected, findings);
+        for (JsonNode skipped : report.path("summary").path("checks_skipped")) {
+            Metric gate = GATES.get(skipped.asString());
+            if (gate != null) {
+                findings.fail(gate, "CodeGuard no ejecutó «" + skipped.asString() + "»");
+            }
+        }
+        report.path("results").forEach(result -> classify(result, findings));
+    }
+
+    /** Un análisis a medias no demuestra nada. */
+    void checkComplete(int expected, Findings findings) {
         JsonNode summary = report.path("summary");
         int analyzed = summary.path("total_files").asInt(0);
         if (!summary.path("complete").asBoolean(false)) {
@@ -108,17 +121,24 @@ final class CodeGuard {
                     "CodeGuard analizó %d de %d archivos: revisá exclude_patterns en %s"
                             .formatted(analyzed, expected, Thresholds.FILE));
         }
-        for (JsonNode skipped : summary.path("checks_skipped")) {
-            Metric gate = GATES.get(skipped.asString());
-            if (gate != null) {
-                findings.fail(gate, "CodeGuard no ejecutó «" + skipped.asString() + "»");
-            }
-        }
         int known = summary.path("known_issues").asInt(0);
         if (known > 0) {
             findings.warn(known + " hallazgo(s) omitidos por la línea de base de CodeGuard");
         }
-        report.path("results").forEach(result -> classify(result, findings));
+    }
+
+    /** Elementos públicos sin Javadoc. Avisa si el proyecto desactivó esa verificación. */
+    void checkJavadoc(Findings findings) {
+        for (JsonNode skipped : report.path("summary").path("checks_skipped")) {
+            if (JAVADOC.equals(skipped.asString())) {
+                findings.warn("CodeGuard no revisó el Javadoc: está desactivado");
+            }
+        }
+        for (JsonNode result : report.path("results")) {
+            if (JAVADOC.equals(result.path("check").asString(""))) {
+                findings.fail(Metric.CODEGUARD, describe(result));
+            }
+        }
     }
 
     /** Totales por gravedad, para el informe. */
@@ -131,15 +151,18 @@ final class CodeGuard {
         return totals;
     }
 
+    private static String describe(JsonNode result) {
+        return "%s %s:%d — %s"
+                .formatted(
+                        result.path("check").asString(""),
+                        result.path("file").asString("?"),
+                        result.path("line").asInt(0),
+                        result.path("message").asString(""));
+    }
+
     private static void classify(JsonNode result, Findings findings) {
         String check = result.path("check").asString("");
-        String text =
-                "%s %s:%d — %s"
-                        .formatted(
-                                check,
-                                result.path("file").asString("?"),
-                                result.path("line").asInt(0),
-                                result.path("message").asString(""));
+        String text = describe(result);
         boolean error = "error".equalsIgnoreCase(result.path("severity").asString(""));
         if (error || GATES.containsKey(check)) {
             findings.fail(GATES.getOrDefault(check, Metric.CODEGUARD), text);

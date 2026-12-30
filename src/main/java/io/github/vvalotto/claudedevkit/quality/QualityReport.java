@@ -10,6 +10,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
+import tools.jackson.core.JacksonException;
 import tools.jackson.databind.SerializationFeature;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -20,6 +21,7 @@ import tools.jackson.databind.json.JsonMapper;
     "herramienta",
     "archivos",
     "metricas",
+    "tests",
     "umbrales",
     "hallazgos",
     "advertencias",
@@ -33,6 +35,7 @@ record QualityReport(
         @JsonProperty("herramienta") String tool,
         @JsonProperty("archivos") List<String> files,
         @JsonProperty("metricas") Metrics metrics,
+        @JsonProperty("tests") Tests tests,
         @JsonProperty("umbrales") Limits thresholds,
         @JsonProperty("hallazgos") Map<Metric, List<String>> failures,
         @JsonProperty("advertencias") List<String> warnings,
@@ -45,6 +48,18 @@ record QualityReport(
 
     static String pathOf(String story) {
         return "quality/reports/" + StoryId.require(story) + "-quality.json";
+    }
+
+    static QualityReport read(Path project, String story) {
+        Path file = project.resolve(pathOf(story));
+        if (!Files.isRegularFile(file)) {
+            throw new KitException("No existe " + pathOf(story) + ": falta la Fase 7.");
+        }
+        try {
+            return JsonMapper.shared().readValue(Files.readString(file), QualityReport.class);
+        } catch (IOException | JacksonException error) {
+            throw new KitException("No se pudo leer " + file + ": " + error.getMessage(), error);
+        }
     }
 
     void write(Path project) {
@@ -61,6 +76,11 @@ record QualityReport(
             throw new KitException("No se pudo guardar " + file + ": " + error, error);
         }
     }
+
+    /** Tests que corrieron, sin contar los escenarios de Cucumber. */
+    record Tests(
+            @JsonProperty("unitarios") long unit,
+            @JsonProperty("integracion") long integration) {}
 
     /** Umbrales con los que se decidió. */
     record Limits(

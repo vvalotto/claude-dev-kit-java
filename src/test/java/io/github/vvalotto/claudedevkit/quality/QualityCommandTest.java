@@ -53,9 +53,14 @@ class QualityCommandTest {
                 """
                 echo "$@" >> maven.txt
                 mkdir -p target dominio/target/site/jacoco
+                mkdir -p dominio/target/surefire-reports dominio/target/failsafe-reports
+                cp casos.xml dominio/target/surefire-reports/TEST-r.RangoTest.xml
+                cp casos.xml dominio/target/surefire-reports/TEST-r.ReservasBddTest.xml
+                cp casos.xml dominio/target/failsafe-reports/TEST-r.RangoIT.xml
                 touch target/kit-jacoco.exec
                 cp jacoco.xml dominio/target/site/jacoco/jacoco.xml
                 """);
+        kit.write("casos.xml", "<testsuite><testcase/><testcase/></testsuite>");
         codeGuard("true", 2, "[]");
         jacoco(9, 1, 2);
     }
@@ -69,6 +74,8 @@ class QualityCommandTest {
         assertEquals(90.0, report.at("/metricas/coverage").asDouble());
         assertEquals(2, report.at("/metricas/cc_max").asInt());
         assertEquals(4, report.at("/umbrales/cc_max").asInt());
+        assertEquals(2, report.at("/tests/unitarios").asInt());
+        assertEquals(2, report.at("/tests/integracion").asInt());
         assertTrue(report.path("hallazgos").isEmpty());
     }
 

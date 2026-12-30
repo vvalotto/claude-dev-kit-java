@@ -8,8 +8,6 @@ import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Callable;
-import java.util.regex.MatchResult;
-import java.util.regex.Pattern;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Model.CommandSpec;
 import picocli.CommandLine.Option;
@@ -23,9 +21,6 @@ import picocli.CommandLine.Spec;
         description = "Muestra de qué dependen los archivos del plan (Fase 5).",
         mixinStandardHelpOptions = true)
 public final class EdgesCommand implements Callable<Integer> {
-
-    private static final Pattern INTEGRATION =
-            Pattern.compile("(?ms)^## Integraci[oó]n[ \\t]*$(.*?)(?=^## |\\z)");
 
     @ParentCommand private KitCommand kit;
     @Spec private CommandSpec spec;
@@ -78,13 +73,7 @@ public final class EdgesCommand implements Callable<Integer> {
     private int checkDesign(List<Edge> edges) {
         String design = ProjectFiles.planning(story, "test-design");
         String text = new ProjectFiles(kit.project()).readPlanning(story, "test-design");
-        String section =
-                INTEGRATION
-                        .matcher(text)
-                        .results()
-                        .map((MatchResult match) -> match.group(1))
-                        .findFirst()
-                        .orElse("");
+        String section = ProjectFiles.section(text, "Integración");
         if (section.isBlank()) {
             throw new KitException("Falta la sección «## Integración» en " + design + ".");
         }

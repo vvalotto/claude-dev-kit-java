@@ -25,8 +25,12 @@ record TestResults(long total, long skipped, List<String> failures) {
     private static final Path SCENARIOS = Path.of("target", "bdd-results.xml");
 
     static TestResults read(MavenProject project, Suite suite) {
+        return read(files(project, suite));
+    }
+
+    static TestResults read(List<Path> files) {
         List<Element> cases = new ArrayList<>();
-        for (Path file : files(project, suite)) {
+        for (Path file : files) {
             cases.addAll(Xml.descendants(parse(file), "testcase"));
         }
         long skipped = cases.stream().filter(test -> has(test, "skipped")).count();
@@ -54,7 +58,7 @@ record TestResults(long total, long skipped, List<String> failures) {
         }
     }
 
-    private static List<Path> files(MavenProject project, Suite suite) {
+    static List<Path> files(MavenProject project, Suite suite) {
         List<Path> files = new ArrayList<>();
         for (Module module : project.modules()) {
             for (String report : suite.reports()) {

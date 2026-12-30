@@ -19,7 +19,7 @@ final class Plan {
     private static final int MAX_PLACEHOLDERS = 5;
     private static final Pattern COMMENT = Pattern.compile("<!--.*?-->", Pattern.DOTALL);
     private static final Pattern CHECKBOX = Pattern.compile("- \\[[ xX]].*");
-    private static final Pattern TASK = Pattern.compile("- \\[([ xX])] T(\\d+) — \\S.*");
+    private static final Pattern TASK = Pattern.compile("- \\[([ xX])] T(\\d+) — (\\S.*)");
     private static final Pattern CONTRACT = Pattern.compile("(\\s+)- Contrato:\\s*(.*)");
     private static final Pattern COVERS = Pattern.compile("\\s+- Cubre:\\s*(.*)");
     private static final Pattern CRITERION = Pattern.compile("AC(\\d+)");
@@ -114,7 +114,8 @@ final class Plan {
         Matcher task = TASK.matcher(line);
         if (task.matches()) {
             boolean done = !" ".equals(task.group(1));
-            tasks.add(new PlanTask(Integer.parseInt(task.group(2)), number, done));
+            String name = task.group(3).strip();
+            tasks.add(new PlanTask(Integer.parseInt(task.group(2)), name, number, done));
             contractIndent = -1;
         } else if (!tasks.isEmpty()) {
             if (CHECKBOX.matcher(line).matches()) {
