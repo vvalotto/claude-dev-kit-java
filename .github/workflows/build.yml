@@ -37,7 +37,7 @@ jobs:
       - name: Verificar los artefactos del ejemplo
         working-directory: examples/csv-tool
         run: |
-          for historia in US-001:6 US-002:5; do
+          for historia in US-001:6 US-002:5 US-003:5; do
             us=${historia%:*}
             criterios=${historia#*:}
             .claude/kit context "$us"
@@ -49,4 +49,4 @@ jobs:
             .claude/kit report "$us" --check
           done
           # Solo la última historia: una anterior no conoce lo que se agregó después a sus archivos.
-          .claude/kit edges US-002 --check
+          .claude/kit edges US-003 --check

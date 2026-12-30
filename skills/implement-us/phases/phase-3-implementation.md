@@ -98,6 +98,7 @@ Para cada método o función **no trivial** del contrato, escribí su fila en `d
 | `Clase.metodo(int p1, String p2)` | p1: válida (…), inválida (…); p2: … | p1: -1, 0, 1, … | repo, reloj |
 
 - **Particiones:** para cada parámetro, las clases válidas e inválidas, con al menos un valor representativo por clase.
+- **Conversiones:** si el contrato dice «número», «fecha» u otro formato y el código va a usar una biblioteca para leerlo, agregá una partición con lo que ella acepta y el usuario no espera. Por ejemplo, `Double.parseDouble` acepta `NaN` y `10d`.
 - **Valores límite:** solo si el dominio de entrada es ordenado y tiene bordes (números, longitudes, fechas, tamaños de colección): el borde y su vecino a cada lado. `null` es una partición inválida solo si el contrato dice qué pasa con él. Para booleanos y enums escribí `n/a — {motivo}`.
 - **Triviales:** un getter, un constructor que solo asigna, un `record` sin validaciones o una delegación pura no tienen dominio ni ramas (`trivial_pieces` del perfil). Escribí `trivial — {motivo}` y no les diseñes casos.
 - **Dobles:** qué colaboradores se reemplazan.
