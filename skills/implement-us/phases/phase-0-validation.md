@@ -63,13 +63,15 @@ El comando revisa, según el perfil activo:
 | JUnit | Fases 3 a 7 |
 | JaCoCo, el plugin que mide la cobertura | Fases 4 y 7 |
 | Failsafe, el plugin que corre los tests de integración | Fases 5 y 7 |
+| ArchUnit y el test de las capas (`test_framework_config.architecture_test`), si el perfil lo define | Fases 3 a 7: controla que cada clase use solo lo que su capa permite |
 | `git` | Es un aviso, no bloquea |
 
 Si termina con **código 1**, lista lo que falta. Según el caso:
 
-- **No hay `pom.xml`:** el proyecto es nuevo. Proponé crearlo a partir de `.claude/templates/maven/pom.xml` y preguntá los datos entre llaves (`groupId`, `artifactId` y nombre). Agregá `target/` a `.gitignore`: ahí deja Maven lo que genera.
+- **No hay `pom.xml`:** el proyecto es nuevo. Proponé crearlo a partir de `.claude/templates/maven/pom.xml` y preguntá los datos entre llaves (`groupId`, `artifactId` y nombre). Agregá `target/` a `.gitignore`: ahí deja Maven lo que genera. Si el perfil define `module_layouts`, seguí «Preparar un proyecto nuevo» de su guía de diseño.
 - **Falta Maven:** proponé agregar el *wrapper*, que descarga la versión de Maven que usa el proyecto, así nadie tiene que instalarla. Copiá `mvnw` y `mvnw.cmd` de `.claude/templates/maven/` a la raíz, `maven-wrapper.properties` a `.mvn/wrapper/`, y dale permiso de ejecución con `chmod +x mvnw`.
 - **Falta JUnit, JaCoCo o Failsafe:** proponé agregar al `pom.xml` de la raíz solo esos bloques de `.claude/templates/maven/pom.xml`. No cambies la versión de lo que ya está.
+- **Falta ArchUnit o el test de las capas:** proponé agregarlos como indica la guía de diseño del perfil, en «Preparar un proyecto nuevo».
 - **Falta Java o CodeGuard:** los instala el usuario. Para CodeGuard, tiene que volver a ejecutar `.claude/kit install`.
 
 > **🚫 STOP — Faltan herramientas.** Mostrale al usuario qué falta y el cambio que proponés, y esperá su confirmación antes de tocar el `pom.xml` o agregar archivos. Volvé a ejecutar el comando hasta que termine sin errores.

@@ -50,6 +50,8 @@ public final class ToolsCommand implements Callable<Integer> {
         requireDependency(project, "JUnit", JUNIT);
         requirePlugin(project, "JaCoCo", "jacoco-maven-plugin");
         requirePlugin(project, "Failsafe", "maven-failsafe-plugin");
+        ArchitectureTest.requiredBy(kit.project())
+                .ifPresent(name -> requireArchitectureTest(project, name));
         if (bdd) {
             requireDependency(project, "Cucumber", List.of("cucumber-junit-platform-engine"));
         }
@@ -84,6 +86,14 @@ public final class ToolsCommand implements Callable<Integer> {
                         project,
                         module -> artifacts.stream().anyMatch(module::declaresDependency)),
                 "ningún pom.xml declara la dependencia " + artifacts.getFirst());
+    }
+
+    private void requireArchitectureTest(MavenProject project, String name) {
+        requireDependency(project, "ArchUnit", List.of("archunit-junit6", "archunit-junit5"));
+        require(
+                name,
+                anyModule(project, module -> ArchitectureTest.existsIn(module, name)),
+                "ningún módulo tiene " + name + ".java, el test de las capas");
     }
 
     private void require(String name, boolean present, String problem) {

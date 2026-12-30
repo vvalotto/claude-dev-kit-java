@@ -2,17 +2,17 @@
 
 Framework para desarrollo asistido con Claude Code en proyectos Java: lleva una historia de usuario de punta a punta, con BDD, tests y control de calidad. Es la versión Java de [claude-dev-kit](https://github.com/vvalotto/claude-dev-kit).
 
-> **Estado:** en construcción, hito 3 de 6. Tres historias ya pasaron por las diez fases en [`examples/csv-tool`](examples/csv-tool/README.md), dos de ellas en sesiones reales de Claude Code.
+> **Estado:** en construcción, hito 4 de 6. Tres historias ya pasaron por las diez fases en [`examples/csv-tool`](examples/csv-tool/README.md), dos de ellas en sesiones reales de Claude Code.
 
 ## Qué hay hoy
 
 | Carpeta | Contenido |
 | --- | --- |
 | `src/` | Programa `kit`: instala, mide el tiempo, corre los tests con Maven, verifica cada fase y genera el reporte final |
-| `skills/implement-us/` | Las diez fases, el perfil `generic-java` y su guía de diseño |
+| `skills/implement-us/` | Las diez fases y dos perfiles con su guía de diseño: `generic-java` y `hexagonal-ddd-bc`, este último todavía sin probar con una historia |
 | `skills/track-*` | Pausar, reanudar y ver el tiempo de cada historia |
 | `skills/adapt-project/` | Copia del kit base, sin adaptar. No se instala. Ver [UPSTREAM.md](UPSTREAM.md) |
-| `templates/` | Plantillas de escenarios, tests, plan, reporte y `pom.xml` |
+| `templates/` | Plantillas de escenarios, tests, reglas de capas, plan, reporte y `pom.xml` |
 | `examples/csv-tool/` | Proyecto de ejemplo, con los artefactos que dejó cada fase |
 | `docs/hallazgos.md` | [Qué falló al usar el kit y qué se corrigió](docs/hallazgos.md) |
 | `docs/decisiones/` | [Registro de decisiones](docs/decisiones/README.md) |

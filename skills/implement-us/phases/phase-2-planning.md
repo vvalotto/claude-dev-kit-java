@@ -54,7 +54,7 @@ Ejecutá antes de cualquier otra acción en esta fase:
 6. **Contrato.** Para cada componente, derivá sus firmas públicas a partir de los criterios (AC), de las reglas de la guía de diseño del perfil (`design_guide`) y del `architecture_doc`. No inventes clases base ni paquetes: si el proyecto ya tiene una clase base, usala. Cada firma lleva los tipos y las excepciones, por ejemplo `Reserva Agenda.reservar(Rango rango)` — lanza `HorarioOcupado`.
 7. **Orden.** Si el perfil define `implementation_order`, es el orden obligatorio. Incluí solo los componentes de esa lista que la US necesita.
 8. **Módulo de cada archivo.** Listá los módulos que declara el `pom.xml` de la raíz (`<modules>`; si no hay, el proyecto tiene uno solo).
-   - Si `.claude/config.json` tiene `module_layout`, buscá esa opción en `module_layouts.options` del perfil: dice qué módulo le toca a cada tipo de componente. No cambies la división desde una US.
+   - Si `.claude/config.json` tiene `module_layout`, buscá esa opción en `module_layouts.options` del perfil: `modules` dice qué módulo le toca a cada capa (`layer` del componente) y completa `{modulo}` en su `base_path`; `module_dependencies`, qué módulos usa cada uno. No cambies la división desde una US.
    - Si no la tiene, ubicá cada componente en el módulo donde ya está el código relacionado.
    - Si la US necesita un módulo nuevo, creálo en la **primera tarea** del plan: su `pom.xml`, su entrada en `<modules>` y las dependencias entre módulos. Esa tarea lleva `Contrato: ninguno — solo configuración`.
 

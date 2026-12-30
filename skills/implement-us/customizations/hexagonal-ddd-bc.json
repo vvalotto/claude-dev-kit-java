@@ -1,0 +1,285 @@
+{
+  "profile_metadata": {
+    "name": "hexagonal-ddd-bc",
+    "display_name": "Hexagonal con DDD",
+    "description": "Arquitectura hexagonal con DDD, organizada por bounded context, en un proyecto Maven de varios módulos. No exige framework.",
+    "target_stack": "Java 21 o posterior, Maven, ArchUnit"
+  },
+  "variables": {
+    "architecture_pattern": {
+      "default": "hexagonal"
+    },
+    "bc": {
+      "description": "Nombre del bounded context, en minúsculas y sin guiones.",
+      "source": "Sale de la historia o del documento de arquitectura. Si no figura, la Fase 2 lo pregunta antes de armar el plan."
+    }
+  },
+  "module_layouts": {
+    "suggested": "por-bc",
+    "options": {
+      "por-bc": {
+        "display_name": "Un módulo por contexto",
+        "description": "Las capas son paquetes. Las controla ArchUnit.",
+        "modules": {
+          "domain": "{bc}",
+          "application": "{bc}",
+          "infrastructure": "{bc}",
+          "api": "{bc}",
+          "shared": "shared",
+          "bootstrap": "bootstrap"
+        },
+        "module_dependencies": {
+          "{bc}": [
+            "shared"
+          ],
+          "bootstrap": [
+            "shared",
+            "{bc}"
+          ]
+        }
+      },
+      "por-bc-y-capa": {
+        "display_name": "Un módulo por contexto y capa",
+        "description": "Las capas son módulos, cuatro por contexto. El compilador impide que domain use a las demás y que application use a los adaptadores; el resto lo controla ArchUnit.",
+        "modules": {
+          "domain": "{bc}/domain",
+          "application": "{bc}/application",
+          "infrastructure": "{bc}/infrastructure",
+          "api": "{bc}/api",
+          "shared": "shared",
+          "bootstrap": "bootstrap"
+        },
+        "module_dependencies": {
+          "{bc}/domain": [
+            "shared"
+          ],
+          "{bc}/application": [
+            "{bc}/domain"
+          ],
+          "{bc}/infrastructure": [
+            "{bc}/domain",
+            "{bc}/application"
+          ],
+          "{bc}/api": [
+            "{bc}/application"
+          ],
+          "bootstrap": [
+            "shared",
+            "{bc}/infrastructure",
+            "{bc}/api"
+          ]
+        }
+      }
+    }
+  },
+  "component_structure": {
+    "value_object": {
+      "description": "record inmutable que se valida al construirse y compara por valor.",
+      "layer": "domain",
+      "base_path": "{modulo}/src/main/java/{paquete}/{bc}/domain/{agregado}/",
+      "files": [
+        "{Nombre}.java"
+      ],
+      "test_files": {
+        "unit": "{modulo}/src/test/java/{paquete}/{bc}/domain/{agregado}/{Nombre}Test.java"
+      }
+    },
+    "domain_event": {
+      "description": "record que describe algo que ya ocurrió. Se nombra en pasado: ReservaCreada.",
+      "layer": "domain",
+      "base_path": "{modulo}/src/main/java/{paquete}/{bc}/domain/{agregado}/",
+      "files": [
+        "{Nombre}.java"
+      ]
+    },
+    "entity": {
+      "description": "Entidad hija del agregado, con identidad propia. Sin public: solo se llega a ella por el agregado.",
+      "layer": "domain",
+      "base_path": "{modulo}/src/main/java/{paquete}/{bc}/domain/{agregado}/",
+      "files": [
+        "{Nombre}.java"
+      ],
+      "test_files": {
+        "unit": "{modulo}/src/test/java/{paquete}/{bc}/domain/{agregado}/{Nombre}Test.java"
+      }
+    },
+    "aggregate": {
+      "description": "Raíz del agregado: cuida los invariantes y acumula los eventos.",
+      "layer": "domain",
+      "base_path": "{modulo}/src/main/java/{paquete}/{bc}/domain/{agregado}/",
+      "files": [
+        "{Nombre}.java"
+      ],
+      "test_files": {
+        "unit": "{modulo}/src/test/java/{paquete}/{bc}/domain/{agregado}/{Nombre}Test.java"
+      }
+    },
+    "domain_service": {
+      "description": "Regla que no pertenece a un solo agregado. Sin estado ni recursos.",
+      "layer": "domain",
+      "base_path": "{modulo}/src/main/java/{paquete}/{bc}/domain/{agregado}/",
+      "files": [
+        "{Nombre}.java"
+      ],
+      "test_files": {
+        "unit": "{modulo}/src/test/java/{paquete}/{bc}/domain/{agregado}/{Nombre}Test.java"
+      }
+    },
+    "port": {
+      "description": "Interfaz con lo que el dominio necesita de afuera: un repositorio u otro contexto.",
+      "layer": "domain",
+      "base_path": "{modulo}/src/main/java/{paquete}/{bc}/domain/{agregado}/",
+      "files": [
+        "{Nombre}.java"
+      ]
+    },
+    "command": {
+      "description": "record con los datos de una intención del usuario, en imperativo: CrearReserva.",
+      "layer": "application",
+      "base_path": "{modulo}/src/main/java/{paquete}/{bc}/application/command/",
+      "files": [
+        "{Nombre}.java"
+      ]
+    },
+    "command_handler": {
+      "description": "Un caso de uso: cargar, invocar al agregado, guardar y publicar los eventos.",
+      "layer": "application",
+      "base_path": "{modulo}/src/main/java/{paquete}/{bc}/application/command/",
+      "files": [
+        "{Nombre}Handler.java"
+      ],
+      "test_files": {
+        "unit": "{modulo}/src/test/java/{paquete}/{bc}/application/command/{Nombre}HandlerTest.java"
+      }
+    },
+    "query": {
+      "description": "record con los parámetros de una consulta y record con su respuesta.",
+      "layer": "application",
+      "base_path": "{modulo}/src/main/java/{paquete}/{bc}/application/query/",
+      "files": [
+        "{Nombre}.java",
+        "{Nombre}View.java"
+      ]
+    },
+    "query_handler": {
+      "description": "Lee y devuelve la respuesta de una consulta, sin cambiar nada.",
+      "layer": "application",
+      "base_path": "{modulo}/src/main/java/{paquete}/{bc}/application/query/",
+      "files": [
+        "{Nombre}Handler.java"
+      ],
+      "test_files": {
+        "unit": "{modulo}/src/test/java/{paquete}/{bc}/application/query/{Nombre}HandlerTest.java"
+      }
+    },
+    "repository": {
+      "description": "Implementa el puerto de persistencia y traduce entre el agregado y lo que se guarda.",
+      "layer": "infrastructure",
+      "base_path": "{modulo}/src/main/java/{paquete}/{bc}/infrastructure/persistence/",
+      "files": [
+        "{Agregado}{Tecnologia}.java"
+      ],
+      "test_files": {
+        "integration": "{modulo}/src/test/java/{paquete}/{bc}/infrastructure/persistence/{Agregado}{Tecnologia}IT.java"
+      }
+    },
+    "acl": {
+      "description": "Traduce a otro contexto o a un servicio externo. Implementa un puerto del dominio propio.",
+      "layer": "infrastructure",
+      "base_path": "{modulo}/src/main/java/{paquete}/{bc}/infrastructure/acl/",
+      "files": [
+        "{Nombre}.java"
+      ],
+      "test_files": {
+        "integration": "{modulo}/src/test/java/{paquete}/{bc}/infrastructure/acl/{Nombre}IT.java"
+      }
+    },
+    "api": {
+      "description": "Entrada al contexto: traduce lo que recibe a un comando o consulta, y el resultado o el error a la respuesta.",
+      "layer": "api",
+      "base_path": "{modulo}/src/main/java/{paquete}/{bc}/api/",
+      "files": [
+        "{Nombre}Api.java"
+      ],
+      "test_files": {
+        "integration": "{modulo}/src/test/java/{paquete}/{bc}/api/{Nombre}ApiIT.java"
+      }
+    },
+    "shared": {
+      "description": "Tipos que comparten todos los contextos. Se agrega algo solo si dos contextos ya lo necesitan.",
+      "layer": "shared",
+      "base_path": "{modulo}/src/main/java/{paquete}/shared/domain/",
+      "files": [
+        "{Nombre}.java"
+      ],
+      "test_files": {
+        "unit": "{modulo}/src/test/java/{paquete}/shared/domain/{Nombre}Test.java"
+      }
+    },
+    "bootstrap": {
+      "description": "Clase con main. Es el único lugar que crea y conecta los adaptadores concretos. Se modifica para sumar lo de la historia.",
+      "layer": "bootstrap",
+      "base_path": "{modulo}/src/main/java/{paquete}/bootstrap/",
+      "files": [
+        "{Nombre}.java"
+      ],
+      "test_files": {
+        "integration": "{modulo}/src/test/java/{paquete}/bootstrap/{Nombre}IT.java"
+      }
+    }
+  },
+  "implementation_order": [
+    "value_object",
+    "domain_event",
+    "entity",
+    "aggregate",
+    "domain_service",
+    "port",
+    "command",
+    "command_handler",
+    "query",
+    "query_handler",
+    "repository",
+    "acl",
+    "api",
+    "bootstrap"
+  ],
+  "test_framework_config": {
+    "runner": "junit-jupiter",
+    "architecture_test": "ArquitecturaTest",
+    "naming": {
+      "unit": "*Test",
+      "integration": "*IT",
+      "bdd": "*BddTest"
+    },
+    "trivial_pieces": [
+      "domain_event",
+      "command",
+      "query",
+      "port",
+      "record sin validaciones",
+      "enum sin métodos propios",
+      "getter",
+      "constructor que solo asigna"
+    ]
+  },
+  "bdd_config": {
+    "entry_point": "La api del bounded context, con los adaptadores conectados como en bootstrap. Los escenarios van en el módulo bootstrap.",
+    "step_patterns": []
+  },
+  "quality_gates": {
+    "cyclomatic_complexity": {
+      "max_per_function": 10
+    },
+    "coverage": {
+      "min_percent": 90
+    }
+  },
+  "integration_checklist": [
+    "bootstrap crea y conecta el handler, el repositorio y la api nuevos",
+    "El pom.xml de cada módulo declara los módulos que usa",
+    "Un contexto nuevo figura en <modules> del pom.xml de la raíz y en las dependencias de bootstrap",
+    "Las bibliotecas nuevas están en el pom.xml del módulo que las usa; en el de domain, ninguna"
+  ],
+  "design_guide": "guides/hexagonal-ddd-bc.md"
+}
