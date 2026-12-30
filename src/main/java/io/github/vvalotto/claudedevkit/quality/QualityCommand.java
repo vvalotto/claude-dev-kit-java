@@ -4,7 +4,6 @@ import io.github.vvalotto.claudedevkit.KitCommand;
 import io.github.vvalotto.claudedevkit.check.PlanFiles;
 import io.github.vvalotto.claudedevkit.maven.JavaSource;
 import io.github.vvalotto.claudedevkit.maven.MavenProject;
-import io.github.vvalotto.claudedevkit.maven.TestCounts;
 import java.io.PrintWriter;
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -77,7 +76,6 @@ public final class QualityCommand implements Callable<Integer> {
                         .map(metric -> metric + ": " + accepted.get(metric))
                         .toList();
         OptionalDouble percent = coverage.percent();
-        TestCounts tests = TestCounts.read(MavenProject.read(kit.project()));
         return new QualityReport(
                 story,
                 LocalDate.ofInstant(kit.clock().instant(), ZoneId.systemDefault()).toString(),
@@ -88,7 +86,7 @@ public final class QualityCommand implements Callable<Integer> {
                         coverage.maxComplexity(),
                         coverage.averageComplexity(),
                         percent.isPresent() ? percent.getAsDouble() : null),
-                new QualityReport.Tests(tests.unit(), tests.integration()),
+                coverage.tests(),
                 new QualityReport.Limits(thresholds.maxComplexity(), thresholds.minCoverage()),
                 failures,
                 findings.warnings(),

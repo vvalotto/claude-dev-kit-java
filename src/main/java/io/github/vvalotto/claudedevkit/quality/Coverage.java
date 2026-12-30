@@ -26,14 +26,16 @@ final class Coverage {
     private static final double ROUNDING = 100.0;
 
     private final Path project;
+    private final TestCounts counts;
     private final List<Integer> complexities = new ArrayList<>();
     private final List<String> unmeasured = new ArrayList<>();
     private final List<RecordConstructor> constructors = new ArrayList<>();
     private int covered;
     private int total;
 
-    private Coverage(Path project) {
+    private Coverage(Path project, TestCounts counts) {
         this.project = project;
+        this.counts = counts;
     }
 
     /**
@@ -54,7 +56,7 @@ final class Coverage {
         MavenRun.require(
                 project,
                 List.of("org.jacoco:jacoco-maven-plugin:report", "-Djacoco.dataFile=" + data));
-        Coverage coverage = new Coverage(project.root());
+        Coverage coverage = new Coverage(project.root(), TestCounts.read(project));
         sources.stream().filter(source -> !source.isDescriptor()).forEach(coverage::read);
         return coverage;
     }
@@ -64,6 +66,11 @@ final class Coverage {
         return total == 0
                 ? OptionalDouble.empty()
                 : OptionalDouble.of(round(PERCENT * covered / total));
+    }
+
+    /** Tests que corrieron al medir. */
+    QualityReport.Tests tests() {
+        return new QualityReport.Tests(counts.unit(), counts.integration());
     }
 
     int maxComplexity() {
