@@ -67,6 +67,8 @@ Repetí para cada tarea `T{n}` pendiente, en el orden del plan (ya está ordenad
 
 Si la tarea declara `Contrato: ninguno — {motivo}` (conexión entre clases, `pom.xml`, plantillas), no tiene API que testear de forma aislada: saltá los pasos 4.3 a 4.5, hacé 4.2 como implementación directa y seguí en el 4.6. Su verificación llega en las Fases 5 y 6.
 
+Si el perfil no define un test `unit` para el componente en `test_files` (los que usan archivos, red o base de datos, y el punto de entrada), hacé lo mismo: 4.2 como implementación directa y seguí en el 4.6. En `test-design.md` escribí la sección `## T{n} — {nombre}` con una línea: `Se prueba en la Fase 5: {motivo}`. Si al implementarlo aparece lógica que se puede probar sin ese recurso, no va ahí: detenete y proponé llevarla a una clase propia, en la Fase 2.
+
 ### 4.2 Crear el esqueleto desde el contrato
 
 Creá los archivos de la tarea con las firmas exactas del `Contrato:`, con Javadoc, y el cuerpo de cada método y de cada constructor con lógica:
@@ -135,7 +137,7 @@ Implementá los cuerpos hasta que los tests de la tarea pasen:
 .claude/kit test unit
 ```
 
-Compila todo el proyecto y corre todos los tests unitarios, no solo los de la tarea. Los archivos que no son Java (plantillas, CSS) se revisan por lectura.
+Compila todo el proyecto y corre todos los tests unitarios, no solo los de la tarea. Si el proyecto todavía no tiene ninguno, porque las primeras tareas son triviales, `kit test unit` falla con `No se ejecutó ningún test`: en ese caso alcanza con que `./mvnw -q compile` termine sin errores. Los archivos que no son Java (plantillas, CSS) se revisan por lectura.
 
 ### 4.7 🔴 STOP — Presentar la tarea y obtener aprobación
 

@@ -2,7 +2,7 @@
 
 Framework para desarrollo asistido con Claude Code en proyectos Java: lleva una historia de usuario de punta a punta, con BDD, tests y control de calidad. Es la versión Java de [claude-dev-kit](https://github.com/vvalotto/claude-dev-kit).
 
-> **Estado:** en construcción, hito 2 de 6. Ya se puede instalar en un proyecto, pero todavía no se completó una historia real de punta a punta. Eso es la v0.1.
+> **Estado:** en construcción, hito 3 de 6. Una historia real ya pasó por las diez fases, en [`examples/csv-tool`](examples/csv-tool/README.md). Falta repetirlo con otra historia en una sesión nueva de Claude Code. Eso es la v0.1.
 
 ## Qué hay hoy
 
@@ -13,6 +13,8 @@ Framework para desarrollo asistido con Claude Code en proyectos Java: lleva una 
 | `skills/track-*` | Pausar, reanudar y ver el tiempo de cada historia |
 | `skills/adapt-project/` | Copia del kit base, sin adaptar. No se instala. Ver [UPSTREAM.md](UPSTREAM.md) |
 | `templates/` | Plantillas de escenarios, tests, plan, reporte y `pom.xml` |
+| `examples/csv-tool/` | Proyecto de ejemplo, con los artefactos que dejó cada fase |
+| `docs/hallazgos.md` | [Qué falló al usar el kit y qué se corrigió](docs/hallazgos.md) |
 | `docs/decisiones/` | [Registro de decisiones](docs/decisiones/README.md) |
 
 ## Cómo compilar
