@@ -1,0 +1,85 @@
+{
+  "profile_metadata": {
+    "name": "generic-java",
+    "display_name": "Java genérico",
+    "description": "Bibliotecas, herramientas y servicios en Java sin framework ni capas obligatorias. Funciona con uno o varios módulos Maven.",
+    "target_stack": "Java 21 o posterior, Maven"
+  },
+  "variables": {
+    "architecture_pattern": {
+      "default": "generic"
+    }
+  },
+  "component_structure": {
+    "clase": {
+      "description": "Clase, record, enum o interfaz con una responsabilidad.",
+      "base_path": "src/main/java/{paquete}/",
+      "files": ["{Nombre}.java"],
+      "test_files": {
+        "unit": "src/test/java/{paquete}/{Nombre}Test.java",
+        "integration": "src/test/java/{paquete}/{Origen}{Destino}IT.java"
+      }
+    },
+    "recurso": {
+      "description": "Clase que usa archivos, red o base de datos. Solo tiene test de integración.",
+      "base_path": "src/main/java/{paquete}/",
+      "files": ["{Nombre}.java"],
+      "test_files": {
+        "integration": "src/test/java/{paquete}/{Origen}{Destino}IT.java"
+      }
+    },
+    "paquete": {
+      "description": "Paquete nuevo. Su package-info.java explica para qué sirve.",
+      "base_path": "src/main/java/{paquete}/",
+      "files": ["package-info.java"]
+    },
+    "punto_de_entrada": {
+      "description": "Clase con main o fachada pública: interpreta la entrada y delega.",
+      "base_path": "src/main/java/{paquete}/",
+      "files": ["{Nombre}.java"],
+      "test_files": {
+        "integration": "src/test/java/{paquete}/{Nombre}IT.java"
+      }
+    }
+  },
+  "implementation_order": [
+    "excepciones",
+    "records y enums",
+    "interfaces",
+    "clases con lógica",
+    "clases que usan archivos, red o base de datos",
+    "punto de entrada"
+  ],
+  "test_framework_config": {
+    "runner": "junit-jupiter",
+    "naming": {
+      "unit": "*Test",
+      "integration": "*IT",
+      "bdd": "*BddTest"
+    },
+    "trivial_pieces": [
+      "record sin validaciones",
+      "enum sin métodos propios",
+      "getter o setter",
+      "constructor que solo asigna"
+    ]
+  },
+  "bdd_config": {
+    "entry_point": "La fachada pública del proyecto o la clase con main.",
+    "step_patterns": []
+  },
+  "quality_gates": {
+    "cyclomatic_complexity": {
+      "max_per_function": 10
+    },
+    "coverage": {
+      "min_percent": 95
+    }
+  },
+  "integration_checklist": [
+    "El punto de entrada crea y conecta la clase nueva",
+    "En un proyecto de varios módulos, el pom.xml del módulo que la usa declara la dependencia",
+    "Las bibliotecas nuevas están en el pom.xml con su versión"
+  ],
+  "design_guide": "guides/generic-java.md"
+}

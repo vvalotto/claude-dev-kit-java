@@ -37,14 +37,14 @@
 ## Tareas
 
 - [ ] T1 — {Nombre del componente} ({tipo})
-  - `{ruta/archivo.py}`: {responsabilidad principal}
+  - `{modulo/src/main/java/paquete/Archivo.java}`: {responsabilidad principal}
   - Contrato:
-    - `{Clase.metodo(param: tipo) -> retorno}` — {excepciones / precondiciones}
+    - `{Retorno Clase.metodo(Tipo parametro)}` — {excepciones / precondiciones}
   - Cubre: AC1
 - [ ] T2 — {Nombre del componente} ({tipo})
-  - `{ruta/archivo.py}`: {responsabilidad principal}
+  - `{modulo/src/main/java/paquete/Archivo.java}`: {responsabilidad principal}
   - Contrato:
-    - `{Clase.metodo(param: tipo) -> retorno}`
+    - `{Retorno Clase.metodo(Tipo parametro)}`
   - Cubre: AC1, AC2
 - [ ] T3 — Integración
   - {punto de conexión con un elemento existente}

@@ -6,29 +6,29 @@
 
 **Principios**
 
-- BDD verifica el comportamiento **desde el punto de vista del usuario**, entrando por el **punto de entrada público** del sistema (UI, API o fachada). La Fase 5 verifica el uso entre módulos; esta, el comportamiento que prometen los criterios de aceptación.
-- Los módulos propios son reales; solo se sustituye el borde externo (red, terceros, reloj). Los `Then` verifican resultados **observables** en el punto de entrada, nunca atributos internos de las clases.
-- Un escenario que pytest nunca ejecutó no falla: no aparece. Por eso el cierre de la fase es un cruce mecánico entre el `.feature` y el JUnit, no la lectura del resumen de pytest.
+- BDD verifica el comportamiento **desde el punto de vista del usuario**, entrando por el **punto de entrada público** del sistema (UI, API o fachada). La Fase 5 verifica el uso entre clases; esta, el comportamiento que prometen los criterios de aceptación.
+- El código propio es real; solo se sustituye el borde externo (red, terceros, reloj). Los `Then` verifican resultados **observables** en el punto de entrada, nunca atributos internos de las clases.
+- Un escenario que nunca se ejecutó no falla: no aparece. Por eso el cierre de la fase es un cruce mecánico entre el `.feature` y los resultados que escribe Cucumber, no la lectura del resumen de los tests.
 
 ---
 
 ## Paso 1 🔴 — Verificar precondiciones
 
 ```bash
-python .claude/scripts/validate-setup.py --context {US_ID}
+.claude/kit context {US_ID}
 ```
 
 Leé `bdd` de `docs/plans/{US_ID}-context.md`:
 
-- `bdd: false` → esta fase **no aplica**. No ejecutes ningún otro paso y devolvé el control al orquestador (`skill.md`).
+- `bdd: false` → esta fase **no aplica**. No ejecutes ningún otro paso y devolvé el control al orquestador (`SKILL.md`).
 - `bdd: true` → seguí.
 
 Si `docs/plans/{US_ID}-test-design.md` tiene la sección `## Verificación manual`, anotá los números de esos criterios como `{MANUAL}` (por ejemplo `3,5`). Si no existe la sección, `{MANUAL}` queda vacío y omitís `--manual` en los comandos siguientes.
 
 ```bash
-python .claude/scripts/validate-setup.py --plan {US_ID} --criteria {M} --complete
-python .claude/scripts/validate-setup.py --feature {US_ID} --criteria {M} --manual {MANUAL}
-pytest -q
+.claude/kit plan {US_ID} --criteria {M} --complete
+.claude/kit feature {US_ID} --criteria {M} --manual {MANUAL}
+.claude/kit test all
 ```
 
 `{M}` es la cantidad de criterios de aceptación de la HU. Si alguno falla, **no avances**: volvé a la fase que corresponda.
@@ -38,7 +38,7 @@ pytest -q
 ## Paso 2 🔴 — Iniciar tracking
 
 ```bash
-python .claude/tracking/tracker_cli.py start-phase 6 "Validación BDD"
+.claude/kit track start-phase 6 "Validación BDD"
 ```
 
 ---
@@ -47,31 +47,26 @@ python .claude/tracking/tracker_cli.py start-phase 6 "Validación BDD"
 
 Leé:
 
-1. `bdd_config` del perfil (`.claude/skills/implement-us/customizations/{profile}.json`). Toda clave que el perfil no defina se toma del `bdd_config` de `.claude/skills/implement-us/config.json`.
-2. El template de steps que indica `bdd_config.steps_template` (ruta relativa a `.claude/`): es la **estructura de referencia**; no lo copies literal.
+1. `bdd_config` del perfil (`.claude/skills/implement-us/customizations/{profile}.json`). Todas sus claves son opcionales.
+2. Las plantillas `.claude/templates/bdd/Steps.java.tpl` (o la que indique `bdd_config.steps_template`) y `.claude/templates/bdd/BddTest.java.tpl`: son la **estructura de referencia**; no las copies literal.
 3. La guía de diseño del perfil (`design_guide`): punto de entrada público, clases base del proyecto.
-4. El `.feature` `tests/features/{US_ID}-{slug}.feature`: sus escenarios y su redacción exacta.
+4. El `{US_ID}-{slug}.feature`, en `src/test/resources/features/` del módulo que eligió la Fase 1: sus escenarios y su redacción exacta.
 
 ---
 
 ## Paso 4 — Implementar los steps
 
-Escribí `tests/step_defs/test_{slug}_steps.py` con:
+En el módulo del `.feature`, dentro de `src/test/java`:
 
-```python
-from pytest_bdd import scenarios, given, when, then, parsers
-
-scenarios('../features/{US_ID}-{slug}.feature')
-```
-
-`scenarios(...)` enlaza **todos** los escenarios del archivo; no uses un `@scenario` por escenario, porque un escenario nuevo o renombrado quedaría sin enlazar sin avisar.
+1. **Clase que ejecuta los escenarios:** `{Modulo}BddTest.java`. Hay **una por módulo**: si ya existe, no la toques. Si no, creála con la plantilla. Ejecuta todos los `.feature` de la carpeta, así un escenario nuevo no queda afuera.
+2. **Steps:** `{Tema}Steps.java`, en el paquete que esa clase indica en `GLUE_PROPERTY_NAME` o en uno que esté adentro.
 
 Reglas:
 
-- Cada step coincide con la redacción exacta del `.feature`. Los pasos repetidos entre escenarios se reutilizan; los compartidos entre features van en `tests/step_defs/conftest.py`.
-- `Given` prepara el estado por el punto de entrada o con fixtures; `When` ejecuta la acción del usuario; `Then` verifica lo que el usuario puede observar (texto en pantalla, código HTTP y cuerpo, archivo producido).
-- El estado compartido entre steps vive en una fixture `context`; los escenarios son independientes entre sí.
-- Qt en modo offscreen (`QT_QPA_PLATFORM=offscreen`); las esperas se hacen con `qtbot.waitSignal`, nunca con `sleep`.
+- Cada step coincide con la redacción exacta del `.feature`. Un mismo texto puede estar en **una sola** clase del módulo: si dos lo definen, Cucumber falla. Antes de escribir un paso, buscá si ya existe. Los que comparten varios `.feature` van en una clase aparte.
+- `Given` prepara el estado por el punto de entrada o con los datos de prueba; `When` ejecuta la acción del usuario; `Then` verifica lo que el usuario puede observar (texto en pantalla, código HTTP y cuerpo, archivo producido).
+- El estado compartido entre steps vive en atributos de la clase: Cucumber crea un objeto nuevo por escenario. Los escenarios son independientes entre sí; nada de atributos `static`.
+- Si hay que esperar algo, esperá el evento o la condición con un tiempo límite; nunca con `Thread.sleep`.
 - Los criterios de `{MANUAL}` no tienen escenario: no los implementes acá.
 
 ---
@@ -79,24 +74,24 @@ Reglas:
 ## Paso 5 🔴 — Ejecutar
 
 ```bash
-pytest tests/step_defs/ -q --junit-xml=reports/bdd-results.xml
-pytest -q
+.claude/kit test bdd
+.claude/kit test all
 ```
 
-La segunda corrida confirma que BDD no rompió las fases anteriores.
+La segunda corrida confirma que BDD no rompió las fases anteriores. Si un paso no tiene quien lo ejecute, Cucumber lo informa como `undefined`: el texto no coincide o la clase está fuera del paquete indicado.
 
 ---
 
 ## Paso 6 🔴 — Cruzar el feature con los resultados
 
 ```bash
-python .claude/scripts/validate-setup.py --bdd-results {US_ID} --criteria {M} --manual {MANUAL}
+.claude/kit bdd-results {US_ID} --criteria {M} --manual {MANUAL}
 ```
 
 Comprueba que:
 
-- cada `Scenario:` del `.feature` aparece ejecutado en el JUnit (un escenario ausente significa que no se enlazó o no corrió);
-- ninguno falló, dio error ni quedó saltado;
+- cada `Scenario:` del `.feature` aparece ejecutado en los resultados (si falta, no corrió);
+- ninguno falló, dio error, quedó saltado ni pasó sin ejecutar pasos;
 - cada `AC1…AC{M}` (salvo los de `{MANUAL}`) tiene al menos un escenario pasando.
 
 Si falla, seguí con el Paso 7. No avances hasta que pase.
@@ -108,8 +103,8 @@ Si falla, seguí con el Paso 7. No avances hasta que pase.
 Leé el mensaje completo del escenario fallido y ubicá el origen:
 
 - **La implementación no cumple el escenario** → reabrí la tarea (`- [ ] T{n}`) y volvé a la Fase 3.
-- **El step está mal escrito** (redacción que no coincide, fixture incorrecta) → corregilo acá.
-- **El escenario está mal redactado o es ambiguo** → proponele el cambio al usuario. Cualquier modificación del `.feature` debe volver a pasar `validate-setup.py --feature {US_ID} --criteria {M} --manual {MANUAL}` y contar con su **[aprobar]**. Si el cambio toca la lógica de la HU, volvé a la Fase 1.
+- **El step está mal escrito** (redacción que no coincide, datos mal preparados) → corregilo acá.
+- **El escenario está mal redactado o es ambiguo** → proponele el cambio al usuario. Cualquier modificación del `.feature` debe volver a pasar `kit feature {US_ID} --criteria {M} --manual {MANUAL}` y contar con su **[aprobar]**. Si el cambio toca la lógica de la HU, volvé a la Fase 1.
 
 Repetí los Pasos 5 y 6. Si tras 2 intentos de corrección sigue fallando, informá al usuario antes de continuar.
 
@@ -119,9 +114,9 @@ Repetí los Pasos 5 y 6. Si tras 2 intentos de corrección sigue fallando, infor
 
 Presentá al usuario:
 
-- la tabla `ACn → escenario → resultado`, tomada del JUnit;
+- la tabla `ACn → escenario → resultado`, tomada de `kit bdd-results`;
 - los criterios de verificación manual (`{MANUAL}`) con el procedimiento de `## Verificación manual`, para que los confirme;
-- el resultado de `pytest -q`.
+- el resultado de `kit test all`.
 
 Pedí una de estas tres respuestas (vocabulario común, ver `conventions.md`):
 
@@ -135,8 +130,8 @@ Cualquier otra respuesta no se interpreta: preguntá cuál de las tres opciones 
 
 ## ✅ Checklist de Salida
 
-- [ ] `validate-setup.py --bdd-results {US_ID} --criteria {M}` pasó sin errores.
-- [ ] `pytest -q` pasa completo.
+- [ ] `kit bdd-results {US_ID} --criteria {M}` pasó sin errores.
+- [ ] `kit test all` pasa completo.
 - [ ] Los steps entran por el punto de entrada público y verifican resultados observables.
 - [ ] Los criterios de verificación manual fueron confirmados por el usuario (si hay).
 - [ ] El usuario respondió **[aprobar]**.
@@ -148,10 +143,10 @@ Si algún ítem queda sin marcar, no cierres la fase.
 ## Paso 9 🔴 — Cerrar tracking
 
 ```bash
-python .claude/tracking/tracker_cli.py end-phase 6
+.claude/kit track end-phase 6
 ```
 
-Informá en una línea: `✅ Fase 6 completa: {N} escenarios pasando para {M} criterios`. Devolvé el control al orquestador (`skill.md`), que decide la próxima fase.
+Informá en una línea: `✅ Fase 6 completa: {N} escenarios pasando para {M} criterios`. Devolvé el control al orquestador (`SKILL.md`), que decide la próxima fase.
 
 ---
 

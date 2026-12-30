@@ -11,7 +11,7 @@
 Validá el contexto generado en Fase 0:
 
 ```bash
-python .claude/scripts/validate-setup.py --context {US_ID}
+.claude/kit context {US_ID}
 ```
 
 Si falla, **no avances**: informá qué falta y completá Fase 0 primero.
@@ -19,10 +19,10 @@ Si falla, **no avances**: informá qué falta y completá Fase 0 primero.
 Leé `bdd` de `docs/plans/{US_ID}-context.md`. Si es `true`, verificá que existe el feature de la Fase 1:
 
 ```bash
-ls tests/features/{US_ID}-*.feature
+find . -path "*/src/test/resources/features/{US_ID}-*.feature" -not -path "*/target/*"
 ```
 
-Si no existe, **no avances**: la Fase 1 quedó incompleta.
+Si no muestra ninguno, **no avances**: la Fase 1 quedó incompleta.
 
 Buscá un plan previo:
 
@@ -39,7 +39,7 @@ Si existe, preguntá al usuario **[reutilizar]** (conservalo y saltá al Paso 7 
 Ejecutá antes de cualquier otra acción en esta fase:
 
 ```bash
-python .claude/tracking/tracker_cli.py start-phase 2 "Generación del Plan de Implementación"
+.claude/kit track start-phase 2 "Generación del Plan de Implementación"
 ```
 
 ---
@@ -51,14 +51,18 @@ python .claude/tracking/tracker_cli.py start-phase 2 "Generación del Plan de Im
 3. Leé `component_structure` del perfil activo (`.claude/skills/implement-us/customizations/{profile}.json`). De ahí salen los componentes posibles, sus archivos y sus rutas (`base_path`).
 4. Si `architecture_doc` no es `none`, leelo: sus convenciones tienen prioridad sobre el perfil.
 5. Si `architecture_match` es `false`, avisalo en el plan: el perfil no coincide con el código real, y los componentes se definen según el patrón del proyecto.
-6. **Contrato.** Para cada componente, derivá sus firmas públicas a partir de los criterios (AC), de las reglas de la guía de diseño del perfil (`design_guide`) y del `architecture_doc`. No inventes clases base ni rutas de import: si el proyecto ya tiene una clase base, usala.
-7. **Perfiles BC-first** (`bc_feature`): `implementation_order` es el orden obligatorio. Incluí solo los componentes de esa lista que la US necesita, respetando el orden.
+6. **Contrato.** Para cada componente, derivá sus firmas públicas a partir de los criterios (AC), de las reglas de la guía de diseño del perfil (`design_guide`) y del `architecture_doc`. No inventes clases base ni paquetes: si el proyecto ya tiene una clase base, usala. Cada firma lleva los tipos y las excepciones, por ejemplo `Reserva Agenda.reservar(Rango rango)` — lanza `HorarioOcupado`.
+7. **Orden.** Si el perfil define `implementation_order`, es el orden obligatorio. Incluí solo los componentes de esa lista que la US necesita.
+8. **Módulo de cada archivo.** Listá los módulos que declara el `pom.xml` de la raíz (`<modules>`; si no hay, el proyecto tiene uno solo).
+   - Si `.claude/config.json` tiene `module_layout`, buscá esa opción en `module_layouts.options` del perfil: dice qué módulo le toca a cada tipo de componente. No cambies la división desde una US.
+   - Si no la tiene, ubicá cada componente en el módulo donde ya está el código relacionado.
+   - Si la US necesita un módulo nuevo, creálo en la **primera tarea** del plan: su `pom.xml`, su entrada en `<modules>` y las dependencias entre módulos. Esa tarea lleva `Contrato: ninguno — solo configuración`.
 
 ---
 
 ## Paso 4 — Identificar dependencias e integración
 
-1. Revisá el código existente en las rutas de `base_path` de los componentes y en los puntos de registro del perfil (por ejemplo Factory/Coordinator, `app/__init__.py`, contenedor de dependencias).
+1. Revisá el código existente en las rutas de `base_path` de los componentes y en los puntos de registro del perfil (por ejemplo la clase con `main`, la que crea y conecta los objetos, o el `pom.xml` de un módulo).
 2. Armá una tabla con una fila por cada elemento que la US toca:
 
    | Elemento | ¿Existe? | Acción |
@@ -66,21 +70,21 @@ python .claude/tracking/tracker_cli.py start-phase 2 "Generación del Plan de Im
    | `{nombre}` (`{ruta}`) | sí / no | reutilizar / modificar / crear |
 
 3. Dependencias de otras US: solo las que declara la HU. Si no declara ninguna, escribí "ninguna".
-4. Librerías externas nuevas: listalas, pero no las instales en esta fase.
+4. Bibliotecas nuevas: listalas con su versión, pero no toques el `pom.xml` en esta fase.
 5. Si algo imprescindible no existe y no es parte de la US, marcalo `⚠ bloqueante` y planteáselo al usuario en el Paso 7. No lo resuelvas por tu cuenta.
 
 ---
 
 ## Paso 5 — Generar el plan
 
-Escribí `docs/plans/{US_ID}-plan.md` usando `.claude/templates/planning/implementation-plan.md` como estructura. Si el perfil define `snippets.integration_checklist`, usalo como guía de la tarea de integración.
+Escribí `docs/plans/{US_ID}-plan.md` usando `.claude/templates/planning/implementation-plan.md` como estructura. Si el perfil define `integration_checklist`, usalo como guía de la tarea de integración.
 
 **Reglas del plan:**
 
-- **Una tarea = un componente.** Cada tarea lleva un único checkbox con el formato `- [ ] T{n} — {Componente} ({tipo})`; los archivos van debajo como subitems **sin** checkbox, con su responsabilidad, el `Contrato:` y la línea `Cubre: AC1, AC2`. La Fase 3 marca el checkbox al terminar la tarea y usa `T{n}` para identificarla.
-- **Contrato.** Cada tarea lleva `Contrato:` con las firmas públicas como subitems (nombre, parámetros con tipo, retorno y, tras un guion largo, excepciones y precondiciones relevantes). Si el componente no tiene API propia (cableado, templates, CSS, JavaScript), escribí `Contrato: ninguno — {motivo}`; no puede quedar vacío. En la Fase 3 los tests de caja negra se diseñan a partir de este contrato, antes de implementar.
+- **Una tarea = un componente.** Cada tarea lleva un único checkbox con el formato `- [ ] T{n} — {Componente} ({tipo})`; los archivos van debajo como subitems **sin** checkbox, con la ruta desde la raíz del proyecto entre acentos graves y su responsabilidad, el `Contrato:` y la línea `Cubre: AC1, AC2`. La Fase 3 marca el checkbox al terminar la tarea y usa `T{n}` para identificarla.
+- **Contrato.** Cada tarea lleva `Contrato:` con las firmas públicas como subitems (nombre, parámetros con tipo, retorno y, tras un guion largo, excepciones y precondiciones relevantes). Si el componente no tiene API propia (conexión entre clases, `pom.xml`, plantillas, CSS), escribí `Contrato: ninguno — {motivo}`; no puede quedar vacío. En la Fase 3 los tests de caja negra se diseñan a partir de este contrato, antes de implementar.
 - **Trazabilidad.** La matriz `ACn → tareas` incluye todos los criterios. Un criterio sin tarea significa que el plan está incompleto.
-- **Orden.** Primero las tareas que no dependen de otras (modelo/schema antes que controlador/router). En perfiles BC-first, el `implementation_order` del perfil: cada tarea solo requiere que su dependencia exista e importe, no que esté testeada.
+- **Orden.** Primero las tareas que no dependen de otras (los datos antes que las clases que los usan). Si el perfil define `implementation_order`, ese orden: cada tarea solo requiere que su dependencia exista y compile, no que esté testeada.
 - **Integración.** Es la última tarea (conexión con los elementos existentes que el Paso 4 marcó como `modificar`).
 - **Fuera del plan:** tests (Fases 4, 5 y 6), quality gates (Fase 7), documentación y reporte. Tampoco estimaciones de tiempo.
 
@@ -89,7 +93,7 @@ Escribí `docs/plans/{US_ID}-plan.md` usando `.claude/templates/planning/impleme
 ## Paso 6 🔴 — Validar el plan
 
 ```bash
-python .claude/scripts/validate-setup.py --plan {US_ID} --criteria {M}
+.claude/kit plan {US_ID} --criteria {M}
 ```
 
 Comprueba que:
@@ -129,7 +133,7 @@ Cualquier otra respuesta no se interpreta: preguntá cuál de las tres opciones 
 ## ✅ Checklist de Salida
 
 - [ ] `docs/plans/{US_ID}-plan.md` existe en disco.
-- [ ] `validate-setup.py --plan {US_ID} --criteria {M}` pasó sin errores.
+- [ ] `kit plan {US_ID} --criteria {M}` pasó sin errores.
 - [ ] Todos los criterios `AC1…AC{M}` están cubiertos por al menos una tarea.
 - [ ] Cada tarea tiene su `Contrato:` y el usuario lo aprobó junto con el plan.
 - [ ] El usuario respondió **[aprobar]**.
@@ -141,10 +145,10 @@ Si algún ítem queda sin marcar, no cierres la fase.
 ## Paso 8 🔴 — Cerrar tracking
 
 ```bash
-python .claude/tracking/tracker_cli.py end-phase 2
+.claude/kit track end-phase 2
 ```
 
-Informá en una línea: `✅ Fase 2 completa: {N} tareas para {M} criterios`. Devolvé el control al orquestador (`skill.md`), que decide la próxima fase.
+Informá en una línea: `✅ Fase 2 completa: {N} tareas para {M} criterios`. Devolvé el control al orquestador (`SKILL.md`), que decide la próxima fase.
 
 ---
 

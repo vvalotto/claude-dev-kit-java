@@ -1,10 +1,20 @@
-# Skill: implement-us
+---
+name: implement-us
+description: Implementa una historia de usuario de punta a punta en un proyecto Java, con BDD, plan, tests, calidad, documentación y reporte.
+argument-hint: "US-XXX [--producto NOMBRE]"
+allowed-tools: Bash(.claude/kit *)
+disable-model-invocation: true
+---
 
-**Comando:** `/implement-us`
+# implement-us
+
+Argumentos recibidos: $ARGUMENTS
 
 Implementa una Historia de Usuario (US) de punta a punta: contexto, BDD, plan, código, tests, calidad, documentación y reporte. Este archivo es el **orquestador**: decide qué fase corre y cuándo. El trabajo de cada fase está en `phases/phase-N-*.md`.
 
-> Si ningún perfil de `customizations/` describe la arquitectura real del proyecto, corré `/adapt-project` una vez antes de la primera US: genera un perfil calibrado.
+Las rutas a `phases/`, `guides/` y `customizations/` son relativas a `.claude/skills/implement-us/`. Los comandos `.claude/kit` se corren desde la raíz del proyecto.
+
+> Si el proyecto se aparta del perfil en algo (rutas, capas, convenciones), documentalo en `docs/plans/PROJECT-CONTEXT.md`: prevalece sobre el perfil.
 
 ---
 
@@ -15,7 +25,7 @@ Implementa una Historia de Usuario (US) de punta a punta: contexto, BDD, plan, c
 /implement-us US-001 --producto {PRODUCT}
 ```
 
-- `US-XXX`: identificador de la Historia de Usuario (obligatorio).
+- `US-XXX`: identificador de la Historia de Usuario (obligatorio). Si no vino en los argumentos, preguntalo antes de empezar.
 - `--producto`: nombre del producto o módulo (opcional, default `main`).
 
 Si la HU no lleva BDD, no se indica acá: lo decide el usuario en la Fase 0 y queda en `bdd: false` y en `phases` del contexto.
@@ -28,8 +38,8 @@ Si la HU no lleva BDD, no se indica acá: lo decide el usuario en la Fase 0 y qu
 |--------|--------|
 | **Plan** (`docs/plans/{US_ID}-plan.md`) | *Qué* se implementa: tareas, archivos, contrato |
 | **Perfil** (`customizations/{perfil}.json`) y su guía (`guides/`) | *Cómo*: estructura, convenciones, herramientas |
-| **Contexto** (`docs/plans/{US_ID}-context.md`) | Perfil activo, `bdd`, `phases`, arquitectura, CodeGuard |
-| **`pyproject.toml` del proyecto** | Umbrales de calidad (el perfil solo los sugiere) |
+| **Contexto** (`docs/plans/{US_ID}-context.md`) | Perfil activo, `bdd`, `phases`, arquitectura |
+| **`softwarelimpio.toml` del proyecto** | Umbrales de calidad (el perfil solo los sugiere) |
 
 Precedencia ante discrepancias: documento de arquitectura del proyecto > perfil > lo que ya hace el código. Las rutas de todos los artefactos están en [`artifacts.md`](./artifacts.md).
 
@@ -47,7 +57,7 @@ Valores que viajan entre fases: `{US_ID}`, `{US_TITLE}`, `{STORY_POINTS}`, `{PRO
 | 3 | [`phase-3-implementation.md`](./phases/phase-3-implementation.md) | Código, tarea por tarea, con tests de caja negra primero | Cada componente |
 | 4 | [`phase-4-unit-tests.md`](./phases/phase-4-unit-tests.md) | Tests unitarios de caja blanca y cobertura de ramas | Tests |
 | 5 | [`phase-5-integration-tests.md`](./phases/phase-5-integration-tests.md) | Tests de integración por dependencia | Tests |
-| 6 | [`phase-6-bdd-validation.md`](./phases/phase-6-bdd-validation.md) | Steps BDD ejecutados y verificaciones manuales | Resultado |
+| 6 | [`phase-6-bdd-validation.md`](./phases/phase-6-bdd-validation.md) | Escenarios ejecutados y verificaciones manuales | Resultado |
 | 7 | [`phase-7-quality-gates.md`](./phases/phase-7-quality-gates.md) | `quality.json` (solo archivos del plan) | Resultado |
 | 8 | [`phase-8-documentation.md`](./phases/phase-8-documentation.md) | Docs y CHANGELOG actualizados | Documentación |
 | 9 | [`phase-9-final-report.md`](./phases/phase-9-final-report.md) | Reporte final y cierre del tracking | Reporte |
@@ -73,7 +83,7 @@ Una fase con checklist de salida incompleto no cierra. El orquestador no salta f
 El **tracking es la autoridad**: `end-phase` solo corre después de la aprobación del usuario, así que una fase completada en el tracking es una fase aprobada.
 
 ```bash
-python .claude/tracking/tracker_cli.py status
+.claude/kit track status
 ```
 
 - Si hay una **fase en curso**, se retoma esa. `start-phase` sobre una fase abierta la continúa, no la duplica; la fase vuelve a correr desde su Paso 1 y respeta los artefactos ya generados.
@@ -91,25 +101,25 @@ Si una fase falla por algo cuyo origen está en otra anterior (un plan incomplet
 3. El usuario aprueba de nuevo **solo lo que cambió** (un feature o un plan nuevo). Lo que no cambió se confirma con una línea.
 4. `start-phase` sobre una fase ya cerrada abre una entrada nueva: el tiempo de la repetición queda registrado aparte.
 
-Si tras **2 intentos** la fase sigue fallando, informá al usuario y no sigas por tu cuenta. El detalle de cada fase está en su sección "Si esta fase falla".
+Si tras **2 intentos** la fase sigue fallando, informá al usuario y no sigas por tu cuenta. La regla completa está en `conventions.md` §6.
 
 ---
 
 ## Tracking de tiempo
 
-Registra tiempo **real** por fase y por tarea (el skill no maneja estimaciones). Las fases invocan estos comandos en sus pasos 🔴:
+Registra tiempo **real** por fase y por tarea (el skill no maneja estimaciones). Una historia ya medida no se pisa: para rehacerla, `init` lleva `--replace`. Las fases invocan estos comandos en sus pasos 🔴:
 
 | Comando | Cuándo |
 |---------|--------|
-| `tracker_cli.py init {US_ID} "{US_TITLE}" {STORY_POINTS} {PRODUCT}` | Solo en la Fase 0, antes de `start-phase 0` |
-| `tracker_cli.py start-phase N "Nombre"` | Al empezar cada fase |
-| `tracker_cli.py end-phase N` | Al cerrar cada fase, después de la aprobación |
-| `tracker_cli.py start-task {ID} "Nombre" {TIPO}` | Al iniciar cada tarea de la Fase 3 |
-| `tracker_cli.py end-task {ID} [archivo]` | Al terminar cada tarea de la Fase 3 |
-| `tracker_cli.py status` | Estado: fase en curso y fases completadas |
-| `tracker_cli.py end` | Solo en la Fase 9, después de `end-phase 9` |
+| `kit track init {US_ID} "{US_TITLE}" {STORY_POINTS} {PRODUCT}` | Solo en la Fase 0, antes de `start-phase 0` |
+| `kit track start-phase N "Nombre"` | Al empezar cada fase |
+| `kit track end-phase N` | Al cerrar cada fase, después de la aprobación |
+| `kit track start-task {ID} "Nombre" {TIPO}` | Al iniciar cada tarea de la Fase 3 |
+| `kit track end-task {ID} [archivo]` | Al terminar cada tarea de la Fase 3 |
+| `kit track status` | Estado: fase en curso y fases completadas |
+| `kit track end` | Solo en la Fase 9, después de `end-phase 9` |
 
-Todos se invocan como `python .claude/tracking/tracker_cli.py <comando>`. `end-phase` cierra una fase; `end` cierra el tracking completo de la US. Para pausar, retomar o ver reportes: `/track-pause`, `/track-resume`, `/track-status`, `/track-report`, `/track-history`.
+Todos se invocan como `.claude/kit track <comando>`. `end-phase` cierra una fase; `end` cierra el tracking completo de la US. Para pausar, retomar o ver reportes: `/track-pause`, `/track-resume`, `/track-status`, `/track-report`, `/track-history`.
 
 ---
 
@@ -117,9 +127,5 @@ Todos se invocan como `python .claude/tracking/tracker_cli.py <comando>`. `end-p
 
 - [`artifacts.md`](./artifacts.md): rutas canónicas y artefactos de cada fase.
 - [`conventions.md`](./conventions.md): convención de los archivos de fase.
-- `config.json` y `customizations/*.json`: configuración base y perfiles.
+- `customizations/*.json`: perfiles.
 - `guides/{perfil}.md`: guía de diseño de cada perfil.
-
----
-
-**Versión:** 2.0.0

@@ -3,15 +3,15 @@
 #
 # Convenciones:
 # - Keywords en inglés (Feature, Scenario, Given, When, Then, And) y texto en español.
-# - NO usar `# language:` ni keywords en español: con pytest-bdd el escenario
-#   pasaría en verde sin ejecutar ningún paso.
-# - Sin tags (@US-...): pytest-bdd los convierte en marks.
+# - NO usar `# language:` ni keywords en español: con cabecera en inglés y pasos en español, Cucumber
+#   informa el escenario como aprobado sin ejecutar ningún paso.
+# - Sin etiquetas @US-...: el nombre del archivo ya identifica la historia.
 # - Cada escenario se nombra "ACn — comportamiento", donde ACn es el criterio
 #   de aceptación de la HU que verifica.
 #
 # Variables disponibles:
 # - {FEATURE_TITLE}: Título de la feature
-# - {US_ID}: ID de historia de usuario (ej. US-001)
+# - {US_ID}: ID de la historia de usuario (ej. US-001)
 # - {USER_ROLE}: Rol del usuario (ej. "un usuario", "un administrador")
 # - {USER_WANT}: Acción que quiere realizar
 # - {USER_BENEFIT}: Beneficio esperado

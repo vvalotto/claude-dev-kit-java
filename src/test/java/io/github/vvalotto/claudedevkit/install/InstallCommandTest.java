@@ -24,7 +24,7 @@ import tools.jackson.databind.json.JsonMapper;
 class InstallCommandTest {
 
     private static final String PROFILES = "skills/implement-us/customizations/";
-    private static final String SKILL = ".claude/skills/implement-us/skill.md";
+    private static final String SKILL = ".claude/skills/implement-us/SKILL.md";
     private static final String HEXAGONAL =
             """
             {"profile_metadata": {"display_name": "Hexagonal", "description": "DDD"},
@@ -49,8 +49,8 @@ class InstallCommandTest {
         project = Files.createDirectory(temp.resolve("proyecto"));
         kit = new KitRunner(project, Clock.systemUTC());
         source = new KitRunner(temp.resolve("origen"), Clock.systemUTC());
-        source.write("skills/implement-us/skill.md", "versión 1");
-        source.write("skills/viejo/skill.md", "viejo");
+        source.write("skills/implement-us/SKILL.md", "versión 1");
+        source.write("skills/viejo/SKILL.md", "viejo");
         source.write("templates/bdd/scenario.feature", "Feature:");
         source.write(PROFILES + "generic-java.json", GENERIC);
         source.write(PROFILES + "hexagonal.json", HEXAGONAL);
@@ -96,12 +96,12 @@ class InstallCommandTest {
         kit.write(".claude/tracking/US-1-tracking.json", "{}");
         kit.write(".claude/skills/propio/SKILL.md", "propio");
         kit.write(".claude/config.json", read(".claude/config.json").replaceFirst("\\{", "{\"hu\": 1,"));
-        source.write("skills/implement-us/skill.md", "versión 2");
-        Files.delete(temp.resolve("origen/skills/viejo/skill.md"));
+        source.write("skills/implement-us/SKILL.md", "versión 2");
+        Files.delete(temp.resolve("origen/skills/viejo/SKILL.md"));
 
         assertEquals(0, install(), kit.err());
         assertEquals("versión 2", read(SKILL));
-        assertFalse(Files.exists(project.resolve(".claude/skills/viejo/skill.md")));
+        assertFalse(Files.exists(project.resolve(".claude/skills/viejo/SKILL.md")));
         assertEquals("propio", read(".claude/skills/propio/SKILL.md"));
         assertEquals("mío", read("CLAUDE.md"));
         assertEquals("{}", read(".claude/tracking/US-1-tracking.json"));
@@ -149,8 +149,9 @@ class InstallCommandTest {
 
     @Test
     void traeSusPropiosArchivos() throws IOException {
-        assertTrue(Bundle.read().containsKey("skills/implement-us/skill.md"));
+        assertTrue(Bundle.read().containsKey("skills/implement-us/SKILL.md"));
         assertTrue(Bundle.read().containsKey("templates/reporting/implementation-report.md"));
+        assertTrue(Bundle.read().containsKey("templates/maven/mvnw"));
     }
 
     private int install(String... options) {

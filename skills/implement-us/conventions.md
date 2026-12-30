@@ -1,6 +1,6 @@
 # Convenciones — implement-us
 
-Reglas comunes que cumplen **todos los archivos de fase** y el orquestador (`skill.md`). Si una fase las contradice, vale este archivo.
+Reglas comunes que cumplen **todos los archivos de fase** y el orquestador (`SKILL.md`). Si una fase las contradice, vale este archivo.
 
 ---
 
@@ -27,17 +27,17 @@ Un agente no distingue solo entre lo que debe ejecutar y lo que es ilustración.
 
 **Principios** (opcional: las reglas propias de la fase)
 
-## Paso 1 🔴 — Verificar precondiciones      # comandos de validate-setup.py y artefactos previos
-## Paso 2 🔴 — Iniciar tracking              # tracker_cli.py start-phase N "Nombre"
+## Paso 1 🔴 — Verificar precondiciones      # comandos de .claude/kit y artefactos previos
+## Paso 2 🔴 — Iniciar tracking              # kit track start-phase N "Nombre"
 ## Paso 3… — {pasos de trabajo}
 ## Paso k 🔴 — STOP — Presentar y obtener aprobación
 ## ✅ Checklist de Salida
-## Paso n 🔴 — Cerrar tracking               # tracker_cli.py end-phase N
+## Paso n 🔴 — Cerrar tracking               # kit track end-phase N
 
 **Fase anterior:** …   **Siguiente fase:** …
 ```
 
-Excepciones: la Fase 0 inicia el tracking después de crearlo (`init`), y la Fase 3 aprueba por componente dentro de su ciclo (ver §3). La Fase 9 cierra además la US con `tracker_cli.py end`.
+Excepciones: la Fase 0 inicia el tracking después de crearlo (`init`), y la Fase 3 aprueba por componente dentro de su ciclo (ver §3). La Fase 9 cierra además la US con `kit track end`.
 
 ---
 
@@ -78,13 +78,19 @@ Un umbral no se relaja para que pase una fase. Si el usuario decide que una mét
 
 `[aceptar excepción {métrica}: {motivo}]`
 
-El agente no propone ni concede excepciones por su cuenta. La excepción se registra con `validate-setup.py --quality {US_ID} --accept {métrica}="{motivo}"`, cubre solo esa métrica y queda en `quality.json` y en el reporte final.
+El agente no propone ni concede excepciones por su cuenta. La excepción se registra con `.claude/kit quality {US_ID} --accept {métrica}="{motivo}"`, cubre solo esa métrica y queda en `quality.json` y en el reporte final.
 
 ---
 
 ## 5. Verificación mecánica
 
-Lo que se puede comprobar con un comando no se comprueba "a ojo". Cada fase valida con `validate-setup.py` (`--context`, `--feature`, `--plan`, `--edges`, `--bdd-results`, `--quality`, `--docs`, `--report`) y los artefactos que genera o consume están en `artifacts.md`. Un comando que falla detiene la fase.
+Lo que se puede comprobar con un comando no se comprueba "a ojo". Cada fase valida con el programa del kit, y los artefactos que genera o consume están en `artifacts.md`. Un comando que falla detiene la fase.
+
+- Los comandos se corren **desde la raíz del proyecto** y empiezan siempre con `.claude/kit`. En el texto se abrevian como `kit …`.
+- Terminan con código 0 si la verificación pasó, 1 si hay algo que corregir y 2 si los argumentos están mal. `.claude/kit {comando} --help` muestra sus opciones.
+- Los tests se corren con `kit test`, que distingue tres situaciones que Maven mezcla: el código **no compila**, un test **falla** o **no se ejecutó** ningún test.
+- El nombre de la clase decide cuándo corre un test: `*Test` es unitario, `*IT` es de integración y `*BddTest` ejecuta los escenarios. Con otro nombre, ninguna fase lo tiene en cuenta.
+- En un proyecto de varios módulos, las rutas se escriben desde la raíz (`reservas/src/main/java/…`). `{modulo}` es la carpeta que tiene el `pom.xml` más cercano; si el proyecto tiene un solo módulo, ese tramo no va.
 
 ---
 
@@ -101,8 +107,8 @@ Un checklist de salida incompleto impide cerrar la fase. Un ítem no se marca si
 
 ## 7. Cierre y retorno
 
-Al terminar, la fase cierra su tracking, informa **una línea** de resultado y **devuelve el control al orquestador** (`skill.md`). La fase no decide cuál es la siguiente: eso lo resuelve el orquestador según `phases` del contexto.
+Al terminar, la fase cierra su tracking, informa **una línea** de resultado y **devuelve el control al orquestador** (`SKILL.md`). La fase no decide cuál es la siguiente: eso lo resuelve el orquestador según `phases` del contexto.
 
 ---
 
-**Referenciado por:** `skill.md` y todos los archivos de fase.
+**Referenciado por:** `SKILL.md` y todos los archivos de fase.
