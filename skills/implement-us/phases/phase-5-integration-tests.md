@@ -73,6 +73,7 @@ Agregá la sección `## Integración` a `docs/plans/{US_ID}-test-design.md` con 
 
 - **Rutas:** copialas tal como las muestra `kit edges`, cada una entre acentos graves. El Paso 8 las busca así.
 - **Aristas hacia datos:** si B solo guarda datos (`record` sin lógica, `enum`, excepción, interfaz), el test de otra arista ya la recorre. Poné la fila con `n/a — {motivo}`, por ejemplo `n/a — B es un record; lo cubre AgendaReservasIT`.
+- **Aristas que un test unitario ya recorre:** si B es una clase propia sin recursos externos y el test unitario de A la usa **real**, sin doble, no hace falta repetirlo. Escribí `n/a — {A}Test ya usa {B} real`. Comprobalo en el código del test; si ahí B es un doble, la arista necesita su caso.
 - **Mínimo por arista, en los demás casos:** un caso feliz y un caso de falla. La falla es una excepción declarada en el contrato de B, o una salida inválida o vacía de B. Si ninguna aplica, escribí `n/a — {motivo}`.
 - **Casos `pasa a Fase 5`** de la Fase 4: agregalos como filas. Si el caso ejercita un borde externo y no una arista propia, usá `{origen} → borde:{nombre}` y verificá que el origen maneja la falla del borde.
 - **Cobertura de componentes:** todo componente que el perfil ubica en integración (los que usan archivos, red o base de datos, y el punto de entrada) aparece en al menos una fila.

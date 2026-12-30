@@ -28,3 +28,20 @@ jobs:
         run: ./mvnw --batch-mode --no-transfer-progress verify
       - name: Ejecutar kit.jar
         run: java -jar target/kit.jar --version
+      - name: Instalar el kit en el ejemplo
+        working-directory: examples/csv-tool
+        run: java -jar ../../target/kit.jar install --profile generic-java
+      - name: Compilar y probar el ejemplo
+        working-directory: examples/csv-tool
+        run: ./mvnw --batch-mode --no-transfer-progress verify
+      - name: Verificar los artefactos del ejemplo
+        working-directory: examples/csv-tool
+        run: |
+          .claude/kit context US-001
+          .claude/kit feature US-001 --criteria 6
+          .claude/kit plan US-001 --criteria 6 --complete
+          .claude/kit edges US-001 --check
+          .claude/kit bdd-results US-001 --criteria 6
+          .claude/kit docs US-001
+          .claude/kit quality US-001 --check
+          .claude/kit report US-001 --check

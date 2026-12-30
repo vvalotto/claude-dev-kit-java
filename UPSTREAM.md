@@ -20,7 +20,8 @@ El método viene de [claude-dev-kit](https://github.com/vvalotto/claude-dev-kit)
 | `install/` | Rehecho como `kit install` | Hecho |
 | `scripts/validate-setup.py`: verificación de la instalación | No se porta: `kit install` copia todo o nada | — |
 | Perfil y guía `generic-java`; plantillas de tests, de Cucumber y de `pom.xml` | Escritos para Java | Hecho |
-| Otros perfiles, sus guías y ejemplos | No se copian; se escriben para Java | Hitos 3 a 5 |
+| `examples/csv-tool` | Rehecho en Java, con la misma idea | Hecho |
+| Otros perfiles, sus guías y ejemplos | No se copian; se escriben para Java | Hitos 4 y 5 |
 
 ## Qué cambia en `kit track`
 
@@ -73,9 +74,9 @@ Lee los archivos de tracking de claude-dev-kit y guarda los mismos campos. Se co
 | Fase 0 | Los umbrales y las fuentes del proyecto van en `softwarelimpio.toml`. Comprueba también la división en módulos y los nombres de los tests |
 | Fase 0 | Si faltan Maven, JUnit, JaCoCo o Failsafe, propone agregarlos desde una plantilla |
 | Fase 2 | El plan ubica cada archivo en su módulo |
-| Fase 3 | El rojo se distingue de un error de compilación. Al cerrar cada tarea corre toda la suite unitaria |
+| Fase 3 | El rojo se distingue de un error de compilación. Al cerrar cada tarea corre toda la suite unitaria. Las clases que solo se integran no llevan test unitario |
 | Fase 4 | `kit coverage` muestra las líneas y ramas sin ejercer. Los archivos que solo se integran se excluyen con `--skip` |
-| Fase 5 | Una dependencia hacia una clase que solo guarda datos se justifica con `n/a` |
+| Fase 5 | Una dependencia hacia una clase que solo guarda datos se justifica con `n/a`. También si el test unitario ya usa las dos clases reales |
 | Fase 6 | Hay una sola clase por módulo que ejecuta todos los `.feature` |
 | Fase 7 | Solo CodeGuard y JaCoCo; DesignReviewer queda para el final de la iteración |
 | Fases 8 y 9 | `kit quality --check` comprueba que la calidad esté aprobada |

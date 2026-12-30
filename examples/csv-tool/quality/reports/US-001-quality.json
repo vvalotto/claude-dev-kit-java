@@ -1,0 +1,29 @@
+{
+  "us_id" : "US-001",
+  "fecha" : "2026-12-30",
+  "herramienta" : "codeguard",
+  "archivos" : [ "src/main/java/csvtool/ErrorCsv.java", "src/main/java/csvtool/package-info.java", "src/main/java/csvtool/Tabla.java", "src/main/java/csvtool/FormatoCsv.java", "src/main/java/csvtool/FormatoJson.java", "src/main/java/csvtool/Archivos.java", "src/main/java/csvtool/CsvTool.java" ],
+  "metricas" : {
+    "codeguard" : {
+      "errors" : 0,
+      "warnings" : 1,
+      "info" : 0
+    },
+    "cc_max" : 9,
+    "cc_promedio" : 2.03,
+    "coverage" : 97.86
+  },
+  "tests" : {
+    "unitarios" : 34,
+    "integracion" : 6
+  },
+  "umbrales" : {
+    "cc_max" : 10,
+    "coverage_min" : 95.0
+  },
+  "hallazgos" : { },
+  "advertencias" : [ "style src/main/java/csvtool/FormatoCsv.java:52 — La línea es mayor de 100 caracteres (encontrado 101)." ],
+  "excepciones" : [ ],
+  "estado" : "APROBADO",
+  "observaciones" : ""
+}

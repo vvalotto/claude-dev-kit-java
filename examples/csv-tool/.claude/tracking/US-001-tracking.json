@@ -1,0 +1,194 @@
+{
+  "metadata" : {
+    "us_id" : "US-001",
+    "us_title" : "Filtrar y convertir archivos CSV",
+    "us_points" : 5,
+    "producto" : "main",
+    "tracking_version" : "1.0"
+  },
+  "timeline" : {
+    "started_at" : "2026-12-30T12:09:37.929529Z",
+    "completed_at" : "2026-12-30T12:14:39.568469Z",
+    "total_elapsed_seconds" : 301,
+    "effective_seconds" : 301,
+    "paused_seconds" : 0
+  },
+  "phases" : [ {
+    "phase_number" : 0,
+    "phase_name" : "Validación de Contexto",
+    "started_at" : "2026-12-30T12:09:38.5052Z",
+    "completed_at" : "2026-12-30T12:09:39.382372Z",
+    "elapsed_seconds" : 0,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 1,
+    "phase_name" : "Generación de Escenarios BDD",
+    "started_at" : "2026-12-30T12:09:40.258239Z",
+    "completed_at" : "2026-12-30T12:09:41.156566Z",
+    "elapsed_seconds" : 0,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 2,
+    "phase_name" : "Generación del Plan de Implementación",
+    "started_at" : "2026-12-30T12:10:02.187929Z",
+    "completed_at" : "2026-12-30T12:10:03.128843Z",
+    "elapsed_seconds" : 0,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 3,
+    "phase_name" : "Implementación Guiada por Tareas",
+    "started_at" : "2026-12-30T12:10:03.824923Z",
+    "completed_at" : "2026-12-30T12:12:24.716387Z",
+    "elapsed_seconds" : 140,
+    "status" : "completed",
+    "tasks" : [ {
+      "task_id" : "T1",
+      "task_name" : "ErrorCsv",
+      "task_type" : "excepción",
+      "started_at" : "2026-12-30T12:10:04.478123Z",
+      "completed_at" : "2026-12-30T12:10:09.888749Z",
+      "elapsed_seconds" : 5,
+      "file_created" : "src/main/java/csvtool/ErrorCsv.java",
+      "status" : "completed",
+      "actual_minutes" : 0.08
+    }, {
+      "task_id" : "T2",
+      "task_name" : "Tabla",
+      "task_type" : "record",
+      "started_at" : "2026-12-30T12:10:49.175251Z",
+      "completed_at" : "2026-12-30T12:11:06.551874Z",
+      "elapsed_seconds" : 17,
+      "file_created" : "src/main/java/csvtool/Tabla.java",
+      "status" : "completed",
+      "actual_minutes" : 0.28
+    }, {
+      "task_id" : "T3",
+      "task_name" : "FormatoCsv",
+      "task_type" : "clase con lógica",
+      "started_at" : "2026-12-30T12:11:07.306068Z",
+      "completed_at" : "2026-12-30T12:11:52.321967Z",
+      "elapsed_seconds" : 45,
+      "file_created" : "src/main/java/csvtool/FormatoCsv.java",
+      "status" : "completed",
+      "actual_minutes" : 0.75
+    }, {
+      "task_id" : "T4",
+      "task_name" : "FormatoJson",
+      "task_type" : "clase con lógica",
+      "started_at" : "2026-12-30T12:11:53.036749Z",
+      "completed_at" : "2026-12-30T12:12:07.121583Z",
+      "elapsed_seconds" : 14,
+      "file_created" : "src/main/java/csvtool/FormatoJson.java",
+      "status" : "completed",
+      "actual_minutes" : 0.23
+    }, {
+      "task_id" : "T5",
+      "task_name" : "Archivos",
+      "task_type" : "recurso",
+      "started_at" : "2026-12-30T12:12:07.707348Z",
+      "completed_at" : "2026-12-30T12:12:12.987401Z",
+      "elapsed_seconds" : 5,
+      "file_created" : "src/main/java/csvtool/Archivos.java",
+      "status" : "completed",
+      "actual_minutes" : 0.08
+    }, {
+      "task_id" : "T6",
+      "task_name" : "CsvTool",
+      "task_type" : "punto de entrada",
+      "started_at" : "2026-12-30T12:12:13.568516Z",
+      "completed_at" : "2026-12-30T12:12:18.715773Z",
+      "elapsed_seconds" : 5,
+      "file_created" : "src/main/java/csvtool/CsvTool.java",
+      "status" : "completed",
+      "actual_minutes" : 0.08
+    }, {
+      "task_id" : "T7",
+      "task_name" : "Integración",
+      "task_type" : "configuración",
+      "started_at" : "2026-12-30T12:12:19.320864Z",
+      "completed_at" : "2026-12-30T12:12:19.992861Z",
+      "elapsed_seconds" : 0,
+      "file_created" : "pom.xml",
+      "status" : "completed",
+      "actual_minutes" : 0.0
+    } ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 4,
+    "phase_name" : "Tests Unitarios",
+    "started_at" : "2026-12-30T12:12:29.09559Z",
+    "completed_at" : "2026-12-30T12:13:17.728961Z",
+    "elapsed_seconds" : 48,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 5,
+    "phase_name" : "Tests de Integración",
+    "started_at" : "2026-12-30T12:13:18.402459Z",
+    "completed_at" : "2026-12-30T12:13:33.320134Z",
+    "elapsed_seconds" : 14,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 6,
+    "phase_name" : "Validación BDD",
+    "started_at" : "2026-12-30T12:13:44.662456Z",
+    "completed_at" : "2026-12-30T12:14:06.202443Z",
+    "elapsed_seconds" : 21,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 7,
+    "phase_name" : "Quality Gates",
+    "started_at" : "2026-12-30T12:14:06.843832Z",
+    "completed_at" : "2026-12-30T12:14:17.730827Z",
+    "elapsed_seconds" : 10,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 8,
+    "phase_name" : "Documentación",
+    "started_at" : "2026-12-30T12:14:18.329025Z",
+    "completed_at" : "2026-12-30T12:14:21.654431Z",
+    "elapsed_seconds" : 3,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 9,
+    "phase_name" : "Reporte Final",
+    "started_at" : "2026-12-30T12:14:22.262711Z",
+    "completed_at" : "2026-12-30T12:14:38.958208Z",
+    "elapsed_seconds" : 16,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  } ],
+  "pauses" : [ ],
+  "summary" : {
+    "total_tasks" : 7,
+    "completed_tasks" : 7,
+    "total_phases" : 10,
+    "actual_total_minutes" : 1.52
+  }
+}
