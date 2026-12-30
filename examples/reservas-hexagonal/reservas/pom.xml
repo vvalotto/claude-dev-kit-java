@@ -11,4 +11,26 @@
   </parent>
 
   <artifactId>reservas</artifactId>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.postgresql</groupId>
+      <artifactId>postgresql</artifactId>
+      <version>42.7.15</version>
+      <scope>runtime</scope>
+    </dependency>
+    <!-- PostgreSQL real para los tests. Maven lo descarga: no hay que instalar nada. -->
+    <dependency>
+      <groupId>io.zonky.test</groupId>
+      <artifactId>embedded-postgres</artifactId>
+      <version>2.2.3</version>
+      <scope>test</scope>
+    </dependency>
+    <!-- El de las Mac con procesador Apple, que la anterior no incluye. -->
+    <dependency>
+      <groupId>io.zonky.test.postgres</groupId>
+      <artifactId>embedded-postgres-binaries-darwin-arm64v8</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
 </project>

@@ -24,9 +24,10 @@ public interface Agendas {
     Optional<Agenda> conReserva(String numero);
 
     /**
-     * Guarda una agenda completa.
+     * Guarda las reservas nuevas de una agenda. Las que ya estaban guardadas no cambian.
      *
-     * @param agenda reemplaza a la que hubiera del mismo recurso y día
+     * @param agenda la que tiene las reservas nuevas
+     * @throws ReservaRechazada si otro programa guardó antes una reserva que se superpone
      */
     void guardar(Agenda agenda);
 }

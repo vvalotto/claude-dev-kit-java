@@ -4,7 +4,10 @@ import club.reservas.api.ReservasApi;
 import club.reservas.api.ReservasApi.Respuesta;
 import club.reservas.application.command.CrearReservaHandler;
 import club.reservas.application.query.VerReservaHandler;
+import club.reservas.domain.agenda.Agendas;
 import club.reservas.infrastructure.persistence.AgendasEnArchivo;
+import club.reservas.infrastructure.persistence.AgendasPostgres;
+import club.reservas.infrastructure.persistence.BaseNoDisponible;
 import java.io.PrintStream;
 import java.io.UncheckedIOException;
 import java.nio.file.Path;
@@ -22,16 +25,17 @@ public final class Club {
 
             Ejemplo: reservar cancha-1 2027-03-15 10:00 11:00 Ana""";
 
+    private static final String BASE = "CLUB_DB";
+
     private final ReservasApi reservas;
 
     /**
      * Conecta los objetos de la aplicación.
      *
-     * @param datos el archivo donde se guardan las reservas
+     * @param agendas dónde se guardan las reservas
      * @param reloj la hora del club
      */
-    public Club(Path datos, Clock reloj) {
-        AgendasEnArchivo agendas = new AgendasEnArchivo(datos);
+    public Club(Agendas agendas, Clock reloj) {
         this.reservas =
                 new ReservasApi(
                         new CrearReservaHandler(
@@ -45,8 +49,20 @@ public final class Club {
      * @param args el comando y sus datos
      */
     public static void main(String[] args) {
-        Club club = new Club(Path.of("reservas.txt"), Clock.systemDefaultZone());
+        Club club = new Club(agendas(System.getenv(BASE)), Clock.systemDefaultZone());
         System.exit(club.atender(System.out, System.err, args));
+    }
+
+    /**
+     * Elige dónde se guardan las reservas.
+     *
+     * @param base la dirección de la base de datos, o nulo o vacío para usar el archivo
+     * @return el repositorio
+     */
+    static Agendas agendas(String base) {
+        return base == null || base.isBlank()
+                ? new AgendasEnArchivo(Path.of("reservas.txt"))
+                : new AgendasPostgres(base);
     }
 
     /**
@@ -61,7 +77,7 @@ public final class Club {
         Respuesta respuesta;
         try {
             respuesta = responder(args);
-        } catch (UncheckedIOException error) {
+        } catch (UncheckedIOException | BaseNoDisponible error) {
             respuesta = new Respuesta(false, error.getMessage());
         }
         (respuesta.aceptada() ? salida : errores).println(respuesta.texto());

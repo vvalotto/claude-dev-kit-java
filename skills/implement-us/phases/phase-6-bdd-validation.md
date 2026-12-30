@@ -67,6 +67,7 @@ Reglas:
 - `Given` prepara el estado por el punto de entrada o con los datos de prueba; `When` ejecuta la acción del usuario; `Then` verifica lo que el usuario puede observar (texto en pantalla, código HTTP y cuerpo, archivo producido).
 - El estado compartido entre steps vive en atributos de la clase: Cucumber crea un objeto nuevo por escenario. Los escenarios son independientes entre sí; nada de atributos `static`.
 - Si hay que esperar algo, esperá el evento o la condición con un tiempo límite; nunca con `Thread.sleep`.
+- Si los escenarios usan una base de datos, arrancala una sola vez para todos, en una clase de apoyo aparte de los steps, y vaciá la base en cada escenario.
 - Los criterios de `{MANUAL}` no tienen escenario: no los implementes acá.
 
 ---

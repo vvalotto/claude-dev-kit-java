@@ -1,0 +1,29 @@
+{
+  "us_id" : "US-002",
+  "fecha" : "2026-12-30",
+  "herramienta" : "codeguard",
+  "archivos" : [ "reservas/src/main/java/club/reservas/domain/agenda/Agendas.java", "reservas/src/main/java/club/reservas/infrastructure/persistence/AgendasPostgres.java", "reservas/src/main/java/club/reservas/infrastructure/persistence/BaseNoDisponible.java", "bootstrap/src/main/java/club/bootstrap/Club.java" ],
+  "metricas" : {
+    "codeguard" : {
+      "errors" : 0,
+      "warnings" : 1,
+      "info" : 0
+    },
+    "cc_max" : 5,
+    "cc_promedio" : 1.7,
+    "coverage" : 95.37
+  },
+  "tests" : {
+    "unitarios" : 48,
+    "integracion" : 38
+  },
+  "umbrales" : {
+    "cc_max" : 10,
+    "coverage_min" : 90.0
+  },
+  "hallazgos" : { },
+  "advertencias" : [ "general_rules reservas/src/main/java/club/reservas/infrastructure/persistence/AgendasPostgres.java:151 — La excepción nueva no incluye la original como causa." ],
+  "excepciones" : [ ],
+  "estado" : "APROBADO",
+  "observaciones" : ""
+}

@@ -1,7 +1,7 @@
 # 0008. Cómo se traduce el perfil hexagonal a Java
 
 - **Fecha:** 2026-12-30
-- **Estado:** Propuesta
+- **Estado:** Aceptada
 
 ## Contexto
 
