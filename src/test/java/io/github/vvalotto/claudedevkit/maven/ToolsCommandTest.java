@@ -51,6 +51,24 @@ class ToolsCommandTest {
     }
 
     @Test
+    void elTestDeCapasSeExigeSiLoPideElPerfil() throws IOException {
+        kit.write(".claude/config.json", "{\"profile\": \"hexagonal\"}");
+        kit.write(
+                ".claude/skills/implement-us/customizations/hexagonal.json",
+                "{\"test_framework_config\": {\"architecture_test\": \"ArquitecturaTest\"}}");
+        kit.fails("❌ ArchUnit", "tools");
+        kit.write(
+                "a/pom.xml",
+                MODULE.replace(
+                        "</dependencies>",
+                        "<dependency><artifactId>archunit-junit6</artifactId></dependency>"
+                                + "</dependencies>"));
+        kit.fails("❌ ArquitecturaTest", "tools");
+        kit.write("a/src/test/java/club/ArquitecturaTest.java", "");
+        kit.passes("✅ ArquitecturaTest", "tools");
+    }
+
+    @Test
     void informaCadaHerramientaQueFalta() throws IOException {
         kit.write("a/pom.xml", "<project/>");
         kit.fails("Faltan 3 herramienta(s)", "tools");

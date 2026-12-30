@@ -134,7 +134,9 @@ class BundledSkillsTest {
         for (String path : texts.keySet()) {
             if (path.startsWith(PROFILES)) {
                 String name = path.substring(PROFILES.length()).replace(".json", "");
-                kit.write(".claude/config.json", "{\"profile\": \"" + name + "\"}");
+                kit.write(
+                        ".claude/config.json",
+                        "{\"profile\": \"" + name + "\", \"module_layout\": \"por-bc\"}");
                 kit.passes("✅ Perfil " + name, "profile", name);
             }
         }

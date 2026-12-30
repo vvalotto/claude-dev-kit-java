@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Plantilla del pom.xml de un módulo. El de la raíz sale de pom.xml, con
+     <packaging>pom</packaging> y una línea <module> por cada carpeta.
+  - Hereda versiones, dependencias de test y plugins de la raíz: no los repitas.
+  - Si el módulo está dos niveles adentro (reservas/domain), agregá en <parent>
+    <relativePath>../../pom.xml</relativePath> y usá «reservas-domain» como artifactId.
+  - Declará solo los módulos que usa. Maven suma los que ellos usan a su vez. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>{groupId}</groupId>
+    <artifactId>{artifactId}</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>{modulo}</artifactId>
+
+  <dependencies>
+    <dependency>
+      <groupId>{groupId}</groupId>
+      <artifactId>{modulo que usa}</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <!-- Solo en bootstrap, si el perfil define architecture_test: reglas de capas. -->
+    <dependency>
+      <groupId>com.tngtech.archunit</groupId>
+      <artifactId>archunit-junit6</artifactId>
+      <version>1.5.1</version>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+</project>

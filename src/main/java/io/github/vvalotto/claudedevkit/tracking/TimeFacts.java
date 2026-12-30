@@ -30,7 +30,9 @@ public final class TimeFacts {
         }
         TrackingFile file = store.load(story).snapshot();
         String phases =
-                file.phases().stream().map(phase -> row(file, phase)).collect(Collectors.joining("\n"));
+                file.phases().stream()
+                        .map(phase -> row(file, phase))
+                        .collect(Collectors.joining("\n"));
         return Map.of(
                 "ACTIVE_TIME", Times.duration(file.timeline().effectiveSeconds()),
                 "TIMES", TABLE + phases + "\n\n" + NOTE);

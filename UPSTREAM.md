@@ -21,6 +21,7 @@ El método viene de [claude-dev-kit](https://github.com/vvalotto/claude-dev-kit)
 | `scripts/validate-setup.py`: verificación de la instalación | No se porta: `kit install` copia todo o nada | — |
 | Perfil y guía `generic-java`; plantillas de tests, de Cucumber y de `pom.xml` | Escritos para Java | Hecho |
 | `examples/csv-tool` | Rehecho en Java, con la misma idea | Hecho |
+| Perfil y guía `hexagonal-ddd-bc` | Reescritos para Java ([0008](docs/decisiones/0008-perfil-hexagonal.md)) | Hecho |
 | Otros perfiles, sus guías y ejemplos | No se copian; se escriben para Java | Hitos 4 y 5 |
 
 ## Qué cambia en `kit track`
