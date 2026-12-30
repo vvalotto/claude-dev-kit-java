@@ -31,13 +31,13 @@ Es el ejemplo de [claude-dev-kit-java](../../README.md): las historias [US-001](
 | 1 y 6 | Escenarios ([US-001](src/test/resources/features/US-001-filtrar-y-convertir-archivos-csv.feature), [US-002](src/test/resources/features/US-002-combinar-y-resumir-archivos-csv.feature)) |
 | 3 a 5 | Diseño de los tests ([US-001](docs/plans/US-001-test-design.md), [US-002](docs/plans/US-002-test-design.md)) |
 | 7 | Informe de calidad ([US-001](quality/reports/US-001-quality.json), [US-002](quality/reports/US-002-quality.json)) |
-| 9 | Reporte final ([US-001](docs/reports/US-001-report.md)) |
+| 9 | Reporte final ([US-001](docs/reports/US-001-report.md), [US-002](docs/reports/US-002-report.md)) |
 
-Para probar el kit con una historia nueva, compilalo, instalalo en esta carpeta y abrí Claude Code acá:
+La historia [US-003](docs/user-stories/US-003.md) está sin implementar, para probar el kit. Compilá el kit, instalalo en esta carpeta y abrí Claude Code acá:
 
 ```bash
 java -jar ../../target/kit.jar install --profile generic-java
 claude
 ```
 
-Después, en Claude Code: `/implement-us {US_ID}`.
+Después, en Claude Code: `/implement-us US-003`.
