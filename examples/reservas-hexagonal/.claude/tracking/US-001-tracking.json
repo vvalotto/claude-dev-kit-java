@@ -1,0 +1,244 @@
+{
+  "metadata" : {
+    "us_id" : "US-001",
+    "us_title" : "Reservar un recurso",
+    "us_points" : 5,
+    "producto" : "main",
+    "tracking_version" : "1.0"
+  },
+  "timeline" : {
+    "started_at" : "2026-12-30T17:50:25.143651Z",
+    "completed_at" : "2026-12-30T17:58:35.30455Z",
+    "total_elapsed_seconds" : 490,
+    "effective_seconds" : 490,
+    "paused_seconds" : 0
+  },
+  "phases" : [ {
+    "phase_number" : 0,
+    "phase_name" : "Validación de Contexto",
+    "started_at" : "2026-12-30T17:50:25.758407Z",
+    "completed_at" : "2026-12-30T17:50:26.610857Z",
+    "elapsed_seconds" : 0,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 1,
+    "phase_name" : "Generación de Escenarios BDD",
+    "started_at" : "2026-12-30T17:50:27.227069Z",
+    "completed_at" : "2026-12-30T17:50:28.11225Z",
+    "elapsed_seconds" : 0,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 2,
+    "phase_name" : "Generación del Plan",
+    "started_at" : "2026-12-30T17:50:58.867856Z",
+    "completed_at" : "2026-12-30T17:50:59.859909Z",
+    "elapsed_seconds" : 0,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 3,
+    "phase_name" : "Implementación Guiada por Tareas",
+    "started_at" : "2026-12-30T17:51:00.47262Z",
+    "completed_at" : "2026-12-30T17:55:21.038074Z",
+    "elapsed_seconds" : 260,
+    "status" : "completed",
+    "tasks" : [ {
+      "task_id" : "T1",
+      "task_name" : "Módulo reservas",
+      "task_type" : "módulo",
+      "started_at" : "2026-12-30T17:51:01.059219Z",
+      "completed_at" : "2026-12-30T17:51:08.306934Z",
+      "elapsed_seconds" : 7,
+      "file_created" : "reservas/pom.xml",
+      "status" : "completed",
+      "actual_minutes" : 0.12
+    }, {
+      "task_id" : "T2",
+      "task_name" : "Horario",
+      "task_type" : "value_object",
+      "started_at" : "2026-12-30T17:51:30.811616Z",
+      "completed_at" : "2026-12-30T17:51:45.61873Z",
+      "elapsed_seconds" : 14,
+      "file_created" : "reservas/src/main/java/club/reservas/domain/agenda/Horario.java",
+      "status" : "completed",
+      "actual_minutes" : 0.23
+    }, {
+      "task_id" : "T3",
+      "task_name" : "Reserva",
+      "task_type" : "value_object",
+      "started_at" : "2026-12-30T17:52:17.09033Z",
+      "completed_at" : "2026-12-30T17:52:32.173471Z",
+      "elapsed_seconds" : 15,
+      "file_created" : "reservas/src/main/java/club/reservas/domain/agenda/Reserva.java",
+      "status" : "completed",
+      "actual_minutes" : 0.25
+    }, {
+      "task_id" : "T4",
+      "task_name" : "Agenda",
+      "task_type" : "aggregate",
+      "started_at" : "2026-12-30T17:52:32.798078Z",
+      "completed_at" : "2026-12-30T17:52:49.067021Z",
+      "elapsed_seconds" : 16,
+      "file_created" : "reservas/src/main/java/club/reservas/domain/agenda/Agenda.java",
+      "status" : "completed",
+      "actual_minutes" : 0.27
+    }, {
+      "task_id" : "T5",
+      "task_name" : "Agendas",
+      "task_type" : "port",
+      "started_at" : "2026-12-30T17:53:29.902756Z",
+      "completed_at" : "2026-12-30T17:53:37.372016Z",
+      "elapsed_seconds" : 7,
+      "file_created" : "reservas/src/main/java/club/reservas/domain/agenda/Agendas.java",
+      "status" : "completed",
+      "actual_minutes" : 0.12
+    }, {
+      "task_id" : "T6",
+      "task_name" : "CrearReserva",
+      "task_type" : "command",
+      "started_at" : "2026-12-30T17:53:37.943478Z",
+      "completed_at" : "2026-12-30T17:53:44.743512Z",
+      "elapsed_seconds" : 6,
+      "file_created" : "reservas/src/main/java/club/reservas/application/command/CrearReserva.java",
+      "status" : "completed",
+      "actual_minutes" : 0.1
+    }, {
+      "task_id" : "T7",
+      "task_name" : "CrearReservaHandler",
+      "task_type" : "command_handler",
+      "started_at" : "2026-12-30T17:53:45.310534Z",
+      "completed_at" : "2026-12-30T17:53:59.884836Z",
+      "elapsed_seconds" : 14,
+      "file_created" : "reservas/src/main/java/club/reservas/application/command/CrearReservaHandler.java",
+      "status" : "completed",
+      "actual_minutes" : 0.23
+    }, {
+      "task_id" : "T8",
+      "task_name" : "VerReserva",
+      "task_type" : "query",
+      "started_at" : "2026-12-30T17:54:00.442174Z",
+      "completed_at" : "2026-12-30T17:54:06.889242Z",
+      "elapsed_seconds" : 6,
+      "file_created" : "reservas/src/main/java/club/reservas/application/query/VerReserva.java",
+      "status" : "completed",
+      "actual_minutes" : 0.1
+    }, {
+      "task_id" : "T9",
+      "task_name" : "VerReservaHandler",
+      "task_type" : "query_handler",
+      "started_at" : "2026-12-30T17:54:07.450001Z",
+      "completed_at" : "2026-12-30T17:54:20.997354Z",
+      "elapsed_seconds" : 13,
+      "file_created" : "reservas/src/main/java/club/reservas/application/query/VerReservaHandler.java",
+      "status" : "completed",
+      "actual_minutes" : 0.22
+    }, {
+      "task_id" : "T10",
+      "task_name" : "AgendasEnArchivo",
+      "task_type" : "repository",
+      "started_at" : "2026-12-30T17:54:57.671879Z",
+      "completed_at" : "2026-12-30T17:55:05.281463Z",
+      "elapsed_seconds" : 7,
+      "file_created" : "reservas/src/main/java/club/reservas/infrastructure/persistence/AgendasEnArchivo.java",
+      "status" : "completed",
+      "actual_minutes" : 0.12
+    }, {
+      "task_id" : "T11",
+      "task_name" : "ReservasApi",
+      "task_type" : "api",
+      "started_at" : "2026-12-30T17:55:05.843725Z",
+      "completed_at" : "2026-12-30T17:55:12.943334Z",
+      "elapsed_seconds" : 7,
+      "file_created" : "reservas/src/main/java/club/reservas/api/ReservasApi.java",
+      "status" : "completed",
+      "actual_minutes" : 0.12
+    }, {
+      "task_id" : "T12",
+      "task_name" : "Integración: Club",
+      "task_type" : "bootstrap",
+      "started_at" : "2026-12-30T17:55:13.503882Z",
+      "completed_at" : "2026-12-30T17:55:20.223587Z",
+      "elapsed_seconds" : 6,
+      "file_created" : "bootstrap/src/main/java/club/bootstrap/Club.java",
+      "status" : "completed",
+      "actual_minutes" : 0.1
+    } ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 4,
+    "phase_name" : "Tests Unitarios",
+    "started_at" : "2026-12-30T17:55:21.607978Z",
+    "completed_at" : "2026-12-30T17:56:08.452554Z",
+    "elapsed_seconds" : 46,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 5,
+    "phase_name" : "Tests de Integración",
+    "started_at" : "2026-12-30T17:56:09.047867Z",
+    "completed_at" : "2026-12-30T17:56:59.919981Z",
+    "elapsed_seconds" : 50,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 6,
+    "phase_name" : "Validación BDD",
+    "started_at" : "2026-12-30T17:57:00.481995Z",
+    "completed_at" : "2026-12-30T17:57:13.720089Z",
+    "elapsed_seconds" : 13,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 7,
+    "phase_name" : "Quality Gates",
+    "started_at" : "2026-12-30T17:57:14.273095Z",
+    "completed_at" : "2026-12-30T17:58:04.412467Z",
+    "elapsed_seconds" : 50,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 8,
+    "phase_name" : "Documentación",
+    "started_at" : "2026-12-30T17:58:04.987831Z",
+    "completed_at" : "2026-12-30T17:58:07.833792Z",
+    "elapsed_seconds" : 2,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 9,
+    "phase_name" : "Reporte Final",
+    "started_at" : "2026-12-30T17:58:08.377412Z",
+    "completed_at" : "2026-12-30T17:58:34.726951Z",
+    "elapsed_seconds" : 26,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  } ],
+  "pauses" : [ ],
+  "summary" : {
+    "total_tasks" : 12,
+    "completed_tasks" : 12,
+    "total_phases" : 10,
+    "actual_total_minutes" : 1.97
+  }
+}

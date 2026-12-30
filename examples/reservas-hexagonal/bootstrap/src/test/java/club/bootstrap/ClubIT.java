@@ -1,0 +1,83 @@
+package club.bootstrap;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.Clock;
+import java.time.Instant;
+import java.time.ZoneOffset;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+
+/** El programa completo, sin System.exit. Casos: docs/plans/US-001-test-design.md. */
+class ClubIT {
+
+    private static final Clock RELOJ =
+            Clock.fixed(Instant.parse("2027-03-10T09:30:00Z"), ZoneOffset.UTC);
+
+    @TempDir private Path carpeta;
+    private final ByteArrayOutputStream salida = new ByteArrayOutputStream();
+    private final ByteArrayOutputStream errores = new ByteArrayOutputStream();
+
+    @Test
+    void cadaReservaRecibeOtroNumeroYSeVeEnOtraEjecucion() {
+        String primera = reservar("10:00", "11:00");
+        String segunda = reservar("11:00", "12:00");
+        assertNotEquals(primera, segunda);
+
+        assertEquals(0, atender("ver", segunda));
+        assertEquals("cancha-1, 2027-03-15, 11:00 a 12:00, a nombre de Ana\n", texto(salida));
+        assertEquals("", texto(errores));
+    }
+
+    @Test
+    void unRechazoVaALosErroresConCodigo1() {
+        assertEquals(1, atender("ver", "r-9"));
+        assertEquals("", texto(salida));
+        assertTrue(texto(errores).contains("r-9"));
+    }
+
+    @ParameterizedTest(name = "«{0}»")
+    @ValueSource(strings = {"", "ver", "reservar cancha-1", "borrar r-1", "a b c d e f"})
+    void unComandoIncompletoMuestraLaAyuda(String comando) {
+        assertEquals(1, atender(comando.isEmpty() ? new String[0] : comando.split(" ")));
+        assertTrue(texto(errores).startsWith("Uso:"), texto(errores));
+    }
+
+    @Test
+    void unArchivoDanadoSeInformaSinDetallesInternos() throws IOException {
+        Files.writeString(carpeta.resolve("reservas.txt"), "esto no es una reserva\n");
+        assertEquals(1, atender("ver", "r-1"));
+        assertTrue(texto(errores).startsWith("Hay una línea dañada en "), texto(errores));
+    }
+
+    private String reservar(String desde, String hasta) {
+        assertEquals(0, atender("reservar", "cancha-1", "2027-03-15", desde, hasta, "Ana"));
+        String respuesta = texto(salida).strip();
+        return respuesta.substring(respuesta.lastIndexOf(' ') + 1);
+    }
+
+    /** Crea un Club nuevo cada vez, como en cada ejecución del programa. */
+    private int atender(String... args) {
+        salida.reset();
+        errores.reset();
+        return new Club(carpeta.resolve("reservas.txt"), RELOJ)
+                .atender(
+                        new PrintStream(salida, true, StandardCharsets.UTF_8),
+                        new PrintStream(errores, true, StandardCharsets.UTF_8),
+                        args);
+    }
+
+    private static String texto(ByteArrayOutputStream bytes) {
+        return bytes.toString(StandardCharsets.UTF_8).replace("\r\n", "\n");
+    }
+}

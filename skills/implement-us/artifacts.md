@@ -23,7 +23,7 @@ Fuente de verdad de las **rutas** que el skill `/implement-us` lee y escribe. La
 ├── {modulo}/                           # sin este nivel si el proyecto tiene un solo módulo
 │   ├── pom.xml
 │   ├── src/main/java/{paquete}/        # código de producción
-│   ├── src/test/java/{paquete}/        # {Clase}Test, {Origen}{Destino}IT, {Tema}Steps, {Modulo}BddTest
+│   ├── src/test/java/{paquete}/        # {Clase}Test, *IT, {Tema}Steps, {Modulo}BddTest
 │   ├── src/test/resources/features/{US_ID}-{slug}.feature
 │   └── target/bdd-results.xml          # resultado de los escenarios (transitorio)
 ├── quality/reports/{US_ID}-quality.json
@@ -49,7 +49,7 @@ El código de producción lo ubica el perfil (`component_structure`) y lo lista 
 | Diseño de tests | `docs/plans/{US_ID}-test-design.md` | Fases 1, 3, 4, 5 | Fases 4, 5, 6, 9 | `kit edges {US_ID} --check` (sección Integración) |
 | Código de producción | según el perfil | Fase 3 | Fases 4–9 | `kit plan {US_ID} --complete` |
 | Tests unitarios | `{modulo}/src/test/java/…/{Clase}Test.java` | Fases 3 (caja negra) y 4 (caja blanca) | Fases 7, 9 | `kit test unit` y `kit coverage {US_ID}` |
-| Tests de integración | `{modulo}/src/test/java/…/{Origen}{Destino}IT.java` | Fase 5 | Fases 7, 9 | `kit test integration` |
+| Tests de integración | `{modulo}/src/test/java/…/*IT.java` | Fase 5 | Fases 7, 9 | `kit test integration` |
 | Steps BDD y clase que los ejecuta | `{modulo}/src/test/java/…/{Tema}Steps.java` y `{Modulo}BddTest.java` | Fase 6 | Fases 6, 7 | `kit bdd-results {US_ID}` |
 | Resultado de los escenarios | `{modulo}/target/bdd-results.xml` | Fase 6 (Cucumber) | Fases 6, 9 | `kit bdd-results {US_ID}` |
 | Informe de calidad | `quality/reports/{US_ID}-quality.json` | Fase 7 (`kit quality`) | Fases 8, 9 | `kit quality {US_ID} --check` |

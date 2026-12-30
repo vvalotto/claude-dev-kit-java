@@ -50,3 +50,31 @@ jobs:
           done
           # Solo la última historia: una anterior no conoce lo que se agregó después a sus archivos.
           .claude/kit edges US-003 --check
+      - name: Instalar el kit en el ejemplo hexagonal
+        working-directory: examples/reservas-hexagonal
+        run: java -jar ../../target/kit.jar install --profile hexagonal-ddd-bc --modules por-bc
+      - name: Compilar y probar el ejemplo hexagonal
+        working-directory: examples/reservas-hexagonal
+        run: ./mvnw --batch-mode --no-transfer-progress verify
+      - name: Verificar los artefactos del ejemplo hexagonal
+        working-directory: examples/reservas-hexagonal
+        run: |
+          .claude/kit tools --bdd
+          .claude/kit context US-001
+          .claude/kit feature US-001 --criteria 6
+          .claude/kit plan US-001 --criteria 6 --complete
+          .claude/kit bdd-results US-001 --criteria 6
+          .claude/kit docs US-001
+          .claude/kit quality US-001 --check
+          .claude/kit report US-001 --check
+          .claude/kit edges US-001 --check
+      - name: Comprobar que violar una regla de capas rompe la compilación
+        working-directory: examples/reservas-hexagonal
+        run: |
+          mala=reservas/src/main/java/club/reservas/domain/agenda/Mala.java
+          echo 'package club.reservas.domain.agenda; class Mala { Object x = java.time.LocalDate.now(); }' > "$mala"
+          if ./mvnw --batch-mode --no-transfer-progress test > violacion.log 2>&1; then
+            echo "El build pasó con una violación"; exit 1
+          fi
+          rm "$mala"
+          grep "ArquitecturaTest.elDominioNoLeeLaHoraNiElAzar" violacion.log
