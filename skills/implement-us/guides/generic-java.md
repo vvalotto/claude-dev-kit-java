@@ -30,6 +30,8 @@ Los paquetes no forman ciclos: si `a` usa a `b`, `b` no usa a `a`. En un proyect
 11. **Javadoc en todo lo público:** qué hace y qué excepciones lanza. La Fase 8 lo exige.
 12. **El punto de entrada es delgado:** interpreta la entrada, delega y muestra el resultado. Es el único que usa `System.out` y `System.exit`.
 
+13. **El formato no depende de la máquina.** `String.format`, `formatted`, `toUpperCase` y `toLowerCase` reciben `Locale.ROOT` si el resultado va a un archivo o lo lee otro programa. Sin eso, `%.2f` da `1.50` en una computadora y `1,50` en otra.
+
 ## Anti-patrones
 
 - Una clase `Utils` o `Helper` que junta métodos sin relación.
@@ -51,6 +53,8 @@ grep -rnE "(LocalDate|LocalDateTime|LocalTime|ZonedDateTime|Instant)\.now\(\)|ne
 grep -rnE "^import .*\.\*;" src/main/java
 # Anti-patrón: excepciones silenciadas
 grep -rnE "catch \([^)]*\) *\{ *\}" src/main/java
+# Regla 13: formato que depende de la máquina (descartá los textos sin decimales)
+grep -rnE "String\.format\(\"|\.formatted\(|\.to(Upper|Lower)Case\(\)" src/main/java
 # Regla 12: salida por pantalla (descartá el punto de entrada)
 grep -rn "System\.out\|System\.exit" src/main/java
 ```

@@ -1,0 +1,164 @@
+{
+  "metadata" : {
+    "us_id" : "US-002",
+    "us_title" : "Combinar y resumir archivos CSV",
+    "us_points" : 5,
+    "producto" : "main",
+    "tracking_version" : "1.0"
+  },
+  "timeline" : {
+    "started_at" : "2026-12-30T12:36:50.448023Z",
+    "completed_at" : "2026-12-30T13:14:11.13285Z",
+    "total_elapsed_seconds" : 2240,
+    "effective_seconds" : 2240,
+    "paused_seconds" : 0
+  },
+  "phases" : [ {
+    "phase_number" : 0,
+    "phase_name" : "Validación de Contexto",
+    "started_at" : "2026-12-30T12:36:52.698018Z",
+    "completed_at" : "2026-12-30T12:37:16.728371Z",
+    "elapsed_seconds" : 24,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 1,
+    "phase_name" : "Generación de Escenarios BDD",
+    "started_at" : "2026-12-30T12:37:27.072873Z",
+    "completed_at" : "2026-12-30T12:39:53.800524Z",
+    "elapsed_seconds" : 146,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 2,
+    "phase_name" : "Generación del Plan de Implementación",
+    "started_at" : "2026-12-30T12:40:07.695062Z",
+    "completed_at" : "2026-12-30T12:42:16.64717Z",
+    "elapsed_seconds" : 128,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 3,
+    "phase_name" : "Implementación Guiada por Tareas",
+    "started_at" : "2026-12-30T12:42:39.932633Z",
+    "completed_at" : "2026-12-30T12:57:55.278766Z",
+    "elapsed_seconds" : 915,
+    "status" : "completed",
+    "tasks" : [ {
+      "task_id" : "T1",
+      "task_name" : "Resumen",
+      "task_type" : "record",
+      "started_at" : "2026-12-30T12:42:45.29757Z",
+      "completed_at" : "2026-12-30T12:46:20.149213Z",
+      "elapsed_seconds" : 214,
+      "file_created" : "src/main/java/csvtool/Resumen.java",
+      "status" : "completed",
+      "actual_minutes" : 3.57
+    }, {
+      "task_id" : "T2",
+      "task_name" : "Combinador",
+      "task_type" : "clase con lógica",
+      "started_at" : "2026-12-30T12:46:28.625062Z",
+      "completed_at" : "2026-12-30T12:48:37.40839Z",
+      "elapsed_seconds" : 128,
+      "file_created" : "src/main/java/csvtool/Combinador.java",
+      "status" : "completed",
+      "actual_minutes" : 2.13
+    }, {
+      "task_id" : "T3",
+      "task_name" : "FormatoResumen",
+      "task_type" : "clase con lógica",
+      "started_at" : "2026-12-30T12:48:46.184336Z",
+      "completed_at" : "2026-12-30T12:52:37.716138Z",
+      "elapsed_seconds" : 231,
+      "file_created" : "src/main/java/csvtool/FormatoResumen.java",
+      "status" : "completed",
+      "actual_minutes" : 3.85
+    }, {
+      "task_id" : "T4",
+      "task_name" : "Integración: CsvTool",
+      "task_type" : "integracion",
+      "started_at" : "2026-12-30T12:52:47.942305Z",
+      "completed_at" : "2026-12-30T12:57:24.234053Z",
+      "elapsed_seconds" : 276,
+      "file_created" : "src/main/java/csvtool/CsvTool.java",
+      "status" : "completed",
+      "actual_minutes" : 4.6
+    } ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 4,
+    "phase_name" : "Tests Unitarios",
+    "started_at" : "2026-12-30T12:58:26.288864Z",
+    "completed_at" : "2026-12-30T13:00:34.951413Z",
+    "elapsed_seconds" : 128,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 5,
+    "phase_name" : "Tests de Integración",
+    "started_at" : "2026-12-30T13:01:05.105814Z",
+    "completed_at" : "2026-12-30T13:05:40.600849Z",
+    "elapsed_seconds" : 275,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 6,
+    "phase_name" : "Validación BDD",
+    "started_at" : "2026-12-30T13:06:26.220322Z",
+    "completed_at" : "2026-12-30T13:09:00.848194Z",
+    "elapsed_seconds" : 154,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 7,
+    "phase_name" : "Quality Gates",
+    "started_at" : "2026-12-30T13:09:39.169793Z",
+    "completed_at" : "2026-12-30T13:11:10.001575Z",
+    "elapsed_seconds" : 90,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 8,
+    "phase_name" : "Documentación",
+    "started_at" : "2026-12-30T13:11:25.725372Z",
+    "completed_at" : "2026-12-30T13:12:33.083797Z",
+    "elapsed_seconds" : 67,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 9,
+    "phase_name" : "Reporte Final",
+    "started_at" : "2026-12-30T13:12:59.030155Z",
+    "completed_at" : "2026-12-30T13:14:08.983723Z",
+    "elapsed_seconds" : 69,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  } ],
+  "pauses" : [ ],
+  "summary" : {
+    "total_tasks" : 4,
+    "completed_tasks" : 4,
+    "total_phases" : 10,
+    "actual_total_minutes" : 14.15
+  }
+}

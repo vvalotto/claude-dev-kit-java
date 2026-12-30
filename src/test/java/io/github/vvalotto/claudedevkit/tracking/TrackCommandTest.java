@@ -42,6 +42,17 @@ class TrackCommandTest {
         ok("init", US, "Reservar una sala", "3", "reservas");
     }
 
+    @Test
+    void distingueLasFasesQueAproboElUsuario() {
+        ok("start-phase", "0", "Validación");
+        ok("end-phase", "0");
+        ok("start-phase", "1", "Escenarios");
+        ok("end-phase", "1", "--approved");
+        JsonNode phases = saved(US).get("phases");
+        assertTrue(phases.get(0).get("auto_approved").asBoolean());
+        assertFalse(phases.get(1).get("auto_approved").asBoolean());
+    }
+
     @Nested
     class Iniciar {
 

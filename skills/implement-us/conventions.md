@@ -30,14 +30,14 @@ Un agente no distingue solo entre lo que debe ejecutar y lo que es ilustración.
 ## Paso 1 🔴 — Verificar precondiciones      # comandos de .claude/kit y artefactos previos
 ## Paso 2 🔴 — Iniciar tracking              # kit track start-phase N "Nombre"
 ## Paso 3… — {pasos de trabajo}
-## Paso k 🔴 — STOP — Presentar y obtener aprobación
+## Paso k 🔴 — STOP — Presentar y obtener aprobación   # Fases 1, 2 y 8; en las demás, informar el resultado
 ## ✅ Checklist de Salida
-## Paso n 🔴 — Cerrar tracking               # kit track end-phase N
+## Paso n 🔴 — Cerrar tracking               # kit track end-phase N (--approved si aprobó el usuario)
 
 **Fase anterior:** …   **Siguiente fase:** …
 ```
 
-Excepciones: la Fase 0 inicia el tracking después de crearlo (`init`), y la Fase 3 aprueba por componente dentro de su ciclo (ver §3). La Fase 9 cierra además la US con `kit track end`.
+Excepciones: la Fase 0 inicia el tracking después de crearlo (`init`). La Fase 9 cierra además la US con `kit track end`.
 
 ---
 
@@ -47,26 +47,31 @@ El usuario decide con **tres respuestas**, y solo con ellas:
 
 | Respuesta | Efecto |
 |-----------|--------|
-| **[aprobar]** | La fase avanza (a la tarea siguiente en la Fase 3). |
+| **[aprobar]** | La fase avanza. |
 | **[ajustar {indicación}]** | El agente aplica lo indicado, vuelve a validar y presenta de nuevo. |
 | **[rechazar]** | El agente pregunta el motivo y vuelve al paso o fase que corresponda. |
 
 Cualquier otra respuesta (un "ok", un "dale", una duda) **no se interpreta como aprobación**: el agente pregunta cuál de las tres opciones corresponde. Solo **[aprobar]** avanza.
 
-**Cuántas aprobaciones hay:** una por fase, al final, antes de cerrar el tracking. Excepciones: la **Fase 0** no tiene aprobación (el usuario decide perfil, BDD y umbrales dentro del paso, y un 🚫 STOP detiene lo que falte) y la **Fase 3** aprueba **por componente**.
+**Cuándo se pide:** en tres momentos, antes de cerrar el tracking de la fase.
 
 | Fase | Qué aprueba el usuario |
 |------|------------------------|
-| 0 | — (sin aprobación) |
 | 1 | Escenarios BDD |
 | 2 | Plan de implementación |
-| 3 | Cada componente |
-| 4 | Tests unitarios (caja blanca) |
-| 5 | Tests de integración |
-| 6 | Escenarios BDD ejecutados y verificaciones manuales |
-| 7 | Resultado de calidad |
-| 8 | Documentación |
-| 9 | Reporte final |
+| 8 | Documentación, con el resumen de lo implementado |
+
+La Fase 0 no pide aprobación: el usuario decide perfil, BDD y umbrales dentro de sus pasos.
+
+**Las demás fases (3, 4, 5, 6, 7 y 9)** muestran su resultado y siguen solas, siempre que pasen sus verificaciones y su checklist de salida. Se detienen a consultar al usuario únicamente si:
+
+- hay que apartarse del plan aprobado: un componente, una firma o una dependencia que no figura, o un contrato ambiguo;
+- hay que cambiar un escenario ya aprobado;
+- una métrica de calidad no alcanza su umbral y no se pudo corregir (§4);
+- un criterio se verifica a mano (Fase 6);
+- algo sigue fallando después de 2 intentos (§6).
+
+Si el usuario interviene en cualquier fase, se atiende antes de seguir.
 
 El paso de aprobación se presenta con el encabezado `🚫 STOP` y termina con las tres respuestas. El agente espera: no sigue por su cuenta mientras no haya **[aprobar]**.
 

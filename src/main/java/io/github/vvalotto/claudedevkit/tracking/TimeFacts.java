@@ -8,6 +8,9 @@ import java.util.stream.Collectors;
 /** Tiempos de una historia para el reporte final. */
 public final class TimeFacts {
 
+    private static final String NOTE =
+            "El tiempo efectivo no cuenta las pausas y llega hasta que se generó este reporte."
+                    + " El tiempo final está en `/track-report`.";
     private static final String TABLE = "| Fase | Nombre | Duración |\n| --- | --- | --- |\n";
 
     private TimeFacts() {}
@@ -30,7 +33,7 @@ public final class TimeFacts {
                 file.phases().stream().map(TimeFacts::row).collect(Collectors.joining("\n"));
         return Map.of(
                 "ACTIVE_TIME", Times.duration(file.timeline().effectiveSeconds()),
-                "TIMES", TABLE + phases + "\n\nEl tiempo efectivo no cuenta las pausas.");
+                "TIMES", TABLE + phases + "\n\n" + NOTE);
     }
 
     private static String row(Phase phase) {

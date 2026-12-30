@@ -93,7 +93,8 @@ Actualizalo **solo si** la US cambió alguna de estas cosas:
 - una funcionalidad visible para el usuario (lista de características o ejemplos de uso);
 - la forma de instalar o configurar el proyecto;
 - las dependencias (agregá solo las nuevas, con la versión que declara el `pom.xml`);
-- la estructura del proyecto que el README describe.
+- la estructura del proyecto que el README describe;
+- la lista de historias o de reportes, si el README la tiene. El reporte de esta US todavía no existe, pero su ruta es siempre `docs/reports/{US_ID}-report.md`: agregá el enlace ahora.
 
 Si no cambió nada de eso, no lo toques.
 
@@ -109,6 +110,7 @@ Verifica que todos los elementos públicos de los archivos del plan tengan Javad
 
 > **🚫 STOP — Presentar y obtener aprobación.** Mostrale al usuario:
 >
+> - un resumen de lo hecho desde que aprobó el plan: tareas, archivos creados y modificados (`git status --short`), tests, cobertura y advertencias de `quality/reports/{US_ID}-quality.json`, y las ramas `inalcanzable` de `test-design.md`, si hay. Es la última aprobación, y las fases 3 a 7 no la pidieron;
 > - la lista de archivos de documentación modificados (`git status --short`) y su diff resumido;
 > - qué pasos no aplicaron y por qué (por ejemplo, `architecture_doc: none`);
 > - cualquier desvío entre el código y el documento de arquitectura que no pudiste resolver.
@@ -116,7 +118,7 @@ Verifica que todos los elementos públicos de los archivos del plan tengan Javad
 Pedí una de estas tres respuestas (vocabulario común, ver `conventions.md`):
 
 - **[aprobar]** — se avanza.
-- **[ajustar {indicación}]** — aplicá lo indicado, repetí el Paso 8 y volvé a presentar.
+- **[ajustar {indicación}]** — aplicá lo indicado, repetí el Paso 8 y volvé a presentar. Si el pedido es sobre el código o los tests, volvé a la fase que corresponda (ver `SKILL.md`, «Volver a una fase anterior»).
 - **[rechazar]** — preguntá el motivo y volvé al paso que corresponda.
 
 Cualquier otra respuesta no se interpreta: preguntá cuál de las tres opciones corresponde. Solo **[aprobar]** avanza.
@@ -138,7 +140,7 @@ Si algún ítem queda sin marcar, no cierres la fase.
 ## Paso 9 🔴 — Cerrar tracking
 
 ```bash
-.claude/kit track end-phase 8
+.claude/kit track end-phase 8 --approved
 ```
 
 Informá en una línea: `✅ Fase 8 completa: {N} archivos de documentación actualizados`. Devolvé el control al orquestador (`SKILL.md`), que decide la próxima fase.

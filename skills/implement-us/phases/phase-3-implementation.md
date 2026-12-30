@@ -1,6 +1,6 @@
 # Fase 3: Implementación Guiada por Tareas
 
-**Objetivo:** Implementar el plan aprobado en la Fase 2, una tarea por vez, con los tests de caja negra escritos **antes** del código y con la aprobación del usuario en cada tarea.
+**Objetivo:** Implementar el plan aprobado en la Fase 2, una tarea por vez, con los tests de caja negra escritos **antes** del código. El usuario ya aprobó el plan: esta fase no le pide aprobación, salvo que haya que apartarse de él.
 
 > **📌 Instrucción de ejecución:** Seguir este archivo de arriba a abajo, en el orden en que aparecen los pasos. No saltar ni reordenar.
 
@@ -33,7 +33,7 @@ Leé, en este orden:
 4. La guía de diseño que indica `design_guide` (`.claude/skills/implement-us/guides/{profile}.md`): reglas de dependencias, clases base y anti-patrones.
 5. Si `architecture_doc` no es `none`, el documento de arquitectura del proyecto.
 
-**Precedencia ante conflictos:** `architecture_doc` del proyecto > perfil y su guía > código existente (que sirve solo como referencia de estilo). Si dos fuentes se contradicen, aplicá la de mayor precedencia y mencionalo al usuario al presentar la tarea.
+**Precedencia ante conflictos:** `architecture_doc` del proyecto > perfil y su guía > código existente (que sirve solo como referencia de estilo). Si dos fuentes se contradicen, aplicá la de mayor precedencia y mencionalo al usuario al informar la tarea.
 
 ---
 
@@ -139,32 +139,17 @@ Implementá los cuerpos hasta que los tests de la tarea pasen:
 
 Compila todo el proyecto y corre todos los tests unitarios, no solo los de la tarea. Si el proyecto todavía no tiene ninguno, porque las primeras tareas son triviales, `kit test unit` falla con `No se ejecutó ningún test`: en ese caso alcanza con que `./mvnw -q compile` termine sin errores. Los archivos que no son Java (plantillas, CSS) se revisan por lectura.
 
-### 4.7 🔴 STOP — Presentar la tarea y obtener aprobación
+### 4.7 Informar la tarea
 
-Mostrá al usuario:
+Mostrá un resumen corto y seguí con el 4.8 **sin esperar respuesta**:
 
 ```
-📋 T{n}/{TOTAL} — {nombre} ({tipo})
-Cubre: {ACn, ...}
-
-📄 Archivos:
-- {ruta1}  (crear | modificar)
-- {ruta2}  (crear | modificar)
-- {tests}  (crear)
-
-🧪 Casos de caja negra: {tabla de la tarea}
+📋 T{n}/{TOTAL} — {nombre} ({tipo})  ·  cubre {ACn, ...}
+📄 {rutas de los archivos creados o modificados}
 ✔ Tests de la tarea: {N} pasan  ·  suite unitaria: ok
-
-✏️ Contenido de cada archivo (o diff si es modificar)
 ```
 
-Pedí una de estas tres respuestas (vocabulario común, ver `conventions.md`):
-
-- **[aprobar]** — se cierra la tarea.
-- **[ajustar {indicación}]** — modificá, repetí el 4.5 y el 4.6, y volvé a presentar.
-- **[rechazar]** — preguntá el motivo y rehacé la tarea desde el 4.2, o volvé a la Fase 2 si el problema está en el plan o el contrato. Una tarea no se omite en silencio: solo se salta si el plan la marca explícitamente como **[saltar]**.
-
-Cualquier otra respuesta no se interpreta: preguntá cuál de las tres opciones corresponde. Solo **[aprobar]** avanza.
+Si el usuario interviene, atendé lo que pide antes de seguir. Una tarea no se omite en silencio: solo se salta si el plan la marca explícitamente como **[saltar]**.
 
 ### 4.8 🔴 Cerrar la tarea
 
@@ -196,7 +181,6 @@ El primero comprueba que todas las tareas están `[x]` y que cada archivo listad
 - [ ] `kit plan {US_ID} --criteria {M} --complete` pasó sin errores.
 - [ ] `kit test unit` pasa completo.
 - [ ] Cada tarea con contrato tiene su sección en `docs/plans/{US_ID}-test-design.md`.
-- [ ] Cada tarea fue aprobada por el usuario con **[aprobar]**.
 - [ ] Ningún archivo fuera del plan fue creado o modificado.
 
 Si algún ítem queda sin marcar, no cierres la fase.

@@ -110,21 +110,20 @@ Repetí los Pasos 5 y 6. Si tras 2 intentos de corrección sigue fallando, infor
 
 ---
 
-## Paso 8 🔴 — STOP — Presentar y obtener aprobación
+## Paso 8 🔴 — Informar el resultado y confirmar lo manual
 
-Presentá al usuario:
+Mostrale al usuario la tabla `ACn → escenario → resultado`, tomada de `kit bdd-results`, y el resultado de `kit test all`.
 
-- la tabla `ACn → escenario → resultado`, tomada de `kit bdd-results`;
-- los criterios de verificación manual (`{MANUAL}`) con el procedimiento de `## Verificación manual`, para que los confirme;
-- el resultado de `kit test all`.
+- **Sin criterios manuales** (`{MANUAL}` vacío): seguí sin esperar respuesta.
+- **Con criterios manuales:** nadie más que el usuario los puede comprobar.
 
-Pedí una de estas tres respuestas (vocabulario común, ver `conventions.md`):
-
-- **[aprobar]** — se avanza; si hay criterios manuales, incluye su confirmación.
-- **[ajustar {indicación}]** — modificá, repetí los Pasos 5 y 6 y volvé a presentar.
-- **[rechazar]** — preguntá el motivo y volvé al Paso 4, o a la Fase 3 si el problema está en la implementación.
-
-Cualquier otra respuesta no se interpreta: preguntá cuál de las tres opciones corresponde. Solo **[aprobar]** avanza.
+> **🚫 STOP — Solo con criterios manuales.** Mostrale el procedimiento de `## Verificación manual` y pedile una de estas tres respuestas (vocabulario común, ver `conventions.md`):
+>
+> - **[aprobar]** — los comprobó y cumplen; se avanza.
+> - **[ajustar {indicación}]** — modificá, repetí los Pasos 5 y 6 y volvé a presentar.
+> - **[rechazar]** — preguntá el motivo y volvé al Paso 4, o a la Fase 3 si el problema está en la implementación.
+>
+> Cualquier otra respuesta no se interpreta: preguntá cuál de las tres opciones corresponde.
 
 ---
 
@@ -134,7 +133,6 @@ Cualquier otra respuesta no se interpreta: preguntá cuál de las tres opciones 
 - [ ] `kit test all` pasa completo.
 - [ ] Los steps entran por el punto de entrada público y verifican resultados observables.
 - [ ] Los criterios de verificación manual fueron confirmados por el usuario (si hay).
-- [ ] El usuario respondió **[aprobar]**.
 
 Si algún ítem queda sin marcar, no cierres la fase.
 
@@ -145,6 +143,8 @@ Si algún ítem queda sin marcar, no cierres la fase.
 ```bash
 .claude/kit track end-phase 6
 ```
+
+Si el usuario confirmó criterios manuales, agregá `--approved`.
 
 Informá en una línea: `✅ Fase 6 completa: {N} escenarios pasando para {M} criterios`. Devolvé el control al orquestador (`SKILL.md`), que decide la próxima fase.
 

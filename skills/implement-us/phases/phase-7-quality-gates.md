@@ -89,21 +89,16 @@ Si tras 2 intentos de corrección sigue rechazado, informá al usuario antes de 
 
 ---
 
-## Paso 5 🔴 — STOP — Presentar y obtener aprobación
+## Paso 5 — Informar el resultado
 
-Presentá al usuario, tomándolo del informe (no de memoria):
+Mostrale al usuario, sin esperar respuesta:
 
-- una tabla `métrica → valor → umbral → estado`;
+- una tabla `métrica → valor → umbral → estado`, tomada del informe y no de memoria;
 - las `advertencias` que no bloquean;
 - las `excepciones` aceptadas, si las hay.
 
-Pedí una de estas tres respuestas (vocabulario común, ver `conventions.md`):
+Esta fase se detiene solo si la calidad queda rechazada y no se pudo corregir (Paso 4): una excepción la decide el usuario.
 
-- **[aprobar]** — se avanza.
-- **[ajustar {indicación}]** — aplicá lo indicado, repetí el Paso 3 y volvé a presentar.
-- **[rechazar]** — preguntá el motivo y volvé al Paso 4.
-
-Cualquier otra respuesta no se interpreta: preguntá cuál de las tres opciones corresponde. Solo **[aprobar]** avanza.
 
 ---
 
@@ -113,7 +108,6 @@ Cualquier otra respuesta no se interpreta: preguntá cuál de las tres opciones 
 - [ ] El informe `quality/reports/{US_ID}-quality.json` existe y no fue editado a mano.
 - [ ] `softwarelimpio.toml` y las exclusiones de JaCoCo no fueron modificados para que pase la puerta.
 - [ ] Toda excepción fue pedida por el usuario con `[aceptar excepción …]` y figura en el informe.
-- [ ] El usuario respondió **[aprobar]**.
 
 Si algún ítem queda sin marcar, no cierres la fase.
 

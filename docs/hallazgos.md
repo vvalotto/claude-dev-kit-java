@@ -29,4 +29,16 @@ El tercero solo llega a los proyectos nuevos. En uno existente hay que copiar a 
 
 ## Corrida 2: `csv-tool`, US-002
 
-Pendiente. Se hace en una sesión nueva de Claude Code, con una persona que aprueba cada paso. El hito 3 se cierra cuando esta corrida termina sin tocar los archivos del kit.
+Historia: [combinar y resumir archivos CSV](../examples/csv-tool/docs/user-stories/US-002.md). Cinco criterios, cuatro tareas, fases 0 a 9. La hizo una persona con `/implement-us US-002`, en una sesión nueva de Claude Code. Terminó aprobada, con 96,43 % de cobertura, **sin tocar los archivos del kit**.
+
+### Problemas encontrados
+
+| # | Fase | Qué pasó | Qué se cambió |
+| --- | --- | --- | --- |
+| 5 | Todas | Pedía aprobación en cada fase y en cada componente: doce veces en esta historia | Se aprueban los escenarios, el plan y la documentación. Las demás fases siguen solas si pasan sus verificaciones ([decisión 0007](decisiones/0007-tres-aprobaciones.md)) |
+| 6 | Todas | El tracking guardaba todas las fases como aprobadas sin el usuario, aunque las había aprobado | `kit track end-phase` recibe `--approved` |
+| 7 | 8 | El README quedó sin enlace al reporte, que recién se crea en la Fase 9 | La fase agrega el enlace, porque la ruta se conoce de antemano |
+| 8 | 3 | Un número salía con coma decimal en una computadora y con punto en otra. Lo detectó un test unitario | La guía de `generic-java` pide fijar el formato con `Locale.ROOT` |
+| 9 | 9 | El reporte mostraba menos tiempo que el tracking, porque se genera antes de cerrar la Fase 9 | El reporte lo aclara y dice dónde ver el tiempo final |
+
+No quedó registrado si se pidió algún ajuste o rechazo. El recorrido con tres aprobaciones todavía no se probó en una sesión real.

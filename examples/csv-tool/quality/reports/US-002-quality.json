@@ -1,0 +1,29 @@
+{
+  "us_id" : "US-002",
+  "fecha" : "2026-12-30",
+  "herramienta" : "codeguard",
+  "archivos" : [ "src/main/java/csvtool/Resumen.java", "src/main/java/csvtool/Combinador.java", "src/main/java/csvtool/FormatoResumen.java", "src/main/java/csvtool/CsvTool.java" ],
+  "metricas" : {
+    "codeguard" : {
+      "errors" : 0,
+      "warnings" : 0,
+      "info" : 0
+    },
+    "cc_max" : 8,
+    "cc_promedio" : 1.72,
+    "coverage" : 96.43
+  },
+  "tests" : {
+    "unitarios" : 48,
+    "integracion" : 10
+  },
+  "umbrales" : {
+    "cc_max" : 10,
+    "coverage_min" : 95.0
+  },
+  "hallazgos" : { },
+  "advertencias" : [ ],
+  "excepciones" : [ ],
+  "estado" : "APROBADO",
+  "observaciones" : ""
+}
