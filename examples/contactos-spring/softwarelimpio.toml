@@ -1,0 +1,9 @@
+[codeguard]
+max_cyclomatic_complexity = 10
+
+[claude-dev-kit]
+min_coverage = 90
+
+[claude-dev-kit.sources]
+hu = "docs/user-stories/{US_ID}.md"
+architecture = "none"

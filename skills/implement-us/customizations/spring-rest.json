@@ -1,0 +1,193 @@
+{
+  "profile_metadata": {
+    "name": "spring-rest",
+    "display_name": "API REST con Spring",
+    "description": "API web con Spring Boot, organizada por funcionalidad y con el dominio separado de la web y de los datos. Un solo módulo.",
+    "target_stack": "Java 21 o posterior, Spring Boot 4.2, Spring Data JPA, Flyway"
+  },
+  "variables": {
+    "architecture_pattern": {
+      "default": "layered"
+    },
+    "feature": {
+      "description": "Nombre de la funcionalidad, en minúsculas y sin guiones: contactos.",
+      "source": "Sale de la historia. Si no figura, la Fase 2 lo pregunta antes de armar el plan."
+    }
+  },
+  "component_structure": {
+    "model": {
+      "description": "record o clase del negocio. Valida sus datos al construirse.",
+      "layer": "domain",
+      "base_path": "src/main/java/{paquete}/{feature}/domain/",
+      "files": [
+        "{Nombre}.java"
+      ],
+      "test_files": {
+        "unit": "src/test/java/{paquete}/{feature}/domain/{Nombre}Test.java"
+      }
+    },
+    "exception": {
+      "description": "Error del negocio, no comprobado. La web lo traduce a un código HTTP.",
+      "layer": "domain",
+      "base_path": "src/main/java/{paquete}/{feature}/domain/",
+      "files": [
+        "{Nombre}.java"
+      ]
+    },
+    "repository_port": {
+      "description": "Interfaz con lo que el dominio necesita guardar y buscar. En plural: Contactos.",
+      "layer": "domain",
+      "base_path": "src/main/java/{paquete}/{feature}/domain/",
+      "files": [
+        "{Nombres}.java"
+      ]
+    },
+    "service": {
+      "description": "Operaciones de la funcionalidad. Lleva @Service y @Transactional.",
+      "layer": "domain",
+      "base_path": "src/main/java/{paquete}/{feature}/domain/",
+      "files": [
+        "{Nombre}Service.java"
+      ],
+      "test_files": {
+        "unit": "src/test/java/{paquete}/{feature}/domain/{Nombre}ServiceTest.java"
+      }
+    },
+    "migration": {
+      "description": "Cambio de las tablas, en SQL. Una migración ya publicada no se modifica: se agrega otra.",
+      "layer": "data",
+      "base_path": "src/main/resources/db/migration/",
+      "files": [
+        "V{numero}__{descripcion}.sql"
+      ]
+    },
+    "entity": {
+      "description": "Clase que representa una fila (@Entity). No sale de esta capa ni es pública.",
+      "layer": "data",
+      "base_path": "src/main/java/{paquete}/{feature}/data/",
+      "files": [
+        "{Nombre}Entity.java"
+      ]
+    },
+    "jpa_repository": {
+      "description": "Interfaz de Spring Data. No es pública.",
+      "layer": "data",
+      "base_path": "src/main/java/{paquete}/{feature}/data/",
+      "files": [
+        "{Nombre}JpaRepository.java"
+      ]
+    },
+    "repository": {
+      "description": "Implementa el puerto con Spring Data y convierte entre la entidad y el modelo.",
+      "layer": "data",
+      "base_path": "src/main/java/{paquete}/{feature}/data/",
+      "files": [
+        "{Nombres}Jpa.java"
+      ],
+      "test_files": {
+        "integration": "src/test/java/{paquete}/{feature}/data/{Nombres}JpaIT.java"
+      }
+    },
+    "dto": {
+      "description": "record con el cuerpo de un pedido o de una respuesta.",
+      "layer": "web",
+      "base_path": "src/main/java/{paquete}/{feature}/web/",
+      "files": [
+        "{Nombre}Request.java",
+        "{Nombre}Response.java"
+      ]
+    },
+    "controller": {
+      "description": "Rutas de la funcionalidad: convierte el pedido, llama al servicio y arma la respuesta.",
+      "layer": "web",
+      "base_path": "src/main/java/{paquete}/{feature}/web/",
+      "files": [
+        "{Nombre}Controller.java"
+      ],
+      "test_files": {
+        "integration": "src/test/java/{paquete}/{feature}/web/{Nombre}ControllerIT.java"
+      }
+    },
+    "error_handler": {
+      "description": "Traduce los errores del dominio a códigos HTTP (@RestControllerAdvice).",
+      "layer": "web",
+      "base_path": "src/main/java/{paquete}/{feature}/web/",
+      "files": [
+        "{Nombre}Errors.java"
+      ]
+    },
+    "application": {
+      "description": "Clase con @SpringBootApplication y application.properties. Se modifica solo si la historia cambia la configuración.",
+      "layer": "bootstrap",
+      "base_path": "src/main/java/{paquete}/",
+      "files": [
+        "{Nombre}Application.java"
+      ]
+    }
+  },
+  "implementation_order": [
+    "model",
+    "exception",
+    "repository_port",
+    "service",
+    "migration",
+    "entity",
+    "jpa_repository",
+    "repository",
+    "dto",
+    "controller",
+    "error_handler",
+    "application"
+  ],
+  "test_framework_config": {
+    "runner": "junit-jupiter",
+    "architecture_test": "ArquitecturaTest",
+    "naming": {
+      "unit": "*Test",
+      "integration": "*IT",
+      "bdd": "*BddTest"
+    },
+    "trivial_pieces": [
+      "exception",
+      "repository_port",
+      "entity",
+      "jpa_repository",
+      "dto",
+      "record sin validaciones",
+      "enum sin métodos propios",
+      "getter",
+      "constructor que solo asigna"
+    ]
+  },
+  "bdd_config": {
+    "entry_point": "La API por HTTP, con la aplicación completa en un puerto libre. Los pasos hacen pedidos y miran el código y el cuerpo.",
+    "step_patterns": []
+  },
+  "api_conventions": {
+    "base_path": "/api/{recursos}, en plural y minúsculas",
+    "status_codes": {
+      "200": "GET y PUT correctos",
+      "201": "POST que creó algo, con la dirección en el encabezado Location",
+      "204": "DELETE correcto, sin cuerpo",
+      "400": "Dato inválido o cuerpo ilegible; el error nombra el campo",
+      "404": "No existe",
+      "409": "Choca con algo que ya existe"
+    },
+    "errors": "Formato ProblemDetail (RFC 9457), que trae Spring: application/problem+json con status y detail"
+  },
+  "quality_gates": {
+    "cyclomatic_complexity": {
+      "max_per_function": 10
+    },
+    "coverage": {
+      "min_percent": 90
+    }
+  },
+  "integration_checklist": [
+    "La migración tiene el número siguiente al último",
+    "El error nuevo del dominio tiene su traducción en el error_handler",
+    "La operación nueva se ve en Swagger UI con su descripción",
+    "La configuración nueva está en application.properties, sin contraseñas"
+  ],
+  "design_guide": "guides/spring-rest.md"
+}

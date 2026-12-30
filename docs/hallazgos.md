@@ -95,3 +95,21 @@ Historia: [compartir las reservas en una base de datos](../examples/reservas-hex
 
 - **El dominio no cambió:** pasar del archivo a PostgreSQL fue otro repositorio y una línea en el arranque. En la API y los casos de uso no se tocó nada.
 - **La base real:** el rechazo de dos reservas simultáneas depende de una restricción de PostgreSQL. Un doble en memoria no la puede probar.
+
+## Corrida 6: `contactos-spring`, US-001
+
+Historia: [administrar contactos](../examples/contactos-spring/docs/user-stories/US-001.md). Ocho criterios, nueve tareas, fases 0 a 9, en un proyecto nuevo con el perfil `spring-rest`. Terminó aprobada, con 100 % de cobertura. La hizo Claude, igual que la corrida 4.
+
+### Problemas encontrados
+
+| # | Fase | Qué pasó | Qué se cambió |
+| --- | --- | --- | --- |
+| 19 | 0 | `kit tools` no reconocía JUnit en un proyecto con Spring Boot 4, que lo trae dentro de otras dependencias | Las reconoce |
+| 20 | 0 | La fase siempre proponía la plantilla general de `pom.xml`, que no tiene Spring | Usa la que indica la guía del perfil |
+| 21 | 0 | Las reglas de capas fallaban en un proyecto nuevo, porque todavía no había clases que revisar | Una regla pasa mientras su capa está vacía |
+| 22 | 2 | El orden por nombre estaba en la consulta a la base, que deja «Álvaro» después de «Zoe» | La guía pide resolverlo en el servicio |
+
+### Lo que funcionó
+
+- **Los pedidos simultáneos:** de seis altas con el mismo email a la vez, la restricción de la base dejó entrar una. Las demás recibieron 409.
+- **Las capas:** se violaron a propósito las cinco reglas, y cada una falló con su nombre.

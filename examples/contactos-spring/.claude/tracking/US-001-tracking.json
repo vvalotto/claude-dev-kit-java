@@ -1,0 +1,214 @@
+{
+  "metadata" : {
+    "us_id" : "US-001",
+    "us_title" : "Administrar contactos",
+    "us_points" : 5,
+    "producto" : "main",
+    "tracking_version" : "1.0"
+  },
+  "timeline" : {
+    "started_at" : "2026-12-30T18:28:31.385418Z",
+    "completed_at" : "2026-12-30T18:35:37.874835Z",
+    "total_elapsed_seconds" : 426,
+    "effective_seconds" : 426,
+    "paused_seconds" : 0
+  },
+  "phases" : [ {
+    "phase_number" : 0,
+    "phase_name" : "Validación de Contexto",
+    "started_at" : "2026-12-30T18:28:31.9951Z",
+    "completed_at" : "2026-12-30T18:28:32.819409Z",
+    "elapsed_seconds" : 0,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 1,
+    "phase_name" : "Generación de Escenarios BDD",
+    "started_at" : "2026-12-30T18:28:33.379164Z",
+    "completed_at" : "2026-12-30T18:28:34.18293Z",
+    "elapsed_seconds" : 0,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 2,
+    "phase_name" : "Generación del Plan",
+    "started_at" : "2026-12-30T18:28:34.740825Z",
+    "completed_at" : "2026-12-30T18:28:35.590619Z",
+    "elapsed_seconds" : 0,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 3,
+    "phase_name" : "Implementación Guiada por Tareas",
+    "started_at" : "2026-12-30T18:29:45.185952Z",
+    "completed_at" : "2026-12-30T18:31:36.956216Z",
+    "elapsed_seconds" : 111,
+    "status" : "completed",
+    "tasks" : [ {
+      "task_id" : "T1",
+      "task_name" : "Contacto",
+      "task_type" : "model",
+      "started_at" : "2026-12-30T18:29:45.702268Z",
+      "completed_at" : "2026-12-30T18:30:00.258807Z",
+      "elapsed_seconds" : 14,
+      "file_created" : "src/main/java/agenda/contactos/domain/Contacto.java",
+      "status" : "completed",
+      "actual_minutes" : 0.23
+    }, {
+      "task_id" : "T2",
+      "task_name" : "Errores del dominio",
+      "task_type" : "exception",
+      "started_at" : "2026-12-30T18:30:00.780069Z",
+      "completed_at" : "2026-12-30T18:30:06.808158Z",
+      "elapsed_seconds" : 6,
+      "file_created" : null,
+      "status" : "completed",
+      "actual_minutes" : 0.1
+    }, {
+      "task_id" : "T3",
+      "task_name" : "Contactos",
+      "task_type" : "repository_port",
+      "started_at" : "2026-12-30T18:30:07.323953Z",
+      "completed_at" : "2026-12-30T18:30:13.707006Z",
+      "elapsed_seconds" : 6,
+      "file_created" : null,
+      "status" : "completed",
+      "actual_minutes" : 0.1
+    }, {
+      "task_id" : "T4",
+      "task_name" : "ContactoService",
+      "task_type" : "service",
+      "started_at" : "2026-12-30T18:30:14.29983Z",
+      "completed_at" : "2026-12-30T18:30:28.948667Z",
+      "elapsed_seconds" : 14,
+      "file_created" : "src/main/java/agenda/contactos/domain/ContactoService.java",
+      "status" : "completed",
+      "actual_minutes" : 0.23
+    }, {
+      "task_id" : "T5",
+      "task_name" : "Tabla de contactos",
+      "task_type" : "migration",
+      "started_at" : "2026-12-30T18:30:57.382534Z",
+      "completed_at" : "2026-12-30T18:31:04.457926Z",
+      "elapsed_seconds" : 7,
+      "file_created" : null,
+      "status" : "completed",
+      "actual_minutes" : 0.12
+    }, {
+      "task_id" : "T6",
+      "task_name" : "ContactosJpa",
+      "task_type" : "repository",
+      "started_at" : "2026-12-30T18:31:05.045382Z",
+      "completed_at" : "2026-12-30T18:31:12.439956Z",
+      "elapsed_seconds" : 7,
+      "file_created" : null,
+      "status" : "completed",
+      "actual_minutes" : 0.12
+    }, {
+      "task_id" : "T7",
+      "task_name" : "ContactoController",
+      "task_type" : "controller",
+      "started_at" : "2026-12-30T18:31:13.014977Z",
+      "completed_at" : "2026-12-30T18:31:20.532225Z",
+      "elapsed_seconds" : 7,
+      "file_created" : null,
+      "status" : "completed",
+      "actual_minutes" : 0.12
+    }, {
+      "task_id" : "T8",
+      "task_name" : "ContactoErrors",
+      "task_type" : "error_handler",
+      "started_at" : "2026-12-30T18:31:21.127355Z",
+      "completed_at" : "2026-12-30T18:31:28.829772Z",
+      "elapsed_seconds" : 7,
+      "file_created" : null,
+      "status" : "completed",
+      "actual_minutes" : 0.12
+    }, {
+      "task_id" : "T9",
+      "task_name" : "Configuración",
+      "task_type" : "application",
+      "started_at" : "2026-12-30T18:31:29.436419Z",
+      "completed_at" : "2026-12-30T18:31:36.366819Z",
+      "elapsed_seconds" : 6,
+      "file_created" : null,
+      "status" : "completed",
+      "actual_minutes" : 0.1
+    } ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 4,
+    "phase_name" : "Tests Unitarios",
+    "started_at" : "2026-12-30T18:31:37.942626Z",
+    "completed_at" : "2026-12-30T18:32:57.662734Z",
+    "elapsed_seconds" : 79,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 5,
+    "phase_name" : "Tests de Integración",
+    "started_at" : "2026-12-30T18:32:58.24735Z",
+    "completed_at" : "2026-12-30T18:33:52.48727Z",
+    "elapsed_seconds" : 54,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 6,
+    "phase_name" : "Validación BDD",
+    "started_at" : "2026-12-30T18:33:53.107082Z",
+    "completed_at" : "2026-12-30T18:34:37.529895Z",
+    "elapsed_seconds" : 44,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 7,
+    "phase_name" : "Quality Gates",
+    "started_at" : "2026-12-30T18:34:38.034676Z",
+    "completed_at" : "2026-12-30T18:35:06.784994Z",
+    "elapsed_seconds" : 28,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 8,
+    "phase_name" : "Documentación",
+    "started_at" : "2026-12-30T18:35:07.310675Z",
+    "completed_at" : "2026-12-30T18:35:17.212596Z",
+    "elapsed_seconds" : 9,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 9,
+    "phase_name" : "Reporte Final",
+    "started_at" : "2026-12-30T18:35:17.754945Z",
+    "completed_at" : "2026-12-30T18:35:37.319277Z",
+    "elapsed_seconds" : 19,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  } ],
+  "pauses" : [ ],
+  "summary" : {
+    "total_tasks" : 9,
+    "completed_tasks" : 9,
+    "total_phases" : 10,
+    "actual_total_minutes" : 1.23
+  }
+}

@@ -10,5 +10,6 @@
 | [0006](0006-proyectos-multimodulo.md) | El kit trabaja con proyectos de varios módulos | Aceptada |
 | [0007](0007-tres-aprobaciones.md) | El usuario aprueba tres veces por historia: escenarios, plan y documentación | Aceptada |
 | [0008](0008-perfil-hexagonal.md) | Cómo se traduce el perfil hexagonal a Java | Aceptada |
+| [0009](0009-perfil-spring-rest.md) | El perfil de API web usa Spring y separa el dominio | Propuesta |
 
 Cada decisión nueva se agrega en un archivo numerado con cuatro partes: fecha y estado, contexto, decisión y consecuencias.

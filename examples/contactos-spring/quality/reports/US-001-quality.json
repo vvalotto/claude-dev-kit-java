@@ -1,0 +1,29 @@
+{
+  "us_id" : "US-001",
+  "fecha" : "2026-12-30",
+  "herramienta" : "codeguard",
+  "archivos" : [ "src/main/java/agenda/contactos/domain/Contacto.java", "src/main/java/agenda/contactos/domain/DatoInvalido.java", "src/main/java/agenda/contactos/domain/ContactoInexistente.java", "src/main/java/agenda/contactos/domain/EmailRepetido.java", "src/main/java/agenda/contactos/domain/Contactos.java", "src/main/java/agenda/contactos/domain/ContactoService.java", "src/main/java/agenda/contactos/data/ContactoEntity.java", "src/main/java/agenda/contactos/data/ContactoJpaRepository.java", "src/main/java/agenda/contactos/data/ContactosJpa.java", "src/main/java/agenda/contactos/web/ContactoController.java", "src/main/java/agenda/contactos/web/ContactoRequest.java", "src/main/java/agenda/contactos/web/ContactoResponse.java", "src/main/java/agenda/contactos/web/ContactoErrors.java" ],
+  "metricas" : {
+    "codeguard" : {
+      "errors" : 0,
+      "warnings" : 1,
+      "info" : 0
+    },
+    "cc_max" : 3,
+    "cc_promedio" : 1.12,
+    "coverage" : 100.0
+  },
+  "tests" : {
+    "unitarios" : 30,
+    "integracion" : 18
+  },
+  "umbrales" : {
+    "cc_max" : 10,
+    "coverage_min" : 90.0
+  },
+  "hallazgos" : { },
+  "advertencias" : [ "general_rules src/main/java/agenda/contactos/data/ContactosJpa.java:37 — La excepción nueva no incluye la original como causa." ],
+  "excepciones" : [ ],
+  "estado" : "APROBADO",
+  "observaciones" : ""
+}

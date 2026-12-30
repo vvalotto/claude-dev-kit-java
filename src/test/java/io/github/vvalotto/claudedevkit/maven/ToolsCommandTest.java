@@ -7,6 +7,8 @@ import java.time.Clock;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 class ToolsCommandTest {
 
@@ -39,6 +41,13 @@ class ToolsCommandTest {
     @Test
     void pasaSiEstaTodoEnAlgunModulo() {
         kit.passes("Entorno listo: 2 pom.xml", "tools");
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"spring-boot-starter-webmvc-test", "spring-boot-starter-data-jpa-test"})
+    void reconoceElJUnitQueTraeSpring(String dependencia) throws IOException {
+        kit.write("a/pom.xml", MODULE.replace("junit-jupiter", dependencia));
+        kit.passes("✅ JUnit", "tools");
     }
 
     @Test
