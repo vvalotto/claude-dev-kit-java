@@ -14,7 +14,7 @@ Se prueba en la Fase 5: es el punto de entrada, sin contrato propio. También lo
 
 ## Integración
 
-El PostgreSQL de los tests es real: Testcontainers lo levanta en Docker.
+El PostgreSQL de los tests es real: Maven lo descarga y los tests lo arrancan y lo apagan.
 
 | Arista | Camino feliz: qué se verifica | Falla del contrato | Bordes sustituidos | AC |
 |---|---|---|---|---|

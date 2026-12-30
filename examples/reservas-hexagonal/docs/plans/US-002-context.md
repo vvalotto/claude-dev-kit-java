@@ -20,4 +20,4 @@ project_context: false
 ## Notas
 - BDD aplica: cambia lo que pasa cuando varias personas reservan a la vez y cuando la base no responde.
 - El código sigue la arquitectura del perfil, y `ArquitecturaTest` lo comprueba.
-- Los tests necesitan Docker, para usar un PostgreSQL real.
+- Los tests usan un PostgreSQL real que descarga Maven. No hace falta Docker ni instalar la base.

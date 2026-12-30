@@ -1,21 +1,33 @@
 // Plantilla: test de integración de un repositorio con una base de datos real.
 //
-// Testcontainers levanta la base en Docker antes del primer test y la borra al final. Docker tiene
-// que estar en funcionamiento. La imagen es del mismo tipo y versión que la base de producción.
+// Usa un PostgreSQL que Maven descarga y el test arranca y apaga: no hay que instalar nada ni tener
+// Docker. Para otra base, cambiá solo cómo arranca y su dirección; los casos son los mismos.
 //
-// En el pom.xml de la raíz, dentro de <dependencyManagement>:
+// En el pom.xml de la raíz, dentro de <dependencyManagement>, la versión de PostgreSQL. Usá la misma
+// versión principal que en producción:
 //
 //   <dependency>
-//     <groupId>org.testcontainers</groupId>
-//     <artifactId>testcontainers-bom</artifactId>
-//     <version>2.0.5</version>
+//     <groupId>io.zonky.test.postgres</groupId>
+//     <artifactId>embedded-postgres-binaries-bom</artifactId>
+//     <version>18.7.0</version>
 //     <type>pom</type>
 //     <scope>import</scope>
 //   </dependency>
 //
-// En el del módulo que tiene el repositorio, con <scope>test</scope>: testcontainers-junit-jupiter y
-// la de la base, por ejemplo testcontainers-postgresql (las dos de org.testcontainers). El driver de
-// la base va con <scope>runtime</scope>.
+// En el del módulo que tiene el repositorio (el driver de la base va con <scope>runtime</scope>):
+//
+//   <dependency>
+//     <groupId>io.zonky.test</groupId>
+//     <artifactId>embedded-postgres</artifactId>
+//     <version>2.2.3</version>
+//     <scope>test</scope>
+//   </dependency>
+//   <!-- El de las Mac con procesador Apple, que la anterior no incluye. -->
+//   <dependency>
+//     <groupId>io.zonky.test.postgres</groupId>
+//     <artifactId>embedded-postgres-binaries-darwin-arm64v8</artifactId>
+//     <scope>test</scope>
+//   </dependency>
 //
 // - Se guarda en src/test/java, en el paquete del repositorio, con un nombre que termina en «IT».
 // - Los nombres entre llaves se reemplazan. Estos comentarios se borran.
@@ -25,23 +37,32 @@ package {paquete};
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import io.zonky.test.db.postgres.embedded.EmbeddedPostgres;
+import java.io.IOException;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.testcontainers.junit.jupiter.Container;
-import org.testcontainers.junit.jupiter.Testcontainers;
-import org.testcontainers.postgresql.PostgreSQLContainer;
 
 /** {Repositorio} con una base real. Casos: docs/plans/{US_ID}-test-design.md. */
-@Testcontainers
 class {Repositorio}IT {
 
     /** Uno para toda la clase: arrancarlo lleva unos segundos. */
-    @Container
-    private static final PostgreSQLContainer BASE = new PostgreSQLContainer("{imagen:version}");
+    private static EmbeddedPostgres base;
+
+    @BeforeAll
+    static void arrancar() throws IOException {
+        base = EmbeddedPostgres.start();
+    }
+
+    @AfterAll
+    static void apagar() throws IOException {
+        base.close();
+    }
 
     @BeforeEach
     void vaciar() throws SQLException {
@@ -85,10 +106,6 @@ class {Repositorio}IT {
     }
 
     private static String url() {
-        return BASE.getJdbcUrl()
-                + "&user="
-                + BASE.getUsername()
-                + "&password="
-                + BASE.getPassword();
+        return base.getJdbcUrl("postgres", "postgres");
     }
 }

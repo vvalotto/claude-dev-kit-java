@@ -39,8 +39,8 @@
 - [x] T2 — AgendasPostgres (repository)
   - `reservas/src/main/java/club/reservas/infrastructure/persistence/AgendasPostgres.java`: una fila por reserva
   - `reservas/src/main/java/club/reservas/infrastructure/persistence/BaseNoDisponible.java`: error que se le puede mostrar al usuario
-  - `reservas/pom.xml`: driver de PostgreSQL y Testcontainers
-  - `pom.xml`: versiones de Testcontainers
+  - `reservas/pom.xml`: driver de PostgreSQL y el PostgreSQL de los tests
+  - `pom.xml`: versión del PostgreSQL de los tests
   - Contrato:
     - `AgendasPostgres(String url)` — dirección JDBC; no se conecta hasta la primera operación, que crea la tabla si falta
     - `Agenda AgendasPostgres.de(String recurso, LocalDate fecha)` — lanza `BaseNoDisponible` si la base falla
@@ -50,7 +50,7 @@
   - Cubre: AC1, AC2, AC3
 - [x] T3 — Integración: Club (bootstrap)
   - `bootstrap/src/main/java/club/bootstrap/Club.java`: elige el repositorio según `CLUB_DB` e informa si la base no responde
-  - `bootstrap/pom.xml`: Testcontainers, para los escenarios
+  - `bootstrap/pom.xml`: el PostgreSQL de los tests, para los escenarios
   - Contrato: ninguno — conecta los objetos
   - Cubre: AC1, AC3
 
@@ -63,4 +63,4 @@
 | `Club` (`bootstrap/src/main/java/club/bootstrap/Club.java`) | sí | modificar |
 
 **Historias bloqueantes:** ninguna
-**Librerías nuevas:** `org.postgresql:postgresql` 42.7.15; para los tests, Testcontainers 2.0.5 (`testcontainers-postgresql` y `testcontainers-junit-jupiter`)
+**Librerías nuevas:** `org.postgresql:postgresql` 42.7.15; para los tests, `io.zonky.test:embedded-postgres` 2.2.3 con PostgreSQL 18.7

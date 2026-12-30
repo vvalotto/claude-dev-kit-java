@@ -10,13 +10,19 @@ permissions:
 
 jobs:
   build:
-    name: Java ${{ matrix.java }}
-    runs-on: ubuntu-latest
+    name: Java ${{ matrix.java }}${{ matrix.sufijo }}
+    runs-on: ${{ matrix.sistema }}
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
         java: ['21', '25']
+        sistema: [ubuntu-latest]
+        include:
+          # La base de datos de los tests es un programa distinto en cada sistema.
+          - java: '21'
+            sistema: macos-latest
+            sufijo: ' en macOS'
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6

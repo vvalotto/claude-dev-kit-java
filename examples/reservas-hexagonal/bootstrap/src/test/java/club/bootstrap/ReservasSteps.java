@@ -71,7 +71,7 @@ public class ReservasSteps {
     }
 
     @Given("una base de datos vacía")
-    public void baseVacia() throws SQLException {
+    public void baseVacia() throws IOException, SQLException {
         agendas = Club.agendas(BaseDePrueba.vacia());
     }
 

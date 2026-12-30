@@ -9,6 +9,8 @@ import club.reservas.domain.agenda.Agenda;
 import club.reservas.domain.agenda.Horario;
 import club.reservas.domain.agenda.Reserva;
 import club.reservas.domain.agenda.ReservaRechazada;
+import io.zonky.test.db.postgres.embedded.EmbeddedPostgres;
+import java.io.IOException;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -18,14 +20,12 @@ import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
 import java.util.Optional;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.testcontainers.junit.jupiter.Container;
-import org.testcontainers.junit.jupiter.Testcontainers;
-import org.testcontainers.postgresql.PostgreSQLContainer;
 
-/** Lo que se guarda en PostgreSQL se vuelve a leer igual. Necesita Docker. */
-@Testcontainers
+/** Lo que se guarda en PostgreSQL se vuelve a leer igual. */
 class AgendasPostgresIT {
 
     private static final LocalDate LUNES = LocalDate.of(2027, 3, 15);
@@ -33,8 +33,17 @@ class AgendasPostgresIT {
     private static final LocalDateTime ANTES = LocalDateTime.of(2027, 3, 10, 9, 30);
 
     /** Uno para toda la clase: arrancarlo lleva unos segundos. */
-    @Container
-    private static final PostgreSQLContainer BASE = new PostgreSQLContainer("postgres:18-alpine");
+    private static EmbeddedPostgres base;
+
+    @BeforeAll
+    static void arrancar() throws IOException {
+        base = EmbeddedPostgres.start();
+    }
+
+    @AfterAll
+    static void apagar() throws IOException {
+        base.close();
+    }
 
     @BeforeEach
     void vaciar() throws SQLException {
@@ -126,11 +135,7 @@ class AgendasPostgresIT {
     }
 
     private static String url() {
-        return BASE.getJdbcUrl()
-                + "&user="
-                + BASE.getUsername()
-                + "&password="
-                + BASE.getPassword();
+        return base.getJdbcUrl("postgres", "postgres");
     }
 
     private static Reserva reserva(String numero, int hora, String nombre) {

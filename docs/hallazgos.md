@@ -88,9 +88,8 @@ Historia: [compartir las reservas en una base de datos](../examples/reservas-hex
 
 | # | Fase | Qué pasó | Qué se cambió |
 | --- | --- | --- | --- |
-| 17 | 0 | Los tests con Testcontainers necesitan Docker, y `kit tools` no lo revisaba | Lo exige si algún `pom.xml` declara Testcontainers |
-| 18 | 5 | La fase hablaba de «una base de prueba» sin decir cómo armarla | Hay una plantilla, con lo que se agrega al `pom.xml` |
-| 19 | 2 | La guía no decía qué pasa si dos programas cargan el mismo agregado a la vez | El contrato del puerto lo dice y la Fase 5 pide probarlo |
+| 17 | 5 | La fase hablaba de «una base de prueba» sin decir cómo armarla | Hay una plantilla, con un PostgreSQL real que descarga Maven y no necesita Docker |
+| 18 | 2 | La guía no decía qué pasa si dos programas cargan el mismo agregado a la vez | El contrato del puerto lo dice y la Fase 5 pide probarlo |
 
 ### Lo que funcionó
 

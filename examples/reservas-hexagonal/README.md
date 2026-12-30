@@ -24,7 +24,7 @@ En Windows, los dos elementos de `-cp` se separan con `;`.
 
 ## Tests
 
-`./mvnw verify` corre todos y necesita Docker en funcionamiento: los de la base usan un PostgreSQL real, que Testcontainers levanta y borra. Sin Docker se pueden correr los unitarios, incluidas las reglas de capas: `.claude/kit test unit`.
+`./mvnw verify` corre todos. Los de la base usan un PostgreSQL real: Maven lo descarga la primera vez, y los tests lo arrancan y lo apagan. No hace falta instalarlo ni tener Docker.
 
 ## Estructura
 
@@ -36,7 +36,7 @@ En Windows, los dos elementos de `-cp` se separan con `;`.
 | `reservas/…/api` | `ReservasApi`, la entrada al contexto |
 | `bootstrap` | `Club`, que conecta todo, y `ArquitecturaTest`, que controla las capas |
 
-`ArquitecturaTest` corre con los demás tests. Para verlo actuar, usá `java.time.LocalDate.now()` en `Agenda` y ejecutá `.claude/kit test unit`: termina con error y dice qué regla se violó.
+`ArquitecturaTest` corre con los demás tests. Para verlo actuar, usá `java.time.LocalDate.now()` en `Agenda` y ejecutá `./mvnw test`: termina con error y dice qué regla se violó.
 
 ## Cómo se hizo
 
