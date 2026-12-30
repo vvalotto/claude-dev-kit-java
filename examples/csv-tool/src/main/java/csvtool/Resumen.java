@@ -1,8 +1,8 @@
 package csvtool;
 
 import java.util.ArrayList;
+import java.util.DoubleSummaryStatistics;
 import java.util.List;
-import java.util.Optional;
 
 /**
  * Resumen del contenido de una tabla.
@@ -30,34 +30,29 @@ public record Resumen(int filas, int columnas, int vacios, List<ColumnaNumerica>
         int vacios = 0;
         List<ColumnaNumerica> numericas = new ArrayList<>();
         for (int posicion = 0; posicion < tabla.columnas().size(); posicion++) {
-            List<String> valores = valoresDe(tabla, posicion);
-            vacios += (int) valores.stream().filter(String::isEmpty).count();
-            numericaDe(tabla.columnas().get(posicion), valores).ifPresent(numericas::add);
+            Columna columna = columnaDe(tabla, posicion);
+            vacios += (int) columna.valores().stream().filter(String::isEmpty).count();
+            if (columna.esNumerica()) {
+                numericas.add(estadisticasDe(columna));
+            }
         }
         return new Resumen(tabla.filas().size(), tabla.columnas().size(), vacios, numericas);
     }
 
-    private static List<String> valoresDe(Tabla tabla, int posicion) {
-        return tabla.filas().stream().map(fila -> fila.get(posicion)).toList();
+    private static Columna columnaDe(Tabla tabla, int posicion) {
+        return new Columna(
+                tabla.columnas().get(posicion),
+                tabla.filas().stream().map(fila -> fila.get(posicion)).toList());
     }
 
-    private static Optional<ColumnaNumerica> numericaDe(String nombre, List<String> valores) {
-        List<String> noVacios = valores.stream().filter(valor -> !valor.isEmpty()).toList();
-        if (noVacios.isEmpty()) {
-            return Optional.empty();
-        }
-        List<Double> numeros = new ArrayList<>();
-        for (String valor : noVacios) {
-            try {
-                numeros.add(Double.valueOf(valor));
-            } catch (NumberFormatException noEsNumero) {
-                return Optional.empty();
-            }
-        }
-        double promedio = numeros.stream().mapToDouble(Double::doubleValue).average().orElseThrow();
-        double minimo = numeros.stream().mapToDouble(Double::doubleValue).min().orElseThrow();
-        double maximo = numeros.stream().mapToDouble(Double::doubleValue).max().orElseThrow();
-        return Optional.of(new ColumnaNumerica(nombre, promedio, minimo, maximo));
+    private static ColumnaNumerica estadisticasDe(Columna columna) {
+        DoubleSummaryStatistics numeros =
+                columna.valores().stream()
+                        .filter(valor -> !valor.isEmpty())
+                        .mapToDouble(Double::parseDouble)
+                        .summaryStatistics();
+        return new ColumnaNumerica(
+                columna.nombre(), numeros.getAverage(), numeros.getMin(), numeros.getMax());
     }
 
     /**
