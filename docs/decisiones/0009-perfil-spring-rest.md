@@ -1,7 +1,7 @@
 # 0009. El perfil de API web usa Spring y separa el dominio
 
 - **Fecha:** 2026-12-30
-- **Estado:** Propuesta
+- **Estado:** Aceptada
 
 ## Contexto
 
