@@ -1,0 +1,8 @@
+{
+  "version" : "0.1.0-SNAPSHOT",
+  "profile" : "hexagonal-ddd-bc",
+  "profile_name" : "Hexagonal con DDD",
+  "architecture_pattern" : "hexagonal",
+  "installed_at" : "2026-12-30T17:50:18.683483735Z",
+  "module_layout" : "por-bc"
+}

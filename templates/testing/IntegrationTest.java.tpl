@@ -1,7 +1,7 @@
 // Plantilla: test de integración. Una clase por dependencia A → B entre archivos del proyecto.
 //
 // Se completa a partir de la sección «## Integración» de docs/plans/{US_ID}-test-design.md y se
-// guarda en src/test/java, en el paquete de A, con el nombre {Origen}{Destino}IT.java. El final «IT»
+// guarda en src/test/java, en el paquete de A, con el nombre que indica el perfil. El final «IT»
 // es lo que hace que `kit test integration` la encuentre.
 //
 // - A y B son reales. Solo se reemplaza el borde externo: red, servicios de terceros, reloj, azar.

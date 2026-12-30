@@ -72,6 +72,7 @@ Agregá la sección `## Integración` a `docs/plans/{US_ID}-test-design.md` con 
 | `reservas/src/main/java/club/Agenda.java` → `reservas/src/main/java/club/ReservasEnArchivo.java` | firma, tipos de entrada y salida, efecto observable | excepción que B declara en su contrato y A debe manejar | reloj | AC1 |
 
 - **Rutas:** copialas tal como las muestra `kit edges`, cada una entre acentos graves. El Paso 8 las busca así.
+- **Agrupar:** una fila puede tener varios destinos del mismo origen, si comparten el test o el motivo del `n/a`: `` `A` → `B`, `C` ``. En un proyecto por capas la mayoría de las aristas son así.
 - **Aristas hacia datos:** si B solo guarda datos (`record` sin lógica, `enum`, excepción, interfaz), el test de otra arista ya la recorre. Poné la fila con `n/a — {motivo}`, por ejemplo `n/a — B es un record; lo cubre AgendaReservasIT`.
 - **Aristas que un test unitario ya recorre:** si B es una clase propia sin recursos externos y el test unitario de A la usa **real**, sin doble, no hace falta repetirlo. Escribí `n/a — {A}Test ya usa {B} real`. Comprobalo en el código del test; si ahí B es un doble, la arista necesita su caso.
 - **Mínimo por arista, en los demás casos:** un caso feliz y un caso de falla. La falla es una excepción declarada en el contrato de B, o una salida inválida o vacía de B. Si ninguna aplica, escribí `n/a — {motivo}`.
@@ -82,7 +83,7 @@ Agregá la sección `## Integración` a `docs/plans/{US_ID}-test-design.md` con 
 
 ## Paso 6 — Escribir los tests
 
-Escribilos en `{modulo}/src/test/java`, en el módulo y paquete de A, con el nombre `{Origen}{Destino}IT.java` y la plantilla `.claude/templates/testing/IntegrationTest.java.tpl`: una clase por arista. El módulo de A ya depende del de B, así que el test compila sin tocar el `pom.xml`.
+Escribilos en `{modulo}/src/test/java`, en el módulo y paquete de A, con la plantilla `.claude/templates/testing/IntegrationTest.java.tpl`. El nombre sale de `test_files` del perfil: algunos piden una clase por arista (`{Origen}{Destino}IT.java`) y otros, una por componente (`{Nombre}IT.java`), que reúne sus aristas. El módulo de A ya depende del de B, así que el test compila sin tocar el `pom.xml`.
 
 - Las clases propias, **reales**; sin dobles entre ellas.
 - Bordes externos: base de prueba para los datos, `@TempDir` para archivos, doble para red, terceros y reloj.

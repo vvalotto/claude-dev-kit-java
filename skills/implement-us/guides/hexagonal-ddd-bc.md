@@ -8,7 +8,7 @@
 
 ```
 {paquete}/
-├── shared/domain/            tipos que comparten los contextos
+├── shared/domain/            tipos que comparten los contextos; aparece cuando dos lo necesitan
 ├── {bc}/
 │   ├── domain/{agregado}/    agregado, entidades, value objects, eventos y puertos
 │   ├── application/command/  comandos y sus handlers
@@ -23,13 +23,13 @@
 
 ## Preparar un proyecto nuevo
 
-Antes de la primera historia hacen falta el `pom.xml` de la raíz y los módulos `shared` y `bootstrap`:
+Antes de la primera historia hacen falta el `pom.xml` de la raíz y el módulo `bootstrap`:
 
 1. `pom.xml` de la raíz, a partir de `.claude/templates/maven/pom.xml`, con `<packaging>pom</packaging>` y `<modules>`.
-2. `shared/pom.xml` y `bootstrap/pom.xml`, a partir de `.claude/templates/maven/module-pom.xml`. La dependencia de ArchUnit va solo en `bootstrap`.
+2. `bootstrap/pom.xml`, a partir de `.claude/templates/maven/module-pom.xml`. Lleva la dependencia de ArchUnit, que no va en ningún otro.
 3. En `bootstrap`, la clase con `main` (vacía por ahora) y `ArquitecturaTest.java`, a partir de `.claude/templates/architecture/HexagonalTest.java.tpl`.
 
-Los módulos de cada contexto los crea la primera tarea del plan de la historia que lo necesita.
+Los módulos de cada contexto los crea la primera tarea del plan de la historia que los necesita. `shared` también: con un solo contexto no hace falta, y las dependencias hacia él se omiten.
 
 ## Dependencias permitidas
 
@@ -44,18 +44,18 @@ Los módulos de cada contexto los crea la primera tarea del plan de la historia 
 ## Reglas
 
 1. **El dominio es puro.** La hora entra como `Instant` o `Clock`, y los identificadores nuevos, como parámetro.
-2. **El agregado es la unidad de consistencia.** Un handler de comando modifica un solo agregado.
+2. **El agregado es la unidad de consistencia.** Un handler de comando modifica un solo agregado. Si una regla compara varias instancias, el agregado es quien las conoce a todas: «dos reservas no se superponen» la cuida la agenda del día, no la reserva.
 3. **Los invariantes viven en el agregado.** Su estado cambia con métodos del lenguaje del negocio (`reserva.cancelar(motivo)`), nunca con setters.
 4. **Los agregados se nombran por su identificador**, con un value object (`SocioId`), no por objeto.
 5. **Los value objects son `record`** y se validan en el constructor compacto. Las colecciones que reciben se copian con `List.copyOf`.
-6. **Las entidades hijas** solo se alcanzan por el agregado, y su clase no es `public`.
+6. **Las entidades hijas** solo se alcanzan por el agregado, y su clase no es `public`. Si la pieza no cambia ni tiene comportamiento, es un value object: un `record` público, que el repositorio puede volver a crear.
 7. **Los servicios de dominio** no guardan estado ni conocen recursos.
 8. **Los eventos** son `record`, se nombran en pasado y los acumula el agregado. Los publica el handler, después de guardar.
 9. **Un handler de comando es un caso de uso:** cargar, invocar al agregado, guardar, publicar. Sin reglas de negocio.
 10. **Un handler de consulta no cambia nada** y devuelve un `record` propio de `application/query`, no el agregado.
 11. **Los puertos son interfaces del dominio** y nacen de lo que él necesita. Se nombran en su lenguaje (`Reservas`, `SociosActivos`), sin sufijos técnicos.
 12. **Entre contextos se habla por un puerto.** Lo implementa un traductor en `infrastructure/acl` del que consume, que usa solo la `api` del otro; su módulo declara esa dependencia. Maven no admite que dos contextos se usen mutuamente: si hace falta, el segundo traductor va en `bootstrap`.
-13. **Los errores del negocio son excepciones propias** y no comprobadas. La `api` no conoce el dominio, así que el handler los convierte en un resultado o en una excepción de `application`.
+13. **Los errores del negocio son excepciones propias** y no comprobadas. La `api` no conoce el dominio, así que el handler los convierte en un resultado o en una excepción de `application`, con la original como causa. En el plan, cada excepción va en la tarea del primer componente que la lanza.
 14. **Los objetos se conectan solo en `bootstrap`.** Ninguna otra capa hace `new` de un adaptador.
 15. **Event Sourcing o estado directo** lo define el `architecture_doc` para cada contexto y queda anotado en el plan. Sin indicación, el agregado guarda su estado.
 

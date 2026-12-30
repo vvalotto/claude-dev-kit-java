@@ -19,4 +19,4 @@
 - Violar una regla de capas rompe el build, en vez de depender de que alguien corra un `grep`.
 - Los paquetes no cambian con la división en módulos. Pasar de una división a otra mueve carpetas, no `import`.
 - Dos contextos no pueden usarse mutuamente, porque Maven no admite ciclos entre módulos. El segundo traductor va en `bootstrap`.
-- Falta probarlo con una historia completa: es el ejemplo Reservas, el paso que sigue.
+- El ejemplo [Reservas](../../examples/reservas-hexagonal/README.md) lo usa con una historia completa y un solo contexto. Falta probar la comunicación entre dos.

@@ -58,3 +58,24 @@ Historia: [ordenar filas y elegir columnas](../examples/csv-tool/docs/user-stori
 
 - **Tres aprobaciones:** el tracking registra al usuario solo en los escenarios, el plan y la documentación.
 - **El control de calidad sin supervisión:** la Fase 7 rechazó un método demasiado complejo. El agente lo dividió sin cambiar el umbral y repitió las fases 3 a 6 antes de seguir.
+
+## Corrida 4: `reservas-hexagonal`, US-001
+
+Historia: [reservar un recurso](../examples/reservas-hexagonal/docs/user-stories/US-001.md). Seis criterios, doce tareas, fases 0 a 9, en un proyecto nuevo de dos módulos con el perfil `hexagonal-ddd-bc`. Terminó aprobada, con 97,58 % de cobertura.
+
+**Cómo se hizo.** Igual que la corrida 1: Claude siguió las fases con los comandos reales del kit, sin `/implement-us` y sin una persona. El tracking no registra ninguna aprobación del usuario. Los tiempos no sirven como referencia.
+
+### Problemas encontrados
+
+| # | Fase | Qué pasó | Qué se cambió |
+| --- | --- | --- | --- |
+| 12 | 0 | La guía pedía crear el módulo `shared` antes de la primera historia, y quedaba vacío | Se crea cuando dos contextos lo necesitan |
+| 13 | 2 | La guía no decía qué agregado cuida una regla que compara varias reservas, ni en qué tarea van las excepciones | La guía responde las dos cosas |
+| 14 | 2 | La guía pedía entidades hijas sin `public`, pero el repositorio, que está en otro paquete, tiene que crearlas | Si la pieza no cambia ni tiene comportamiento, es un `record` público. Falta probar el caso con comportamiento |
+| 15 | 5 | La fase pedía nombres de test distintos de los del perfil | El nombre sale del perfil |
+| 16 | 5 | La tabla pedía una fila por dependencia: 36, casi todas sin test propio | Una fila puede agrupar destinos. El comando ya lo aceptaba. Quedaron 15 |
+
+### Lo que funcionó
+
+- **Las capas:** se agregó a propósito una clase del dominio que lee la hora, y el build falló con el nombre de la regla.
+- **Varios módulos:** la cobertura y las dependencias se midieron bien entre `reservas` y `bootstrap`.

@@ -1,0 +1,29 @@
+{
+  "us_id" : "US-001",
+  "fecha" : "2026-12-30",
+  "herramienta" : "codeguard",
+  "archivos" : [ "reservas/src/main/java/club/reservas/domain/agenda/Horario.java", "reservas/src/main/java/club/reservas/domain/agenda/ReservaRechazada.java", "reservas/src/main/java/club/reservas/domain/agenda/Reserva.java", "reservas/src/main/java/club/reservas/domain/agenda/Agenda.java", "reservas/src/main/java/club/reservas/domain/agenda/Agendas.java", "reservas/src/main/java/club/reservas/application/command/CrearReserva.java", "reservas/src/main/java/club/reservas/application/command/CrearReservaHandler.java", "reservas/src/main/java/club/reservas/application/PedidoRechazado.java", "reservas/src/main/java/club/reservas/application/query/VerReserva.java", "reservas/src/main/java/club/reservas/application/query/VerReservaView.java", "reservas/src/main/java/club/reservas/application/query/VerReservaHandler.java", "reservas/src/main/java/club/reservas/infrastructure/persistence/AgendasEnArchivo.java", "reservas/src/main/java/club/reservas/api/ReservasApi.java", "bootstrap/src/main/java/club/bootstrap/Club.java" ],
+  "metricas" : {
+    "codeguard" : {
+      "errors" : 0,
+      "warnings" : 0,
+      "info" : 0
+    },
+    "cc_max" : 5,
+    "cc_promedio" : 1.35,
+    "coverage" : 97.58
+  },
+  "tests" : {
+    "unitarios" : 48,
+    "integracion" : 26
+  },
+  "umbrales" : {
+    "cc_max" : 10,
+    "coverage_min" : 90.0
+  },
+  "hallazgos" : { },
+  "advertencias" : [ ],
+  "excepciones" : [ ],
+  "estado" : "APROBADO",
+  "observaciones" : ""
+}
