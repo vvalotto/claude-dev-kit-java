@@ -41,7 +41,7 @@ El código de producción lo ubica el perfil (`component_structure`) y lo lista 
 
 | Artefacto | Ruta | Lo produce | Lo consume | Se verifica con |
 |-----------|------|-----------|------------|-----------------|
-| Contexto de proyecto (opcional) | `docs/plans/PROJECT-CONTEXT.md` | El usuario, si el proyecto se aparta del perfil | Fase 0 | — |
+| Contexto de proyecto (opcional) | `docs/plans/PROJECT-CONTEXT.md` | `/adapt-project`, o el usuario si el proyecto se aparta del perfil | Fase 0 | — |
 | HU externa | `docs/plans/{US_ID}-us.md` | Fase 0 | Fases 1, 2 | `kit context` (`us_file` existe) |
 | Contexto de la US | `docs/plans/{US_ID}-context.md` | Fase 0 | Fases 1–9 | `kit context {US_ID}` |
 | Feature BDD | `{modulo}/src/test/resources/features/{US_ID}-{slug}.feature` | Fase 1 | Fases 2, 6, 9 | `kit feature {US_ID} --criteria {M}` |

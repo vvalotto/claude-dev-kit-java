@@ -2,13 +2,11 @@
 
 El método viene de [claude-dev-kit](https://github.com/vvalotto/claude-dev-kit), v2.0.0, commit `7a18c623`.
 
-`skills/adapt-project/` es todavía una **copia sin adaptar**: llama a Python y no se incluye en `kit.jar`.
-
 | Pieza | Estado | Se adapta en |
 | --- | --- | --- |
 | `skills/implement-us/` (`SKILL.md`, `artifacts.md`, `conventions.md`, `phases/`) | Adaptado | Hecho |
 | `skills/track-*` | Reescritos sobre `kit track` | Hecho |
-| `skills/adapt-project/` | Copia sin adaptar | Hito 5 |
+| `skills/adapt-project/` | Adaptado | Hecho |
 | `templates/bdd/scenario.feature`, `templates/planning/`, `templates/reporting/` | Adaptados | Hecho |
 | `tracking/` | Portada a `kit track` | Hecho |
 | `scripts/validate-setup.py`: `--context`, `--feature`, `--plan`, `--bdd-results`, `--profile` | Portados a `kit context`, `feature`, `plan`, `bdd-results` y `profile` | Hecho |
@@ -57,6 +55,7 @@ Lee los archivos de tracking de claude-dev-kit y guarda los mismos campos. Se co
 | `kit quality` | CodeGuard es obligatorio, sin herramienta de respaldo. Rechaza también si CodeGuard no analizó todos los archivos o si falla un test |
 | `kit quality` | Las métricas para `--accept` son `codeguard`, `cc` y `cobertura`. El informe no tiene `fallback`, `pylint` ni `mi_promedio` |
 | `kit quality` | La cobertura mínima va en `softwarelimpio.toml`, sección `[claude-dev-kit]`, clave `min_coverage` |
+| `kit profile` | Compara cada ruta completa con las carpetas de todos los módulos, y comprueba que cada capa tenga el suyo. El kit base solo mira la parte fija de la ruta |
 | `kit profile` | Las métricas del perfil son complejidad y cobertura; no hay `pylint` ni índice de mantenibilidad |
 
 ## Qué cambia al documentar e instalar
@@ -88,6 +87,9 @@ Lee los archivos de tracking de claude-dev-kit y guarda los mismos campos. Se co
 | Fase 6 | Hay una sola clase por módulo que ejecuta todos los `.feature` |
 | Fase 7 | Solo CodeGuard y JaCoCo; DesignReviewer queda para el final de la iteración |
 | Fases 8 y 9 | `kit quality --check` comprueba que la calidad esté aprobada |
+| `/adapt-project` | Las dependencias entre paquetes se comprueban con `jdeps`, una herramienta que viene con Java, en lugar de deducirlas de los nombres |
+| `/adapt-project` | La división en módulos sale de los `pom.xml`. El perfil se activa con `kit install`, sin escribir `config.json` a mano |
+| `/adapt-project` | Si un perfil del kit alcanza, lo dice y no crea otro |
 
 ## Cómo revisar qué cambió en el origen
 
