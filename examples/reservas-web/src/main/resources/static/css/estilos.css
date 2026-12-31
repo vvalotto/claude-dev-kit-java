@@ -86,7 +86,7 @@ button:hover, .boton:hover { background: var(--cancha-oscura); }
 
 .horas { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--linea); }
 
-.horas li {
+.horas > li {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -100,6 +100,11 @@ button:hover, .boton:hover { background: var(--cancha-oscura); }
 .horas .hora { min-width: 8rem; font-variant-numeric: tabular-nums; }
 .horas .estado { flex: 1; }
 .horas .no-disponible { background: transparent; color: var(--suave); }
+
+/* Las reservas van en su propio renglón, debajo de la hora. */
+.horas .reservas { flex: 1 0 100%; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.reservas li { padding: 0.25rem 0; overflow-wrap: anywhere; }
+.reservas a { display: inline-block; padding: 0.25rem 0; margin-right: 0.5rem; }
 
 .dato { font-size: 1.15rem; overflow-wrap: anywhere; }
 .numero { font-family: ui-monospace, monospace; overflow-wrap: anywhere; }

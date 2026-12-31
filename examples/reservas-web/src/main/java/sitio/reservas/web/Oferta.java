@@ -51,9 +51,9 @@ record Oferta(List<String> canchas, int abre, int cierra) {
      * Arma las horas de un día.
      *
      * @param dia el día que se muestra
-     * @param ocupados los horarios ya reservados
+     * @param ocupados los horarios ya reservados, con su reserva
      * @param ahora el momento en que se consulta
-     * @return una franja por cada hora en que el club está abierto
+     * @return una franja por cada hora en que el club está abierto, con las reservas que la ocupan
      */
     List<Franja> franjas(LocalDate dia, List<Turno> ocupados, LocalDateTime ahora) {
         return IntStream.range(abre, cierra)
@@ -65,13 +65,15 @@ record Oferta(List<String> canchas, int abre, int cierra) {
             LocalDateTime inicio, List<Turno> ocupados, LocalDateTime ahora) {
         LocalTime desde = inicio.toLocalTime();
         LocalTime hasta = desde.plusHours(1);
+        List<Turno> reservas =
+                ocupados.stream().filter(turno -> comparten(turno, desde, hasta)).toList();
         Estado estado = Estado.LIBRE;
         if (inicio.isBefore(ahora)) {
             estado = Estado.PASADA;
-        } else if (ocupados.stream().anyMatch(turno -> comparten(turno, desde, hasta))) {
+        } else if (!reservas.isEmpty()) {
             estado = Estado.OCUPADA;
         }
-        return new Franja(desde, hasta, estado);
+        return new Franja(desde, hasta, estado, reservas);
     }
 
     private static boolean comparten(Turno turno, LocalTime desde, LocalTime hasta) {

@@ -15,11 +15,11 @@ Cuando la terminal muestre `Started SitioApplication`, abrí <http://localhost:8
 
 1. Elegí la cancha y el día, y tocá **Ver horarios**.
 2. En una hora libre, tocá **Reservar**, escribí el nombre y confirmá.
-3. Guardá el número: sirve en **Consultar una reserva**.
+3. La lista de horarios muestra el código y el nombre de cada reserva. Tocá el código para verla, o escribilo en **Consultar una reserva**.
 
 Las reservas quedan en `reservas.txt`. Para empezar de cero, cerrá el sitio y borrá ese archivo. Para usar las mismas reservas que la terminal, agregá al comando `-Dspring-boot.run.arguments=--club.archivo=../reservas-hexagonal/reservas.txt`. También puede usar PostgreSQL, con la variable `CLUB_DB` que explica aquel ejemplo.
 
-El sitio no pide usuario: por eso solo responde a esta computadora. Si el puerto 8080 está ocupado: `./mvnw spring-boot:run -Dspring-boot.run.arguments=--server.port=8081`.
+El sitio no pide usuario y muestra quién reservó: por eso solo responde a esta computadora. Si el puerto 8080 está ocupado: `./mvnw spring-boot:run -Dspring-boot.run.arguments=--server.port=8081`.
 
 ## Configuración
 
@@ -47,21 +47,21 @@ En `src/main/resources/application.properties`:
 
 ## Cómo se hizo
 
-Es el ejemplo del perfil `spring-webapp` de [claude-dev-kit-java](../../README.md). La historia [US-001](docs/user-stories/US-001.md) pasó por las diez fases de `/implement-us`:
+Es el ejemplo del perfil `spring-webapp` de [claude-dev-kit-java](../../README.md). Las historias [US-001](docs/user-stories/US-001.md) y [US-002](docs/user-stories/US-002.md) pasaron por las diez fases de `/implement-us`:
 
-| Fase | Artefacto |
-| --- | --- |
-| 0 y 2 | [Contexto](docs/plans/US-001-context.md) y [plan](docs/plans/US-001-plan.md) |
-| 1 y 6 | [Escenarios](src/test/resources/features/US-001-reservar-desde-el-navegador.feature) |
-| 3 a 5 | [Diseño de los tests](docs/plans/US-001-test-design.md) |
-| 7 | [Informe de calidad](quality/reports/US-001-quality.json) |
-| 9 | [Reporte final](docs/reports/US-001-report.md) |
+| Fase | US-001 | US-002 |
+| --- | --- | --- |
+| 0 y 2 | [Contexto](docs/plans/US-001-context.md) y [plan](docs/plans/US-001-plan.md) | [Contexto](docs/plans/US-002-context.md) y [plan](docs/plans/US-002-plan.md) |
+| 1 y 6 | [Escenarios](src/test/resources/features/US-001-reservar-desde-el-navegador.feature) | [Escenarios](src/test/resources/features/US-002-ver-en-la-lista-quien-reservo-y-con-que-codigo.feature) |
+| 3 a 5 | [Diseño de los tests](docs/plans/US-001-test-design.md) | [Diseño de los tests](docs/plans/US-002-test-design.md) |
+| 7 | [Informe de calidad](quality/reports/US-001-quality.json) | [Informe de calidad](quality/reports/US-002-quality.json) |
+| 9 | [Reporte final](docs/reports/US-001-report.md) | [Reporte final](docs/reports/US-002-report.md) |
 
-Las fases las siguió Claude, sin una persona que aprobara. Para probar el kit, escribí una historia nueva en `docs/user-stories/`. Compilá el kit, instalalo en esta carpeta y abrí Claude Code acá:
+Las fases las siguió Claude. En la US-001 no hubo una persona que aprobara; en la US-002, sí. Para probar el kit, escribí una historia nueva en `docs/user-stories/`. Compilá el kit, instalalo en esta carpeta y abrí Claude Code acá:
 
 ```bash
 java -jar ../../target/kit.jar install --profile spring-webapp
 claude
 ```
 
-Después, en Claude Code: `/implement-us US-002`.
+Después, en Claude Code: `/implement-us US-003`.

@@ -30,6 +30,13 @@
         <a th:if="${franja.libre()}"
            th:href="@{/reservas/nueva(recurso=${recurso},fecha=${fecha},desde=${franja.desde()},hasta=${franja.hasta()})}"
            th:aria-label="|Reservar a las ${franja.desde()}|">Reservar</a>
+        <ul class="reservas" th:unless="${franja.reservas().isEmpty()}">
+          <li th:each="reserva : ${franja.reservas()}">
+            <a class="numero" th:href="@{/reservas/{numero}(numero=${reserva.numero()})}"
+               th:text="${reserva.numero()}">ANA-1</a>
+            <span class="nombre" th:text="${reserva.nombre()}">Ana</span>
+          </li>
+        </ul>
       </li>
     </ul>
   </th:block>

@@ -1,0 +1,154 @@
+{
+  "metadata" : {
+    "us_id" : "US-002",
+    "us_title" : "Ver en la lista quién reservó y con qué código",
+    "us_points" : 2,
+    "producto" : "main",
+    "tracking_version" : "1.0"
+  },
+  "timeline" : {
+    "started_at" : "2026-12-31T13:20:56.098809Z",
+    "completed_at" : "2026-12-31T13:48:00.613465Z",
+    "total_elapsed_seconds" : 1624,
+    "effective_seconds" : 1624,
+    "paused_seconds" : 0
+  },
+  "phases" : [ {
+    "phase_number" : 0,
+    "phase_name" : "Validación de Contexto",
+    "started_at" : "2026-12-31T13:20:58.195842Z",
+    "completed_at" : "2026-12-31T13:21:01.349103Z",
+    "elapsed_seconds" : 3,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 1,
+    "phase_name" : "Generación de Escenarios BDD",
+    "started_at" : "2026-12-31T13:21:10.262681Z",
+    "completed_at" : "2026-12-31T13:21:50.458791Z",
+    "elapsed_seconds" : 40,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : false,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 2,
+    "phase_name" : "Generación del Plan de Implementación",
+    "started_at" : "2026-12-31T13:22:09.858219Z",
+    "completed_at" : "2026-12-31T13:26:34.342577Z",
+    "elapsed_seconds" : 264,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : false,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 3,
+    "phase_name" : "Implementación Guiada por Tareas",
+    "started_at" : "2026-12-31T13:27:05.738065Z",
+    "completed_at" : "2026-12-31T13:31:20.428039Z",
+    "elapsed_seconds" : 254,
+    "status" : "completed",
+    "tasks" : [ {
+      "task_id" : "T1",
+      "task_name" : "Reservas de cada franja",
+      "task_type" : "settings",
+      "started_at" : "2026-12-31T13:27:08.389274Z",
+      "completed_at" : "2026-12-31T13:29:51.847039Z",
+      "elapsed_seconds" : 163,
+      "file_created" : "src/main/java/sitio/reservas/web/Oferta.java",
+      "status" : "completed",
+      "actual_minutes" : 2.72
+    }, {
+      "task_id" : "T2",
+      "task_name" : "Estilos de las reservas",
+      "task_type" : "layout",
+      "started_at" : "2026-12-31T13:30:07.303321Z",
+      "completed_at" : "2026-12-31T13:30:45.547859Z",
+      "elapsed_seconds" : 38,
+      "file_created" : "src/main/resources/static/css/estilos.css",
+      "status" : "completed",
+      "actual_minutes" : 0.63
+    }, {
+      "task_id" : "T3",
+      "task_name" : "Lista de horarios",
+      "task_type" : "template",
+      "started_at" : "2026-12-31T13:30:48.713018Z",
+      "completed_at" : "2026-12-31T13:31:16.788206Z",
+      "elapsed_seconds" : 28,
+      "file_created" : "src/main/resources/templates/reservas/inicio.html",
+      "status" : "completed",
+      "actual_minutes" : 0.47
+    } ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 4,
+    "phase_name" : "Tests Unitarios",
+    "started_at" : "2026-12-31T13:31:22.610937Z",
+    "completed_at" : "2026-12-31T13:32:08.706721Z",
+    "elapsed_seconds" : 46,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 5,
+    "phase_name" : "Tests de Integración",
+    "started_at" : "2026-12-31T13:32:13.21521Z",
+    "completed_at" : "2026-12-31T13:36:16.381981Z",
+    "elapsed_seconds" : 243,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 6,
+    "phase_name" : "Validación BDD",
+    "started_at" : "2026-12-31T13:36:21.03932Z",
+    "completed_at" : "2026-12-31T13:39:58.555427Z",
+    "elapsed_seconds" : 217,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : false,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 7,
+    "phase_name" : "Quality Gates",
+    "started_at" : "2026-12-31T13:40:03.242929Z",
+    "completed_at" : "2026-12-31T13:42:33.516036Z",
+    "elapsed_seconds" : 150,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 8,
+    "phase_name" : "Documentación",
+    "started_at" : "2026-12-31T13:42:41.081541Z",
+    "completed_at" : "2026-12-31T13:47:05.735053Z",
+    "elapsed_seconds" : 264,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : false,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 9,
+    "phase_name" : "Reporte Final",
+    "started_at" : "2026-12-31T13:47:40.557969Z",
+    "completed_at" : "2026-12-31T13:47:57.494823Z",
+    "elapsed_seconds" : 16,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  } ],
+  "pauses" : [ ],
+  "summary" : {
+    "total_tasks" : 3,
+    "completed_tasks" : 3,
+    "total_phases" : 10,
+    "actual_total_minutes" : 3.82
+  }
+}
