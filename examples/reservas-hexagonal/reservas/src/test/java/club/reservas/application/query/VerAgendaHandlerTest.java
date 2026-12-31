@@ -71,6 +71,7 @@ class VerAgendaHandlerTest {
     }
 
     private static Turno turno(int hora) {
-        return new Turno(LocalTime.of(hora, 0), LocalTime.of(hora + 1, 0));
+        return new Turno(
+                LocalTime.of(hora, 0), LocalTime.of(hora + 1, 0), "r-" + hora, "Ana");
     }
 }

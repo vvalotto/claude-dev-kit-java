@@ -23,7 +23,7 @@ public final class VerAgendaHandler {
     }
 
     /**
-     * Busca los horarios ocupados.
+     * Busca los horarios ocupados y sus reservas.
      *
      * @param consulta el recurso y el día
      * @return los horarios, por hora de inicio
@@ -33,12 +33,16 @@ public final class VerAgendaHandler {
         try {
             return new VerAgendaView(
                     agendas.de(consulta.recurso(), consulta.fecha()).reservas().stream()
-                            .map(Reserva::horario)
-                            .sorted(Comparator.comparing(Horario::desde))
-                            .map(horario -> new Turno(horario.desde(), horario.hasta()))
+                            .sorted(Comparator.comparing(reserva -> reserva.horario().desde()))
+                            .map(VerAgendaHandler::turno)
                             .toList());
         } catch (ReservaRechazada rechazo) {
             throw new PedidoRechazado(rechazo.getMessage(), rechazo);
         }
+    }
+
+    private static Turno turno(Reserva reserva) {
+        Horario horario = reserva.horario();
+        return new Turno(horario.desde(), horario.hasta(), reserva.numero(), reserva.nombre());
     }
 }

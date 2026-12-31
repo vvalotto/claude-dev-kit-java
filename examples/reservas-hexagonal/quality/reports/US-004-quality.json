@@ -1,0 +1,29 @@
+{
+  "us_id" : "US-004",
+  "fecha" : "2026-12-31",
+  "herramienta" : "codeguard",
+  "archivos" : [ "reservas/src/main/java/club/reservas/domain/agenda/Codigo.java", "reservas/src/main/java/club/reservas/domain/agenda/Agendas.java", "reservas/src/main/java/club/reservas/domain/agenda/CodigoRepetido.java", "reservas/src/main/java/club/reservas/domain/agenda/Agenda.java", "reservas/src/main/java/club/reservas/domain/agenda/Reserva.java", "reservas/src/main/java/club/reservas/application/command/CrearReservaHandler.java", "reservas/src/main/java/club/reservas/application/query/VerReservaHandler.java", "reservas/src/main/java/club/reservas/application/query/VerAgendaHandler.java", "reservas/src/main/java/club/reservas/application/query/VerAgendaView.java", "reservas/src/main/java/club/reservas/infrastructure/persistence/AgendasEnArchivo.java", "reservas/src/main/java/club/reservas/infrastructure/persistence/AgendasPostgres.java", "reservas/src/main/java/club/reservas/api/ReservasApi.java", "bootstrap/src/main/java/club/bootstrap/Club.java" ],
+  "metricas" : {
+    "codeguard" : {
+      "errors" : 0,
+      "warnings" : 1,
+      "info" : 0
+    },
+    "cc_max" : 7,
+    "cc_promedio" : 1.4,
+    "coverage" : 98.43
+  },
+  "tests" : {
+    "unitarios" : 80,
+    "integracion" : 55
+  },
+  "umbrales" : {
+    "cc_max" : 10,
+    "coverage_min" : 90.0
+  },
+  "hallazgos" : { },
+  "advertencias" : [ "general_rules reservas/src/main/java/club/reservas/infrastructure/persistence/AgendasPostgres.java:163 — La excepción nueva no incluye la original como causa." ],
+  "excepciones" : [ ],
+  "estado" : "APROBADO",
+  "observaciones" : ""
+}

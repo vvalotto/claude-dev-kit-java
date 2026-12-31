@@ -12,7 +12,7 @@ Feature: Ver los horarios ocupados de un día (US-003)
     And que "cancha-2" está reservada el "2027-03-15" de "12:00" a "13:00"
     And que "cancha-1" está reservada el "2027-03-16" de "14:00" a "15:00"
     When consulto la agenda de "cancha-1" del "2027-03-15"
-    Then se muestra "cancha-1, 2027-03-15, ocupado: 10:00 a 11:00, 18:00 a 19:30"
+    Then se muestra "cancha-1, 2027-03-15, ocupado: 10:00 a 11:00 (ANA-2, Ana), 18:00 a 19:30 (ANA-1, Ana)"
 
   Scenario: AC2 — avisa que no hay reservas
     When consulto la agenda de "cancha-1" del "2027-03-15"

@@ -38,7 +38,7 @@ class ReservasApiIT {
         AgendasEnArchivo agendas = new AgendasEnArchivo(carpeta.resolve("reservas.txt"));
         api =
                 new ReservasApi(
-                        new CrearReservaHandler(agendas, () -> "r-1", RELOJ),
+                        new CrearReservaHandler(agendas, RELOJ),
                         new VerReservaHandler(agendas),
                         new VerAgendaHandler(agendas));
     }
@@ -46,11 +46,11 @@ class ReservasApiIT {
     @Test
     void confirmaYDespuesMuestraLaReserva() {
         assertEquals(
-                new Alta(new Respuesta(true, "Reserva confirmada: r-1"), "r-1"),
+                new Alta(new Respuesta(true, "Reserva confirmada: ANA-1"), "ANA-1"),
                 pedir("10:00", "11:00"));
         assertEquals(
                 new Respuesta(true, "cancha-1, 2027-03-15, 10:00 a 11:00, a nombre de Ana"),
-                api.ver("r-1"));
+                api.ver(" ana-1 "));
     }
 
     @Test
@@ -91,9 +91,13 @@ class ReservasApiIT {
 
         assertEquals(
                 new Respuesta(
-                        true, "cancha-1, 2027-03-15, ocupado: 10:00 a 11:00, 18:00 a 19:30"),
+                        true,
+                        "cancha-1, 2027-03-15, ocupado: "
+                                + "10:00 a 11:00 (ANA-2, Ana), 18:00 a 19:30 (ANA-1, Ana)"),
                 dia.respuesta());
-        assertEquals(List.of(turno("10:00", "11:00"), turno("18:00", "19:30")), dia.ocupados());
+        assertEquals(
+                List.of(turno("10:00", "11:00", "ANA-2"), turno("18:00", "19:30", "ANA-1")),
+                dia.ocupados());
     }
 
     @Test
@@ -113,8 +117,8 @@ class ReservasApiIT {
         assertTrue(malEscrita.respuesta().texto().contains("«15/03/2027»"));
     }
 
-    private static Turno turno(String desde, String hasta) {
-        return new Turno(LocalTime.parse(desde), LocalTime.parse(hasta));
+    private static Turno turno(String desde, String hasta, String numero) {
+        return new Turno(LocalTime.parse(desde), LocalTime.parse(hasta), numero, "Ana");
     }
 
     private Respuesta reservar(String desde, String hasta) {

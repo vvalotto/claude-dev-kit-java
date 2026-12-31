@@ -79,7 +79,7 @@ class OfertaTest {
     void marcaLasHorasQueTocaUnTurno(LocalTime desde, LocalTime hasta, String esperado) {
         assertEquals(
                 esperado,
-                estados(oferta.franjas(DIA, List.of(new Turno(desde, hasta)), LA_VISPERA)));
+                estados(oferta.franjas(DIA, List.of(turno(desde, hasta)), LA_VISPERA)));
     }
 
     @ParameterizedTest
@@ -95,7 +95,7 @@ class OfertaTest {
 
     @Test
     void unaHoraPasadaYOcupadaSeMuestraPasada() {
-        List<Turno> ocupados = List.of(new Turno(LocalTime.of(8, 0), LocalTime.of(9, 0)));
+        List<Turno> ocupados = List.of(turno(LocalTime.of(8, 0), LocalTime.of(9, 0)));
 
         assertEquals(
                 "PASADA PASADA PASADA",
@@ -114,6 +114,10 @@ class OfertaTest {
         assertEquals(
                 List.of("Libre", "Ocupado", "Ya pasó"),
                 Stream.of(Estado.values()).map(Estado::texto).toList());
+    }
+
+    private static Turno turno(LocalTime desde, LocalTime hasta) {
+        return new Turno(desde, hasta, "ANA-1", "Ana");
     }
 
     private static Franja franja(int hora, Estado estado) {

@@ -4,7 +4,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import club.reservas.domain.agenda.Agenda;
 import club.reservas.domain.agenda.Agendas;
+import club.reservas.domain.agenda.Horario;
+import club.reservas.domain.agenda.Reserva;
 import club.reservas.infrastructure.persistence.AgendasEnArchivo;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
@@ -19,11 +22,14 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.sql.SQLException;
 import java.time.Clock;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CyclicBarrier;
 import java.util.concurrent.ExecutionException;
@@ -31,10 +37,11 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
-/** Pasos de los escenarios de reservas: US-001 a US-003. */
+/** Pasos de los escenarios de reservas: US-001 a US-004. */
 public class ReservasSteps {
 
     private static final String CONFIRMADA = "Reserva confirmada: ";
@@ -140,7 +147,31 @@ public class ReservasSteps {
     @Then("se confirman todas y ninguna se pierde")
     public void seConfirmanTodas() {
         assertEquals(Collections.nCopies(ocupados.size(), 0), codigos, texto(errores));
-        assertTrue(texto(salida).endsWith(String.join(", ", ocupados)), texto(salida));
+        assertTrue(texto(salida)
+                        .replaceAll(" \\([^)]*\\)", "")
+                        .endsWith(String.join(", ", ocupados)), texto(salida));
+    }
+
+    @Then("sus códigos van de {string} a {string}")
+    public void susCodigos(String primero, String ultimo) {
+        List<String> codigosVistos =
+                Pattern.compile("\\((\\S+), ")
+                        .matcher(texto(salida))
+                        .results()
+                        .map(hallado -> hallado.group(1))
+                        .sorted()
+                        .toList();
+        assertEquals(ocupados.size(), Set.copyOf(codigosVistos).size(), texto(salida));
+        assertEquals(primero, codigosVistos.getFirst());
+        assertEquals(ultimo, codigosVistos.getLast());
+    }
+
+    @Given("una reserva anterior con el número {string}")
+    public void reservaAnterior(String largo) {
+        Horario horario = new Horario(LocalTime.of(10, 0), LocalTime.of(11, 0));
+        Agenda agenda = agendas.de("cancha-1", LocalDate.of(2027, 3, 15));
+        agenda.reservar(new Reserva(largo, horario, "Ana"), LocalDateTime.now(reloj));
+        agendas.guardar(agenda);
     }
 
     @When("consulto la reserva {string}")

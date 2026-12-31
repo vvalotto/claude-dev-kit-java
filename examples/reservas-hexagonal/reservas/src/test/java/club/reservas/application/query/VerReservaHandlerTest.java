@@ -36,6 +36,13 @@ class VerReservaHandlerTest {
     }
 
     @Test
+    void ignoraMayusculasYEspacios() {
+        agendas.guardar(new Agenda("cancha-1", FECHA, List.of(reserva("ANA-1", 10, "Ana"))));
+
+        assertEquals("ANA-1", handler.ejecutar(new VerReserva(" ana-1 ")).numero());
+    }
+
+    @Test
     void informaElNumeroQueNoExiste() {
         PedidoRechazado error =
                 assertThrows(

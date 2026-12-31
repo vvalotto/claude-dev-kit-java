@@ -108,9 +108,24 @@ class AgendaTest {
     class Consultar {
 
         @Test
+        void distingueLasNuevasDeLasQueYaEstaban() {
+            Agenda agenda = agendaCon(DE_10_A_11);
+            assertEquals(List.of(), agenda.nuevas());
+
+            agenda.reservar(DE_15_A_16, FECHA.minusDays(1).atStartOfDay());
+
+            assertEquals(List.of(DE_15_A_16), agenda.nuevas());
+        }
+
+        @Test
         void encuentraPorNumero() {
             assertEquals(
                     Optional.of(DE_15_A_16), agendaCon(DE_10_A_11, DE_15_A_16).reserva("r-2"));
+        }
+
+        @Test
+        void encuentraSinDistinguirMayusculas() {
+            assertEquals(Optional.of(DE_10_A_11), agendaCon(DE_10_A_11).reserva("R-1"));
         }
 
         @Test

@@ -2,6 +2,8 @@ package club.reservas.infrastructure.persistence;
 
 import club.reservas.domain.agenda.Agenda;
 import club.reservas.domain.agenda.Agendas;
+import club.reservas.domain.agenda.Codigo;
+import club.reservas.domain.agenda.CodigoRepetido;
 import club.reservas.domain.agenda.Horario;
 import club.reservas.domain.agenda.Reserva;
 import club.reservas.domain.agenda.ReservaRechazada;
@@ -45,7 +47,10 @@ public final class AgendasPostgres implements Agendas {
             SELECT numero, desde, hasta, nombre FROM reservas
             WHERE recurso = ? AND fecha = ? ORDER BY orden""";
 
-    private static final String BUSCAR = "SELECT recurso, fecha FROM reservas WHERE numero = ?";
+    private static final String BUSCAR =
+            "SELECT recurso, fecha FROM reservas WHERE lower(numero) = lower(?)";
+
+    private static final String NUMEROS = "SELECT numero FROM reservas WHERE numero LIKE ?";
 
     private static final String AGREGAR =
             """
@@ -71,6 +76,11 @@ public final class AgendasPostgres implements Agendas {
     @Override
     public Optional<Agenda> conReserva(String numero) {
         return enTransaccion(conexion -> buscar(conexion, numero));
+    }
+
+    @Override
+    public int ultimoOrden(String prefijo) {
+        return enTransaccion(conexion -> ultimoOrden(conexion, prefijo));
     }
 
     @Override
@@ -136,14 +146,16 @@ public final class AgendasPostgres implements Agendas {
 
     private static Void agregar(Connection conexion, Agenda agenda) throws SQLException {
         try (PreparedStatement sentencia = conexion.prepareStatement(AGREGAR)) {
-            for (Reserva reserva : agenda.reservas()) {
+            for (Reserva reserva : agenda.nuevas()) {
                 sentencia.setString(1, reserva.numero());
                 sentencia.setString(2, agenda.recurso());
                 sentencia.setObject(3, agenda.fecha());
                 sentencia.setObject(4, reserva.horario().desde());
                 sentencia.setObject(5, reserva.horario().hasta());
                 sentencia.setString(6, reserva.nombre());
-                sentencia.executeUpdate();
+                if (sentencia.executeUpdate() == 0) {
+                    throw new CodigoRepetido(reserva.numero());
+                }
             }
             return null;
         } catch (SQLException error) {
@@ -155,6 +167,19 @@ public final class AgendasPostgres implements Agendas {
                                 + " en un horario que se superpone");
             }
             throw error;
+        }
+    }
+
+    private static int ultimoOrden(Connection conexion, String prefijo) throws SQLException {
+        try (PreparedStatement sentencia = conexion.prepareStatement(NUMEROS)) {
+            sentencia.setString(1, prefijo + "-%");
+            int ultimo = 0;
+            try (ResultSet filas = sentencia.executeQuery()) {
+                while (filas.next()) {
+                    ultimo = Math.max(ultimo, Codigo.orden(prefijo, filas.getString("numero")));
+                }
+            }
+            return ultimo;
         }
     }
 

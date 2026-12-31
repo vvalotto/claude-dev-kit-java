@@ -19,4 +19,14 @@ public record Reserva(String numero, Horario horario, String nombre) {
             throw new ReservaRechazada("Falta el nombre de quien reserva");
         }
     }
+
+    /**
+     * Dice si la reserva es la de ese número.
+     *
+     * @param otro el buscado, sin distinguir mayúsculas
+     * @return falso si es de otra
+     */
+    public boolean tieneNumero(String otro) {
+        return numero.equalsIgnoreCase(otro);
+    }
 }
