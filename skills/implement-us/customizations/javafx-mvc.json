@@ -1,0 +1,220 @@
+{
+  "profile_metadata": {
+    "name": "javafx-mvc",
+    "display_name": "Aplicación de escritorio con JavaFX",
+    "description": "Ventanas con JavaFX. Cada panel separa lo que muestra, lo que decide y lo que dibuja. Las reglas del negocio están en el mismo proyecto o en un módulo aparte.",
+    "target_stack": "Java 21 o posterior, JavaFX 21, TestFX"
+  },
+  "variables": {
+    "architecture_pattern": {
+      "default": "mvc"
+    },
+    "panel": {
+      "description": "Parte de la ventana con una función propia, en minúsculas y sin guiones: agenda.",
+      "source": "Sale de la historia. Si no figura, la Fase 2 propone los paneles en el plan."
+    },
+    "negocio": {
+      "description": "Paquete base del módulo que tiene las reglas, si están fuera del proyecto: club.reservas.",
+      "source": "Sale de la historia o del documento de arquitectura. Si no figura, la Fase 2 pregunta si las reglas van en este proyecto o ya existen en otro."
+    }
+  },
+  "component_structure": {
+    "domain_model": {
+      "description": "record o clase del negocio. Valida sus datos al construirse. Solo si las reglas o los datos están en este proyecto.",
+      "layer": "domain",
+      "base_path": "src/main/java/{paquete}/domain/",
+      "files": [
+        "{Nombre}.java"
+      ],
+      "test_files": {
+        "unit": "src/test/java/{paquete}/domain/{Nombre}Test.java"
+      }
+    },
+    "repository_port": {
+      "description": "Interfaz con lo que el dominio necesita guardar y buscar. En plural: Contactos. Solo si las reglas o los datos están en este proyecto.",
+      "layer": "domain",
+      "base_path": "src/main/java/{paquete}/domain/",
+      "files": [
+        "{Nombres}.java"
+      ]
+    },
+    "service": {
+      "description": "Operaciones del negocio que usan los controladores. No conoce la ventana. Solo si las reglas o los datos están en este proyecto.",
+      "layer": "domain",
+      "base_path": "src/main/java/{paquete}/domain/",
+      "files": [
+        "{Nombre}Service.java"
+      ],
+      "test_files": {
+        "unit": "src/test/java/{paquete}/domain/{Nombre}ServiceTest.java"
+      }
+    },
+    "repository": {
+      "description": "Implementa el puerto: archivo o base de datos. Solo si las reglas o los datos están en este proyecto.",
+      "layer": "data",
+      "base_path": "src/main/java/{paquete}/data/",
+      "files": [
+        "{Nombres}En{Medio}.java"
+      ],
+      "test_files": {
+        "integration": "src/test/java/{paquete}/data/{Nombres}En{Medio}IT.java"
+      }
+    },
+    "tasks": {
+      "description": "Hace en segundo plano lo que puede tardar y entrega el resultado en el hilo de la ventana. Lo crea la primera historia.",
+      "layer": "ui",
+      "base_path": "src/main/java/{paquete}/ui/tasks/",
+      "files": [
+        "Tasks.java"
+      ],
+      "test_files": {
+        "unit": "src/test/java/{paquete}/ui/tasks/TasksTest.java"
+      }
+    },
+    "events": {
+      "description": "Avisos entre paneles: qué se eligió, qué cambió. Una clase para toda la ventana, con sus datos en records.",
+      "layer": "ui",
+      "base_path": "src/main/java/{paquete}/ui/events/",
+      "files": [
+        "{Nombre}Events.java"
+      ],
+      "test_files": {
+        "unit": "src/test/java/{paquete}/ui/events/{Nombre}EventsTest.java"
+      }
+    },
+    "view_model": {
+      "description": "Prepara los datos para mostrar: agrupa, ordena, da formato. Sin JavaFX ni reglas del negocio.",
+      "layer": "ui",
+      "base_path": "src/main/java/{paquete}/ui/{panel}/",
+      "files": [
+        "{Nombre}.java"
+      ],
+      "test_files": {
+        "unit": "src/test/java/{paquete}/ui/{panel}/{Nombre}Test.java"
+      }
+    },
+    "model": {
+      "description": "record con todo lo que muestra el panel en un momento dado. No cambia: cada acción crea otro.",
+      "layer": "ui",
+      "base_path": "src/main/java/{paquete}/ui/{panel}/",
+      "files": [
+        "{Nombre}Model.java"
+      ],
+      "test_files": {
+        "unit": "src/test/java/{paquete}/ui/{panel}/{Nombre}ModelTest.java"
+      }
+    },
+    "controller": {
+      "description": "Recibe lo que hizo la persona, le pide al negocio y entrega el modelo nuevo. Sin JavaFX: no conoce la vista.",
+      "layer": "ui",
+      "base_path": "src/main/java/{paquete}/ui/{panel}/",
+      "files": [
+        "{Nombre}Controller.java"
+      ],
+      "test_files": {
+        "unit": "src/test/java/{paquete}/ui/{panel}/{Nombre}ControllerTest.java"
+      }
+    },
+    "view": {
+      "description": "Dibuja el modelo con mostrar(...) y avisa qué hizo la persona. No decide nada.",
+      "layer": "ui",
+      "base_path": "src/main/java/{paquete}/ui/{panel}/",
+      "files": [
+        "{Nombre}View.java"
+      ]
+    },
+    "settings": {
+      "description": "Lee la configuración y crea la entrada al negocio.",
+      "layer": "app",
+      "base_path": "src/main/java/{paquete}/app/",
+      "files": [
+        "Ajustes.java"
+      ]
+    },
+    "window": {
+      "description": "Crea los paneles y conecta cada vista con su controlador. Recibe el negocio, el reloj y Tasks ya creados: así los tests los reemplazan.",
+      "layer": "app",
+      "base_path": "src/main/java/{paquete}/app/",
+      "files": [
+        "Ventana.java"
+      ],
+      "test_files": {
+        "integration": "src/test/java/{paquete}/app/VentanaIT.java"
+      }
+    },
+    "application": {
+      "description": "Subclase de Application: abre la ventana y, al cerrarla, termina lo pendiente. Main está aparte.",
+      "layer": "app",
+      "base_path": "src/main/java/{paquete}/app/",
+      "files": [
+        "{Nombre}App.java",
+        "Main.java"
+      ],
+      "test_files": {
+        "integration": "src/test/java/{paquete}/app/{Nombre}AppIT.java"
+      }
+    },
+    "styles": {
+      "description": "Colores, tamaños y márgenes de la ventana.",
+      "layer": "app",
+      "base_path": "src/main/resources/{paquete}/app/",
+      "files": [
+        "{nombre}.css"
+      ]
+    }
+  },
+  "implementation_order": [
+    "domain_model",
+    "repository_port",
+    "service",
+    "repository",
+    "tasks",
+    "events",
+    "view_model",
+    "model",
+    "controller",
+    "view",
+    "styles",
+    "settings",
+    "window",
+    "application"
+  ],
+  "test_framework_config": {
+    "runner": "junit-jupiter",
+    "architecture_test": "ArquitecturaTest",
+    "naming": {
+      "unit": "*Test",
+      "integration": "*IT",
+      "bdd": "*BddTest"
+    },
+    "trivial_pieces": [
+      "repository_port",
+      "view",
+      "styles",
+      "settings",
+      "record sin validaciones",
+      "enum sin métodos propios",
+      "getter",
+      "constructor que solo asigna"
+    ]
+  },
+  "bdd_config": {
+    "entry_point": "La ventana completa, con una pantalla en memoria. Los pasos usan TestFX como una persona: hacen clic, escriben y leen lo que se ve.",
+    "step_patterns": []
+  },
+  "quality_gates": {
+    "cyclomatic_complexity": {
+      "max_per_function": 10
+    },
+    "coverage": {
+      "min_percent": 90
+    }
+  },
+  "integration_checklist": [
+    "Ventana crea cada panel y conecta todas las acciones de su vista",
+    "Lo que consulta o guarda pasa por Tasks",
+    "Los paneles que muestran datos escuchan el evento de cambio",
+    "stop() cierra lo que start() abrió"
+  ],
+  "design_guide": "guides/javafx-mvc.md"
+}

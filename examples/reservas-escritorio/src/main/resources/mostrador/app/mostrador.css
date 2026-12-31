@@ -1,0 +1,10 @@
+.root { -fx-font-size: 14px; }
+.panel { -fx-padding: 16px; }
+.titulo { -fx-font-size: 18px; -fx-font-weight: bold; }
+.filtros { -fx-alignment: bottom-left; }
+.horario { -fx-alignment: center-left; }
+/* Un horario ocupado no se puede elegir, pero se tiene que poder leer. */
+.horario:disabled { -fx-opacity: 1; -fx-text-fill: #555555; -fx-background-color: #e6e6e6; }
+.horario:selected { -fx-base: #1f5fa8; -fx-text-fill: white; }
+.confirmado { -fx-text-fill: #1b6e2c; -fx-font-weight: bold; }
+.rechazado { -fx-text-fill: #a61b1b; -fx-font-weight: bold; }

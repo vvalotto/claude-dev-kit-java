@@ -1,0 +1,29 @@
+{
+  "us_id" : "US-001",
+  "fecha" : "2026-12-31",
+  "herramienta" : "codeguard",
+  "archivos" : [ "src/main/java/mostrador/ui/tasks/Tasks.java", "src/main/java/mostrador/ui/events/ClubEvents.java", "src/main/java/mostrador/ui/events/Turno.java", "src/main/java/mostrador/ui/agenda/Oferta.java", "src/main/java/mostrador/ui/agenda/Franja.java", "src/main/java/mostrador/ui/agenda/FechaCorta.java", "src/main/java/mostrador/ui/agenda/AgendaModel.java", "src/main/java/mostrador/ui/agenda/AgendaController.java", "src/main/java/mostrador/ui/agenda/AgendaView.java", "src/main/java/mostrador/ui/alta/AltaModel.java", "src/main/java/mostrador/ui/alta/AltaController.java", "src/main/java/mostrador/ui/alta/AltaView.java", "src/main/java/mostrador/app/Ventana.java", "src/main/java/mostrador/app/Ajustes.java", "src/main/java/mostrador/app/MostradorApp.java", "src/main/java/mostrador/app/Main.java" ],
+  "metricas" : {
+    "codeguard" : {
+      "errors" : 0,
+      "warnings" : 0,
+      "info" : 0
+    },
+    "cc_max" : 5,
+    "cc_promedio" : 1.36,
+    "coverage" : 98.35
+  },
+  "tests" : {
+    "unitarios" : 44,
+    "integracion" : 6
+  },
+  "umbrales" : {
+    "cc_max" : 10,
+    "coverage_min" : 90.0
+  },
+  "hallazgos" : { },
+  "advertencias" : [ ],
+  "excepciones" : [ ],
+  "estado" : "APROBADO",
+  "observaciones" : ""
+}
