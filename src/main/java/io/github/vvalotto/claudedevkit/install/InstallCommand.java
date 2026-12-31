@@ -32,11 +32,18 @@ public final class InstallCommand implements Callable<Integer> {
     private static final String CODEGUARD = "lib/codeguard.jar";
     private static final String LAUNCHER = "kit";
 
-    /** Sin UTF-8, Java pierde los acentos de los argumentos. */
+    /** Sin UTF-8, Java pierde los acentos. Quien clona un proyecto puede no tener el programa. */
     private static final String SCRIPT =
             """
             #!/bin/sh
-            LC_ALL=C.UTF-8 exec java -jar "$(dirname "$0")/lib/kit.jar" "$@"
+            jar="$(dirname "$0")/lib/kit.jar"
+            if [ ! -f "$jar" ]; then
+              echo "❌ Falta el programa del kit en este proyecto. Para instalarlo, descargá kit.jar de" >&2
+              echo "   https://github.com/vvalotto/claude-dev-kit-java/releases/latest" >&2
+              echo "   y ejecutá en la raíz del proyecto: java -jar ruta/a/kit.jar install" >&2
+              exit 1
+            fi
+            LC_ALL=C.UTF-8 exec java -jar "$jar" "$@"
             """;
 
     @ParentCommand private KitCommand kit;

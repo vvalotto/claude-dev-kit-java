@@ -225,3 +225,12 @@ Historia: [reservar desde el mostrador](../examples/reservas-escritorio/docs/use
 
 - Una historia completa con `/implement-us` en este perfil.
 - Cómo se ve la ventana en macOS y Windows.
+
+## Revisión para la guía de usuario
+
+Claude recorrió la instalación como alguien que no conoce el kit, para escribir la [guía](guia/README.md). Ejecutó los comandos de preparación de los seis tutoriales. No repitió las historias en Claude Code.
+
+| # | Dónde | Qué pasó | Qué se cambió |
+| --- | --- | --- | --- |
+| 38 | `install` | Los perfiles aparecían por orden alfabético: quien tocaba Enter sin elegir recibía `clean-architecture-bc`, el más exigente | Primero aparece `generic-java` |
+| 39 | Proyecto clonado | `.claude/lib/` no se sube a Git, y `.claude/kit` respondía «Unable to access jarfile» | El mensaje dice qué falta y cómo instalarlo |

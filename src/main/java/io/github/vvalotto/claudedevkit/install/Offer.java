@@ -2,6 +2,7 @@ package io.github.vvalotto.claudedevkit.install;
 
 import io.github.vvalotto.claudedevkit.KitException;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import tools.jackson.core.JacksonException;
@@ -18,16 +19,18 @@ import tools.jackson.databind.json.JsonMapper;
 record Offer(Choice profile, String architecture, List<Choice> layouts) {
 
     private static final String FOLDER = "skills/implement-us/customizations/";
+    private static final String SIMPLEST = "generic-java";
     private static final String EXTENSION = ".json";
     private static final String DESCRIPTION = "description";
     private static final String DISPLAY_NAME = "display_name";
 
-    /** Los perfiles que trae el kit. */
+    /** Los perfiles, con el más simple primero: es el que queda si el usuario solo toca Enter. */
     static List<Offer> in(Map<String, byte[]> bundle) {
         return bundle.entrySet().stream()
                 .filter(file -> file.getKey().startsWith(FOLDER))
                 .filter(file -> file.getKey().endsWith(EXTENSION))
                 .map(file -> read(file.getKey(), file.getValue()))
+                .sorted(Comparator.comparing(offer -> !SIMPLEST.equals(offer.profile().id())))
                 .toList();
     }
 
