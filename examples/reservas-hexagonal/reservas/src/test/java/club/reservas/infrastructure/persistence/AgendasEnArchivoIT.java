@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import club.reservas.domain.agenda.Agenda;
 import club.reservas.domain.agenda.Horario;
 import club.reservas.domain.agenda.Reserva;
+import club.reservas.domain.agenda.ReservaRechazada;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
@@ -113,6 +114,29 @@ class AgendasEnArchivoIT {
         Files.writeString(carpeta.resolve("datos"), "ocupa el lugar de la carpeta");
         Agenda agenda = new Agenda("cancha-1", LUNES, List.of(reserva("r-1", 10, "Ana")));
         assertThrows(UncheckedIOException.class, () -> repositorio().guardar(agenda));
+    }
+
+    @Test
+    void conservaLoQueOtroGuardoDespuesDeLaLectura() {
+        Reserva deAna = reserva("r-1", 10, "Ana");
+        Reserva deEva = reserva("r-2", 11, "Eva");
+
+        repositorio().guardar(new Agenda("cancha-1", LUNES, List.of(deAna)));
+        repositorio().guardar(new Agenda("cancha-1", LUNES, List.of(deEva)));
+
+        assertEquals(List.of(deAna, deEva), repositorio().de("cancha-1", LUNES).reservas());
+    }
+
+    @Test
+    void rechazaLaQueSeSuperponeConOtraGuardadaDespuesDeLaLectura() {
+        Reserva deAna = reserva("r-1", 10, "Ana");
+        repositorio().guardar(new Agenda("cancha-1", LUNES, List.of(deAna)));
+        Agenda vieja = new Agenda("cancha-1", LUNES, List.of(reserva("r-2", 10, "Eva")));
+
+        var error = assertThrows(ReservaRechazada.class, () -> repositorio().guardar(vieja));
+
+        assertTrue(error.getMessage().contains("10:00 a 11:00"), error.getMessage());
+        assertEquals(List.of(deAna), repositorio().de("cancha-1", LUNES).reservas());
     }
 
     /** Uno nuevo cada vez, como en cada ejecución del programa. */

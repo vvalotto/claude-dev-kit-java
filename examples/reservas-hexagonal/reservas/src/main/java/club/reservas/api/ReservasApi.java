@@ -3,6 +3,9 @@ package club.reservas.api;
 import club.reservas.application.PedidoRechazado;
 import club.reservas.application.command.CrearReserva;
 import club.reservas.application.command.CrearReservaHandler;
+import club.reservas.application.query.VerAgenda;
+import club.reservas.application.query.VerAgendaHandler;
+import club.reservas.application.query.VerAgendaView;
 import club.reservas.application.query.VerReserva;
 import club.reservas.application.query.VerReservaHandler;
 import club.reservas.application.query.VerReservaView;
@@ -11,6 +14,8 @@ import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
+import java.util.List;
+import java.util.stream.Collectors;
 
 /** Entrada al contexto de reservas: recibe textos y devuelve la respuesta para el usuario. */
 public final class ReservasApi {
@@ -22,16 +27,20 @@ public final class ReservasApi {
 
     private final CrearReservaHandler crear;
     private final VerReservaHandler ver;
+    private final VerAgendaHandler verAgenda;
 
     /**
      * Crea la entrada.
      *
      * @param crear atiende las reservas nuevas
-     * @param ver atiende las consultas
+     * @param ver atiende las consultas de una reserva
+     * @param verAgenda atiende las consultas de un día
      */
-    public ReservasApi(CrearReservaHandler crear, VerReservaHandler ver) {
+    public ReservasApi(
+            CrearReservaHandler crear, VerReservaHandler ver, VerAgendaHandler verAgenda) {
         this.crear = crear;
         this.ver = ver;
+        this.verAgenda = verAgenda;
     }
 
     /**
@@ -42,16 +51,17 @@ public final class ReservasApi {
      * @param desde hora en que empieza, como «10:00»
      * @param hasta hora en que termina
      * @param nombre quién reserva
-     * @return la confirmación con el número, o el motivo del rechazo
+     * @return la confirmación y el número, o el motivo del rechazo
      */
-    public Respuesta reservar(
+    public Alta reservar(
             String recurso, String fecha, String desde, String hasta, String nombre) {
         try {
             CrearReserva comando =
                     new CrearReserva(recurso, fecha(fecha), hora(desde), hora(hasta), nombre);
-            return new Respuesta(true, "Reserva confirmada: " + crear.ejecutar(comando));
+            String numero = crear.ejecutar(comando);
+            return new Alta(new Respuesta(true, "Reserva confirmada: " + numero), numero);
         } catch (PedidoRechazado rechazo) {
-            return new Respuesta(false, rechazo.getMessage());
+            return new Alta(new Respuesta(false, rechazo.getMessage()), "");
         }
     }
 
@@ -75,6 +85,38 @@ public final class ReservasApi {
         } catch (PedidoRechazado rechazo) {
             return new Respuesta(false, rechazo.getMessage());
         }
+    }
+
+    /**
+     * Muestra los horarios ocupados de un día.
+     *
+     * @param recurso qué se quiere reservar
+     * @param fecha el día, como «2027-03-15»
+     * @return los horarios por hora de inicio, o el motivo del rechazo
+     */
+    public Dia agenda(String recurso, String fecha) {
+        try {
+            VerAgendaView vista = verAgenda.ejecutar(new VerAgenda(recurso, fecha(fecha)));
+            List<Turno> ocupados =
+                    vista.ocupados().stream()
+                            .map(turno -> new Turno(turno.desde(), turno.hasta()))
+                            .toList();
+            return new Dia(new Respuesta(true, texto(recurso, fecha, ocupados)), ocupados);
+        } catch (PedidoRechazado rechazo) {
+            return new Dia(new Respuesta(false, rechazo.getMessage()), List.of());
+        }
+    }
+
+    private static String texto(String recurso, String fecha, List<Turno> ocupados) {
+        String horarios =
+                ocupados.stream()
+                        .map(turno -> turno.desde() + " a " + turno.hasta())
+                        .collect(Collectors.joining(", "));
+        return "%s, %s, %s"
+                .formatted(
+                        recurso,
+                        fecha,
+                        horarios.isEmpty() ? "sin reservas" : "ocupado: " + horarios);
     }
 
     private static LocalDate fecha(String texto) {
@@ -102,4 +144,34 @@ public final class ReservasApi {
      * @param texto lo que se le muestra al usuario
      */
     public record Respuesta(boolean aceptada, String texto) {}
+
+    /**
+     * Una reserva pedida.
+     *
+     * @param respuesta el texto para el usuario
+     * @param numero el de la reserva; vacío si se rechazó
+     */
+    public record Alta(Respuesta respuesta, String numero) {}
+
+    /**
+     * Los horarios ocupados de un día.
+     *
+     * @param respuesta el texto para el usuario
+     * @param ocupados los mismos horarios, para dibujarlos; vacía si se rechazó
+     */
+    public record Dia(Respuesta respuesta, List<Turno> ocupados) {
+
+        /** Guarda una copia de la lista. */
+        public Dia {
+            ocupados = List.copyOf(ocupados);
+        }
+    }
+
+    /**
+     * Un horario ocupado. No dice quién reservó.
+     *
+     * @param desde hora en que empieza
+     * @param hasta hora en que termina
+     */
+    public record Turno(LocalTime desde, LocalTime hasta) {}
 }

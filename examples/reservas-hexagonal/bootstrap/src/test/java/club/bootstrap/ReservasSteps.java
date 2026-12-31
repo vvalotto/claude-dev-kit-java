@@ -31,8 +31,10 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
 
-/** Pasos de los escenarios de reservas: US-001 y US-002. */
+/** Pasos de los escenarios de reservas: US-001 a US-003. */
 public class ReservasSteps {
 
     private static final String CONFIRMADA = "Reserva confirmada: ";
@@ -45,6 +47,7 @@ public class ReservasSteps {
     private int codigo;
     private String numero;
     private final List<Integer> codigos = new ArrayList<>();
+    private List<String> ocupados;
 
     @Before
     public void crearArchivo() throws IOException {
@@ -54,7 +57,11 @@ public class ReservasSteps {
 
     @After
     public void borrarArchivo() throws IOException {
-        Files.deleteIfExists(archivo);
+        try (Stream<Path> archivos = Files.list(archivo.getParent())) {
+            for (Path uno : archivos.toList()) {
+                Files.delete(uno);
+            }
+        }
         Files.delete(archivo.getParent());
     }
 
@@ -100,26 +107,40 @@ public class ReservasSteps {
     public void reservanALaVez(
             int personas, String recurso, String fecha, String desde, String hasta)
             throws InterruptedException, ExecutionException {
-        CyclicBarrier largada = new CyclicBarrier(personas);
-        Callable<Integer> reservar =
-                () -> {
-                    largada.await(10, TimeUnit.SECONDS);
-                    return new Club(agendas, reloj)
-                            .atender(
-                                    flujo(new ByteArrayOutputStream()),
-                                    flujo(errores),
-                                    "reservar",
-                                    recurso,
-                                    fecha,
-                                    desde,
-                                    hasta,
-                                    "Ana");
-                };
-        try (ExecutorService hilos = Executors.newFixedThreadPool(personas)) {
-            for (Future<Integer> uno : hilos.invokeAll(Collections.nCopies(personas, reservar))) {
-                codigos.add(uno.get());
-            }
-        }
+        String[] pedido = {"reservar", recurso, fecha, desde, hasta, "Ana"};
+        aLaVez(Collections.nCopies(personas, pedido));
+    }
+
+    @When("{int} personas reservan a la vez una hora distinta de {string} el {string}")
+    public void reservanHorasDistintas(int personas, String recurso, String fecha)
+            throws InterruptedException, ExecutionException {
+        ocupados =
+                IntStream.range(0, personas)
+                        .mapToObj(orden -> "%d:00 a %d:00".formatted(10 + orden, 11 + orden))
+                        .toList();
+        aLaVez(
+                ocupados.stream()
+                        .map(horario -> horario.split(" a "))
+                        .map(horas -> pedido(recurso, fecha, horas))
+                        .toList());
+        consultoAgenda(recurso, fecha);
+    }
+
+    @When("consulto la agenda de {string} del {string}")
+    public void consultoAgenda(String recurso, String fecha) {
+        ejecutar("agenda", recurso, fecha);
+    }
+
+    @Then("se muestra {string}")
+    public void seMuestra(String esperado) {
+        assertEquals(0, codigo, texto(errores));
+        assertEquals(esperado, texto(salida));
+    }
+
+    @Then("se confirman todas y ninguna se pierde")
+    public void seConfirmanTodas() {
+        assertEquals(Collections.nCopies(ocupados.size(), 0), codigos, texto(errores));
+        assertTrue(texto(salida).endsWith(String.join(", ", ocupados)), texto(salida));
     }
 
     @When("consulto la reserva {string}")
@@ -168,6 +189,30 @@ public class ReservasSteps {
         codigo =
                 new Club(agendas, reloj)
                         .atender(flujo(salida), flujo(errores), args);
+    }
+
+    private static String[] pedido(String recurso, String fecha, String... horas) {
+        return new String[] {"reservar", recurso, fecha, horas[0], horas[1], "Ana"};
+    }
+
+    /** Todos los pedidos salen juntos, cada uno en su hilo. */
+    private void aLaVez(List<String[]> pedidos) throws InterruptedException, ExecutionException {
+        CyclicBarrier largada = new CyclicBarrier(pedidos.size());
+        List<Callable<Integer>> tareas =
+                pedidos.stream().map(pedido -> tarea(largada, pedido)).toList();
+        try (ExecutorService hilos = Executors.newFixedThreadPool(pedidos.size())) {
+            for (Future<Integer> uno : hilos.invokeAll(tareas)) {
+                codigos.add(uno.get());
+            }
+        }
+    }
+
+    private Callable<Integer> tarea(CyclicBarrier largada, String... pedido) {
+        return () -> {
+            largada.await(10, TimeUnit.SECONDS);
+            return new Club(agendas, reloj)
+                    .atender(flujo(new ByteArrayOutputStream()), flujo(errores), pedido);
+        };
     }
 
     private static PrintStream flujo(ByteArrayOutputStream bytes) {

@@ -1,0 +1,248 @@
+{
+  "profile_metadata": {
+    "name": "spring-webapp",
+    "display_name": "Páginas web con Spring",
+    "description": "Sitio con Spring Boot y Thymeleaf: el servidor arma las páginas. Las reglas del negocio están en el mismo proyecto o en un módulo aparte.",
+    "target_stack": "Java 21 o posterior, Spring Boot 4.2, Thymeleaf, Spring Security"
+  },
+  "variables": {
+    "architecture_pattern": {
+      "default": "layered"
+    },
+    "feature": {
+      "description": "Nombre de la funcionalidad, en minúsculas y sin guiones: reservas.",
+      "source": "Sale de la historia. Si no figura, la Fase 2 lo pregunta antes de armar el plan."
+    },
+    "negocio": {
+      "description": "Paquete base del módulo que tiene las reglas, si están fuera del proyecto: club.reservas.",
+      "source": "Sale de la historia o del documento de arquitectura. Si no figura, la Fase 2 pregunta si las reglas van en este proyecto o ya existen en otro."
+    }
+  },
+  "component_structure": {
+    "model": {
+      "description": "record o clase del negocio. Valida sus datos al construirse. Solo si las reglas o los datos están en este proyecto.",
+      "layer": "domain",
+      "base_path": "src/main/java/{paquete}/{feature}/domain/",
+      "files": [
+        "{Nombre}.java"
+      ],
+      "test_files": {
+        "unit": "src/test/java/{paquete}/{feature}/domain/{Nombre}Test.java"
+      }
+    },
+    "exception": {
+      "description": "Error del negocio, no comprobado. La web lo traduce a un código HTTP. Solo si las reglas o los datos están en este proyecto.",
+      "layer": "domain",
+      "base_path": "src/main/java/{paquete}/{feature}/domain/",
+      "files": [
+        "{Nombre}.java"
+      ]
+    },
+    "repository_port": {
+      "description": "Interfaz con lo que el dominio necesita guardar y buscar. En plural: Contactos. Solo si las reglas o los datos están en este proyecto.",
+      "layer": "domain",
+      "base_path": "src/main/java/{paquete}/{feature}/domain/",
+      "files": [
+        "{Nombres}.java"
+      ]
+    },
+    "service": {
+      "description": "Operaciones de la funcionalidad. Lleva @Service y @Transactional. Solo si las reglas o los datos están en este proyecto.",
+      "layer": "domain",
+      "base_path": "src/main/java/{paquete}/{feature}/domain/",
+      "files": [
+        "{Nombre}Service.java"
+      ],
+      "test_files": {
+        "unit": "src/test/java/{paquete}/{feature}/domain/{Nombre}ServiceTest.java"
+      }
+    },
+    "migration": {
+      "description": "Cambio de las tablas, en SQL. Una migración ya publicada no se modifica: se agrega otra. Solo si las reglas o los datos están en este proyecto.",
+      "layer": "data",
+      "base_path": "src/main/resources/db/migration/",
+      "files": [
+        "V{numero}__{descripcion}.sql"
+      ]
+    },
+    "entity": {
+      "description": "Clase que representa una fila (@Entity). No sale de esta capa ni es pública. Solo si las reglas o los datos están en este proyecto.",
+      "layer": "data",
+      "base_path": "src/main/java/{paquete}/{feature}/data/",
+      "files": [
+        "{Nombre}Entity.java"
+      ]
+    },
+    "jpa_repository": {
+      "description": "Interfaz de Spring Data. No es pública. Solo si las reglas o los datos están en este proyecto.",
+      "layer": "data",
+      "base_path": "src/main/java/{paquete}/{feature}/data/",
+      "files": [
+        "{Nombre}JpaRepository.java"
+      ]
+    },
+    "repository": {
+      "description": "Implementa el puerto con Spring Data y convierte entre la entidad y el modelo. Solo si las reglas o los datos están en este proyecto.",
+      "layer": "data",
+      "base_path": "src/main/java/{paquete}/{feature}/data/",
+      "files": [
+        "{Nombres}Jpa.java"
+      ],
+      "test_files": {
+        "integration": "src/test/java/{paquete}/{feature}/data/{Nombres}JpaIT.java"
+      }
+    },
+    "settings": {
+      "description": "record con @ConfigurationProperties: lo que cambia de una instalación a otra y las páginas necesitan. Valida sus datos, así un error de configuración aparece al arrancar.",
+      "layer": "web",
+      "base_path": "src/main/java/{paquete}/{feature}/web/",
+      "files": [
+        "{Nombre}.java"
+      ],
+      "test_files": {
+        "unit": "src/test/java/{paquete}/{feature}/web/{Nombre}Test.java"
+      }
+    },
+    "form": {
+      "description": "record con lo que escribió el usuario, como texto. No valida: eso es del negocio.",
+      "layer": "web",
+      "base_path": "src/main/java/{paquete}/{feature}/web/",
+      "files": [
+        "{Nombre}Form.java"
+      ]
+    },
+    "view_model": {
+      "description": "Prepara los datos para mostrar: agrupa, ordena, da formato. Clase o record sin Spring ni reglas del negocio.",
+      "layer": "web",
+      "base_path": "src/main/java/{paquete}/{feature}/web/",
+      "files": [
+        "{Nombre}.java"
+      ],
+      "test_files": {
+        "unit": "src/test/java/{paquete}/{feature}/web/{Nombre}Test.java"
+      }
+    },
+    "controller": {
+      "description": "Rutas de la funcionalidad: pide al negocio y elige la página o la redirección.",
+      "layer": "web",
+      "base_path": "src/main/java/{paquete}/{feature}/web/",
+      "files": [
+        "{Nombre}Controller.java"
+      ],
+      "test_files": {
+        "integration": "src/test/java/{paquete}/{feature}/web/{Nombre}ControllerIT.java"
+      }
+    },
+    "config": {
+      "description": "Clase con @Configuration: crea y conecta el negocio de otro módulo, el reloj y la seguridad.",
+      "layer": "config",
+      "base_path": "src/main/java/{paquete}/config/",
+      "files": [
+        "{Nombre}Config.java"
+      ]
+    },
+    "layout": {
+      "description": "Lo que comparten todas las páginas: encabezado, menú y estilos. Lo crea la primera historia y después se modifica.",
+      "layer": "web",
+      "base_path": "src/main/resources/",
+      "files": [
+        "templates/layout.html",
+        "static/css/estilos.css"
+      ]
+    },
+    "template": {
+      "description": "Página de Thymeleaf. Solo muestra lo que recibe.",
+      "layer": "web",
+      "base_path": "src/main/resources/templates/{feature}/",
+      "files": [
+        "{pagina}.html"
+      ]
+    },
+    "error_page": {
+      "description": "Página para una dirección que no existe o un error inesperado, sin detalles internos.",
+      "layer": "web",
+      "base_path": "src/main/resources/templates/error/",
+      "files": [
+        "{codigo}.html"
+      ]
+    },
+    "application": {
+      "description": "Clase con @SpringBootApplication y application.properties. Se modifica solo si la historia cambia la configuración.",
+      "layer": "bootstrap",
+      "base_path": "src/main/java/{paquete}/",
+      "files": [
+        "{Nombre}Application.java"
+      ]
+    }
+  },
+  "implementation_order": [
+    "model",
+    "exception",
+    "repository_port",
+    "service",
+    "migration",
+    "entity",
+    "jpa_repository",
+    "repository",
+    "config",
+    "settings",
+    "form",
+    "view_model",
+    "layout",
+    "error_page",
+    "template",
+    "controller",
+    "application"
+  ],
+  "test_framework_config": {
+    "runner": "junit-jupiter",
+    "architecture_test": "ArquitecturaTest",
+    "naming": {
+      "unit": "*Test",
+      "integration": "*IT",
+      "bdd": "*BddTest"
+    },
+    "trivial_pieces": [
+      "exception",
+      "repository_port",
+      "entity",
+      "jpa_repository",
+      "form",
+      "layout",
+      "template",
+      "error_page",
+      "record sin validaciones",
+      "enum sin métodos propios",
+      "getter",
+      "constructor que solo asigna"
+    ]
+  },
+  "bdd_config": {
+    "entry_point": "Las páginas, con la aplicación completa en un puerto libre. Los pasos usan HtmlUnit, un navegador sin pantalla: abren páginas, completan formularios y tocan botones.",
+    "step_patterns": []
+  },
+  "quality_gates": {
+    "cyclomatic_complexity": {
+      "max_per_function": 10
+    },
+    "coverage": {
+      "min_percent": 90
+    }
+  },
+  "integration_checklist": [
+    "config crea lo que la historia necesita del negocio",
+    "Se llega a la página nueva desde el menú o desde otra página",
+    "Cada formulario usa th:action: así lleva la protección CSRF",
+    "La configuración nueva está en application.properties, sin contraseñas"
+  ],
+  "design_guide": "guides/spring-webapp.md",
+  "web_conventions": {
+    "routes": "En plural y minúsculas: /reservas, /reservas/nueva, /reservas/{id}",
+    "after_post": "Si salió bien, redirección (303 o 302) a la página que muestra el resultado, así recargar no repite el pedido",
+    "status_codes": {
+      "400": "La dirección tiene un dato inválido",
+      "404": "No existe",
+      "422": "El negocio rechazó el formulario: se muestra otra vez, con el motivo y lo que se había escrito"
+    }
+  }
+}

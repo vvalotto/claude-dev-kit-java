@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: pagina('Algo falló de nuestro lado', ~{::section})}">
+<body>
+<section>
+  <h1>Algo falló de nuestro lado</h1>
+  <p>No sabemos si el último pedido se completó. Antes de repetirlo, mirá los horarios.</p>
+  <p><a class="boton" th:href="@{/}">Volver a los horarios</a></p>
+</section>
+</body>
+</html>

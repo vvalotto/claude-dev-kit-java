@@ -23,6 +23,7 @@ El método viene de [claude-dev-kit](https://github.com/vvalotto/claude-dev-kit)
 | `examples/csv-tool` | Rehecho en Java, con la misma idea | Hecho |
 | Perfil y guía `hexagonal-ddd-bc` | Reescritos para Java ([0008](docs/decisiones/0008-perfil-hexagonal.md)) | Hecho |
 | Perfil y guía `flask-rest`, y `examples/code/flask-contacts-api` | Reemplazados por `spring-rest` y `examples/contactos-spring` ([0009](docs/decisiones/0009-perfil-spring-rest.md)) | Hecho |
+| Perfil y guía `flask-webapp`, y `examples/code/flask-blog-app` | Reemplazados por `spring-webapp` y `examples/reservas-web` ([0010](docs/decisiones/0010-perfil-spring-webapp.md)) | Hecho |
 | Otros perfiles, sus guías y ejemplos | No se copian; se escriben para Java | Hito 5 |
 
 ## Qué cambia en `kit track`
@@ -34,6 +35,7 @@ Lee los archivos de tracking de claude-dev-kit y guarda los mismos campos. Se co
 | `init` sobre una historia que ya tiene tracking | La pisa sin avisar | Falla; se reemplaza con `--replace` |
 | Cerrar una fase o una tarea que no está abierta | Informa éxito, o la vuelve a cerrar | Falla |
 | Modificar una historia ya cerrada | La modifica | Falla |
+| Cerrar la historia con una fase abierta | No avisa | Avisa qué fases quedan sin medir |
 | Cerrar la historia con una pausa activa | La pausa queda abierta | La pausa termina ahí |
 | Quién aprobó cada fase | Todas figuran como aprobadas sin el usuario | `end-phase --approved` guarda que la aprobó el usuario |
 | Tiempo de una fase que obligó a repetir otras, o con pausas | Incluye el de las otras fases y las pausas | Los reportes muestran solo el propio. El archivo guarda el valor completo, como el kit base |

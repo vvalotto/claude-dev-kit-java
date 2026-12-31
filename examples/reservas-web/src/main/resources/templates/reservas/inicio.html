@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: pagina('Horarios', ~{::section})}">
+<body>
+<section>
+  <h1>Horarios</h1>
+  <p class="error" role="alert" th:if="${error}" th:text="${error}">Motivo</p>
+  <form method="get" th:action="@{/}">
+    <div class="fila">
+      <div class="campo">
+        <label for="recurso">Cancha</label>
+        <select id="recurso" name="recurso">
+          <option th:each="una : ${canchas}" th:value="${una}" th:text="${una}"
+                  th:selected="${una == recurso}">cancha-1</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="fecha">Día</label>
+        <input id="fecha" name="fecha" type="date" th:value="${fecha}" required>
+      </div>
+    </div>
+    <button type="submit">Ver horarios</button>
+  </form>
+  <th:block th:if="${franjas}">
+    <h2 id="titulo-horas" th:text="|${recurso}, ${fecha}|">cancha-1, 2027-03-15</h2>
+    <ul class="horas" aria-labelledby="titulo-horas">
+      <li th:each="franja : ${franjas}" th:classappend="${franja.libre()} ? '' : 'no-disponible'">
+        <span class="hora" th:text="|${franja.desde()} a ${franja.hasta()}|">10:00 a 11:00</span>
+        <span class="estado" th:text="${franja.estado().texto()}">Libre</span>
+        <a th:if="${franja.libre()}"
+           th:href="@{/reservas/nueva(recurso=${recurso},fecha=${fecha},desde=${franja.desde()},hasta=${franja.hasta()})}"
+           th:aria-label="|Reservar a las ${franja.desde()}|">Reservar</a>
+      </li>
+    </ul>
+  </th:block>
+</section>
+</body>
+</html>

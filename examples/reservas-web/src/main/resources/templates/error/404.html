@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: pagina('Esa página no existe', ~{::section})}">
+<body>
+<section>
+  <h1>Esa página no existe</h1>
+  <p>Puede que la dirección esté mal escrita.</p>
+  <p><a class="boton" th:href="@{/}">Volver a los horarios</a></p>
+</section>
+</body>
+</html>

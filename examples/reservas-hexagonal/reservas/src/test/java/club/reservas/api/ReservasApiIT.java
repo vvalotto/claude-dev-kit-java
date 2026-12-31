@@ -4,14 +4,20 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import club.reservas.api.ReservasApi.Alta;
+import club.reservas.api.ReservasApi.Dia;
 import club.reservas.api.ReservasApi.Respuesta;
+import club.reservas.api.ReservasApi.Turno;
 import club.reservas.application.command.CrearReservaHandler;
+import club.reservas.application.query.VerAgendaHandler;
 import club.reservas.application.query.VerReservaHandler;
 import club.reservas.infrastructure.persistence.AgendasEnArchivo;
 import java.nio.file.Path;
 import java.time.Clock;
 import java.time.Instant;
+import java.time.LocalTime;
 import java.time.ZoneOffset;
+import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -33,12 +39,15 @@ class ReservasApiIT {
         api =
                 new ReservasApi(
                         new CrearReservaHandler(agendas, () -> "r-1", RELOJ),
-                        new VerReservaHandler(agendas));
+                        new VerReservaHandler(agendas),
+                        new VerAgendaHandler(agendas));
     }
 
     @Test
     void confirmaYDespuesMuestraLaReserva() {
-        assertEquals(new Respuesta(true, "Reserva confirmada: r-1"), reservar("10:00", "11:00"));
+        assertEquals(
+                new Alta(new Respuesta(true, "Reserva confirmada: r-1"), "r-1"),
+                pedir("10:00", "11:00"));
         assertEquals(
                 new Respuesta(true, "cancha-1, 2027-03-15, 10:00 a 11:00, a nombre de Ana"),
                 api.ver("r-1"));
@@ -67,12 +76,52 @@ class ReservasApiIT {
     })
     void nombraElDatoMalEscrito(
             String caso, String fecha, String desde, String hasta, String dato) {
-        Respuesta respuesta = api.reservar("cancha-1", fecha, desde, hasta, "Ana");
+        Respuesta respuesta =
+                api.reservar("cancha-1", fecha, desde, hasta, "Ana").respuesta();
         assertFalse(respuesta.aceptada());
         assertTrue(respuesta.texto().contains("«" + dato + "»"), respuesta.texto());
     }
 
+    @Test
+    void muestraLosHorariosOcupados() {
+        reservar("18:00", "19:30");
+        reservar("10:00", "11:00");
+
+        Dia dia = api.agenda("cancha-1", "2027-03-15");
+
+        assertEquals(
+                new Respuesta(
+                        true, "cancha-1, 2027-03-15, ocupado: 10:00 a 11:00, 18:00 a 19:30"),
+                dia.respuesta());
+        assertEquals(List.of(turno("10:00", "11:00"), turno("18:00", "19:30")), dia.ocupados());
+    }
+
+    @Test
+    void avisaQueNoHayReservasEseDia() {
+        Respuesta esperada = new Respuesta(true, "cancha-1, 2027-03-15, sin reservas");
+        assertEquals(new Dia(esperada, List.of()), api.agenda("cancha-1", "2027-03-15"));
+    }
+
+    @Test
+    void rechazaVerUnDiaConDatosInvalidos() {
+        Dia sinRecurso = api.agenda("", "2027-03-15");
+        Dia malEscrita = api.agenda("cancha-1", "15/03/2027");
+
+        assertFalse(sinRecurso.respuesta().aceptada());
+        assertTrue(sinRecurso.respuesta().texto().contains("recurso"));
+        assertFalse(malEscrita.respuesta().aceptada());
+        assertTrue(malEscrita.respuesta().texto().contains("«15/03/2027»"));
+    }
+
+    private static Turno turno(String desde, String hasta) {
+        return new Turno(LocalTime.parse(desde), LocalTime.parse(hasta));
+    }
+
     private Respuesta reservar(String desde, String hasta) {
+        return pedir(desde, hasta).respuesta();
+    }
+
+    private Alta pedir(String desde, String hasta) {
         return api.reservar("cancha-1", "2027-03-15", desde, hasta, "Ana");
     }
 }

@@ -1,0 +1,29 @@
+{
+  "us_id" : "US-001",
+  "fecha" : "2026-12-31",
+  "herramienta" : "codeguard",
+  "archivos" : [ "src/main/java/sitio/config/ReservasConfig.java", "src/main/java/sitio/config/SeguridadConfig.java", "src/main/java/sitio/reservas/web/Oferta.java", "src/main/java/sitio/reservas/web/Franja.java", "src/main/java/sitio/reservas/web/ReservaForm.java", "src/main/java/sitio/reservas/web/ReservasController.java", "src/main/java/sitio/SitioApplication.java" ],
+  "metricas" : {
+    "codeguard" : {
+      "errors" : 0,
+      "warnings" : 0,
+      "info" : 0
+    },
+    "cc_max" : 6,
+    "cc_promedio" : 1.56,
+    "coverage" : 98.43
+  },
+  "tests" : {
+    "unitarios" : 28,
+    "integracion" : 23
+  },
+  "umbrales" : {
+    "cc_max" : 10,
+    "coverage_min" : 90.0
+  },
+  "hallazgos" : { },
+  "advertencias" : [ ],
+  "excepciones" : [ ],
+  "estado" : "APROBADO",
+  "observaciones" : ""
+}
