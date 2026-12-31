@@ -4,6 +4,15 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ## [Sin publicar]
 
+### Agregado
+
+- **[Guía de usuario](docs/guia/README.md):** instalación, primera historia paso a paso, uso diario, problemas frecuentes y un tutorial por perfil.
+
+### Corregido
+
+- `install` ofrece primero el perfil más simple, `generic-java`. Antes, tocar Enter elegía `clean-architecture-bc`.
+- En un proyecto recién clonado, `.claude/kit` explica cómo instalar el programa que falta, en lugar de mostrar un error de Java.
+
 ## [0.3.0] - 2026-12-31
 
 Completa los perfiles: ya son seis. Reúne el hito 5 del plan.

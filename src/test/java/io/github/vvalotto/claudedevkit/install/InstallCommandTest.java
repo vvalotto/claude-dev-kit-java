@@ -79,6 +79,28 @@ class InstallCommandTest {
     }
 
     @Test
+    void ofrecePrimeroElPerfilMasSimple() throws IOException {
+        source.write(PROFILES + "clean.json", HEXAGONAL);
+        answer("\n");
+        assertEquals(0, install(), kit.out() + kit.err());
+        assertEquals("generic-java", config().path("profile").asString());
+    }
+
+    @Test
+    void sinElProgramaExplicaComoInstalarlo() throws Exception {
+        install("--profile", "generic-java");
+        Files.deleteIfExists(project.resolve(".claude/lib/kit.jar"));
+        Process process =
+                new ProcessBuilder(project.resolve(".claude/kit").toString(), "tools")
+                        .redirectErrorStream(true)
+                        .start();
+        String message =
+                new String(process.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+        assertEquals(1, process.waitFor());
+        assertTrue(message.contains("java -jar ruta/a/kit.jar install"), message);
+    }
+
+    @Test
     void sinRespuestaPideLasOpciones() {
         assertEquals(1, install());
         assertTrue(kit.err().contains("Indicá --profile: generic-java, hexagonal"), kit.err());

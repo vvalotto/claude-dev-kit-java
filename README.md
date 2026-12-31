@@ -2,7 +2,9 @@
 
 Framework para desarrollo asistido con Claude Code en proyectos Java: lleva una historia de usuario de punta a punta, con BDD, tests y control de calidad. Es la versión Java de [claude-dev-kit](https://github.com/vvalotto/claude-dev-kit).
 
-> **Estado:** v0.3, hito 5 de 6. Falta la documentación de la v1.0. Tres historias ya pasaron por las diez fases en [`examples/csv-tool`](examples/csv-tool/README.md), dos de ellas en sesiones reales de Claude Code. Una cuarta, en [`examples/reservas-hexagonal`](examples/reservas-hexagonal/README.md), prueba el perfil hexagonal; [`examples/contactos-spring`](examples/contactos-spring/README.md), el de API web, y [`examples/reservas-web`](examples/reservas-web/README.md), el de páginas web. [`examples/suscripciones-clean`](examples/suscripciones-clean/README.md) prueba el de Clean Architecture, y [`examples/reservas-escritorio`](examples/reservas-escritorio/README.md), el de escritorio.
+> **Estado:** v0.3, hito 5 de 6. Tres historias ya pasaron por las diez fases en [`examples/csv-tool`](examples/csv-tool/README.md), dos de ellas en sesiones reales de Claude Code. Una cuarta, en [`examples/reservas-hexagonal`](examples/reservas-hexagonal/README.md), prueba el perfil hexagonal; [`examples/contactos-spring`](examples/contactos-spring/README.md), el de API web, y [`examples/reservas-web`](examples/reservas-web/README.md), el de páginas web. [`examples/suscripciones-clean`](examples/suscripciones-clean/README.md) prueba el de Clean Architecture, y [`examples/reservas-escritorio`](examples/reservas-escritorio/README.md), el de escritorio.
+
+**Para empezar: [guía de usuario](docs/guia/README.md).** Instalación, primera historia paso a paso y un tutorial por perfil.
 
 ## Qué hay hoy
 
@@ -19,6 +21,7 @@ Framework para desarrollo asistido con Claude Code en proyectos Java: lleva una 
 | `examples/suscripciones-clean/` | Ejemplo de `clean-architecture-bc`: una API con un módulo por capa |
 | `examples/reservas-web/` | Ejemplo de `spring-webapp`: páginas para reservar, con las reglas del ejemplo hexagonal |
 | `examples/reservas-escritorio/` | Ejemplo de `javafx-mvc`: las mismas reservas desde una ventana |
+| `docs/guia/` | [Guía de usuario](docs/guia/README.md) |
 | `docs/hallazgos.md` | [Qué falló al usar el kit y qué se corrigió](docs/hallazgos.md) |
 | `CHANGELOG.md` | [Qué trae cada versión](CHANGELOG.md) |
 | `docs/decisiones/` | [Registro de decisiones](docs/decisiones/README.md) |
