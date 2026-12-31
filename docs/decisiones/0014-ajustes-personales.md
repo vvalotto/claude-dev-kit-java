@@ -1,7 +1,7 @@
 # 0014. El kit es del equipo; cada persona ajusta el suyo en un archivo que no se sube
 
 - **Fecha:** 2026-12-31
-- **Estado:** Propuesta
+- **Estado:** Aceptada
 
 ## Contexto
 

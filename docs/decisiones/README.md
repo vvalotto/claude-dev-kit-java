@@ -15,6 +15,6 @@
 | [0011](0011-perfil-clean-architecture.md) | Cómo se traduce el perfil de Clean Architecture a Java | Aceptada |
 | [0012](0012-perfil-javafx-mvc.md) | En una aplicación de escritorio, solo la vista conoce JavaFX | Aceptada |
 | [0013](0013-instalador-y-no-plugin.md) | El kit se instala en cada proyecto, no como plugin de Claude Code | Aceptada |
-| [0014](0014-ajustes-personales.md) | El kit es del equipo; cada persona ajusta el suyo en un archivo que no se sube | Propuesta |
+| [0014](0014-ajustes-personales.md) | El kit es del equipo; cada persona ajusta el suyo en un archivo que no se sube | Aceptada |
 
 Cada decisión nueva se agrega en un archivo numerado con cuatro partes: fecha y estado, contexto, decisión y consecuencias.
