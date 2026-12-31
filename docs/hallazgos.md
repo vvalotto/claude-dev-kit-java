@@ -150,3 +150,18 @@ Historia: [reconocer una reserva por un código fácil de recordar](../examples/
 ### Lo que funcionó
 
 - **Los escenarios de una historia anterior protegieron a esta:** el problema 29 lo mostró el escenario de reservas simultáneas de la US-003, que nadie había tocado.
+
+## Corrida 9: `reservas-web`, US-002
+
+Historia: [ver en la lista quién reservó y con qué código](../examples/reservas-web/docs/user-stories/US-002.md). Cinco criterios, tres tareas, fases 0 a 9. La corrió Victor en su Mac, con sus aprobaciones. Terminó aprobada, con 100 % de cobertura y sin reabrir fases.
+
+### Problemas encontrados
+
+| # | Fase | Qué pasó | Qué se cambió |
+| --- | --- | --- | --- |
+| 31 | 5 | La fase pedía `kit test all`, que incluye los escenarios de la historia. Todavía no tenían pasos, así que fallaban, y hubo que escribirlos antes de la Fase 6 | La Fase 5 corre los tests de integración y los unitarios. Todo junto corre en la Fase 6 |
+
+### Lo que funcionó
+
+- **Las aprobaciones fueron las previstas:** escenarios, plan y documentación. La Fase 6 pidió una más porque un nombre largo en un teléfono se comprueba a mano.
+- **Mirar la página encontró algo que los escenarios no decían:** un primer nombre muy largo da un código igual de largo. Quedó como deuda del módulo de reservas.

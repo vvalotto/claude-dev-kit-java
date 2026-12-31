@@ -28,7 +28,8 @@ Si `docs/plans/{US_ID}-test-design.md` tiene la sección `## Verificación manua
 ```bash
 .claude/kit plan {US_ID} --criteria {M} --complete
 .claude/kit feature {US_ID} --criteria {M} --manual {MANUAL}
-.claude/kit test all
+.claude/kit test unit
+.claude/kit test integration
 ```
 
 `{M}` es la cantidad de criterios de aceptación de la HU. Si alguno falla, **no avances**: volvé a la fase que corresponda.
@@ -79,7 +80,7 @@ Reglas:
 .claude/kit test all
 ```
 
-La segunda corrida confirma que BDD no rompió las fases anteriores. Si un paso no tiene quien lo ejecute, Cucumber lo informa como `undefined`: el texto no coincide o la clase está fuera del paquete indicado.
+Es la primera vez que corre todo junto. La segunda corrida confirma que BDD no rompió las fases anteriores. Si un paso no tiene quien lo ejecute, Cucumber lo informa como `undefined`: el texto no coincide o la clase está fuera del paquete indicado.
 
 ---
 
