@@ -14,13 +14,19 @@ import io.zonky.test.db.postgres.embedded.EmbeddedPostgres;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
+import java.util.Queue;
+import java.util.concurrent.ConcurrentLinkedQueue;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -184,6 +190,59 @@ class AgendasPostgresIT {
 
         assertEquals(deAna, repositorio().de("cancha-1", LUNES).reservas());
         assertEquals(List.of(), repositorio().de("cancha-2", MARTES).reservas());
+    }
+
+    /** Uno que no llega a confirmar retiene a los demás: al irse, siguen todos a la vez. */
+    @Test
+    void deVariosALaVezSeGuardaUnoYLosDemasSabenPorQueNo() throws Exception {
+        Queue<Class<?>> errores = new ConcurrentLinkedQueue<>();
+        repositorio().ultimoOrden("PERSONA");
+        List<Thread> personas = new ArrayList<>();
+        try (Connection conexion = DriverManager.getConnection(url());
+                Statement sentencia = conexion.createStatement()) {
+            conexion.setAutoCommit(false);
+            sentencia.execute(
+                    """
+                    INSERT INTO reservas (numero, recurso, fecha, desde, hasta, nombre)
+                    VALUES ('X-1', 'cancha-1', '2027-03-15', '10:00', '11:00', 'X')""");
+            for (int orden = 1; orden <= 8; orden++) {
+                String numero = "PERSONA-" + orden;
+                personas.add(Thread.startVirtualThread(() -> pedir(numero, errores)));
+            }
+            esperarQueEstenRetenidos(8);
+            conexion.rollback();
+        }
+        for (Thread persona : personas) {
+            persona.join();
+        }
+
+        assertEquals(Collections.nCopies(7, ReservaRechazada.class), List.copyOf(errores));
+    }
+
+    private static void pedir(String numero, Queue<Class<?>> errores) {
+        try {
+            repositorio()
+                    .guardar(agenda("cancha-1", LUNES, List.of(reserva(numero, 10, "Persona"))));
+        } catch (RuntimeException error) {
+            errores.add(error.getClass());
+        }
+    }
+
+    private static void esperarQueEstenRetenidos(int cuantos) throws Exception {
+        try (Connection conexion = DriverManager.getConnection(url());
+                PreparedStatement sentencia =
+                        conexion.prepareStatement(
+                                "SELECT count(DISTINCT pid) FROM pg_locks WHERE NOT granted")) {
+            int retenidos = 0;
+            for (int intento = 0; intento < 200 && retenidos < cuantos; intento++) {
+                Thread.sleep(50);
+                try (ResultSet filas = sentencia.executeQuery()) {
+                    filas.next();
+                    retenidos = filas.getInt(1);
+                }
+            }
+            assertEquals(cuantos, retenidos);
+        }
     }
 
     /** Uno nuevo cada vez, como en cada ejecución del programa. */
