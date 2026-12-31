@@ -3,6 +3,7 @@ package sitio.reservas.web;
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import club.reservas.api.ReservasApi;
@@ -14,6 +15,7 @@ import org.htmlunit.Page;
 import org.htmlunit.WebClient;
 import org.htmlunit.WebResponse;
 import org.htmlunit.html.HtmlButton;
+import org.htmlunit.html.HtmlElement;
 import org.htmlunit.html.HtmlForm;
 import org.htmlunit.html.HtmlPage;
 import org.junit.jupiter.api.AfterEach;
@@ -70,18 +72,56 @@ class ReservasControllerIT {
 
         assertEquals(200, codigo(pagina));
         assertEquals("cancha-1, " + DIA, pagina.querySelector("h2").getTextContent());
-        assertEquals(4, pagina.querySelectorAll(".horas li").size());
+        assertEquals(4, pagina.querySelectorAll(".horas > li").size());
     }
 
     @Test
-    void unaHoraOcupadaNoSeOfreceNiDiceQuienReservo() throws IOException {
+    void unaHoraOcupadaNoSeOfreceYDiceQuienReservo() throws IOException {
         reservas.reservar("cancha-1", DIA, "10:00", "11:00", "Beto");
 
         HtmlPage pagina = abrir("/?recurso=cancha-1&fecha=" + DIA);
 
-        assertTrue(pagina.asNormalizedText().contains("Ocupado"));
-        assertEquals(1, pagina.querySelectorAll(".horas a").size());
-        assertFalse(contenido(pagina).contains("Beto"));
+        String hora = hora(pagina, "10:00").asNormalizedText();
+        assertTrue(hora.contains("Ocupado"), hora);
+        assertTrue(hora.contains("BETO-1 Beto"), hora);
+        assertEquals(
+                1, pagina.querySelectorAll(".horas a[aria-label^='Reservar']").size());
+        assertEquals(1, pagina.querySelectorAll(".reservas li").size());
+    }
+
+    @Test
+    void cadaCodigoLlevaASuReserva() throws IOException {
+        reservas.reservar("cancha-1", DIA, "10:00", "10:30", "Ana");
+        reservas.reservar("cancha-1", DIA, "10:30", "11:00", "Beto");
+        HtmlPage pagina = abrir("/?recurso=cancha-1&fecha=" + DIA);
+
+        for (String numero : List.of("ANA-1", "BETO-1")) {
+            HtmlPage reserva = pagina.getAnchorByText(numero).click();
+
+            assertEquals(200, codigo(reserva));
+            assertEquals(numero, reserva.querySelector(".numero").getTextContent());
+        }
+    }
+
+    @Test
+    void unaHoraPasadaMuestraSuReservaYNoSeOfrece() throws IOException {
+        reservas.reservar("cancha-1", DIA, "09:30", "10:00", "Ana");
+
+        HtmlElement hora = hora(abrir("/?recurso=cancha-1&fecha=" + DIA), "09:00");
+
+        assertEquals("Ya pasó", hora.querySelector(".estado").getTextContent());
+        assertEquals("ANA-1", hora.querySelector(".reservas a").getTextContent());
+        assertNull(hora.querySelector("a[aria-label^='Reservar']"));
+    }
+
+    @Test
+    void unNombreConHtmlSeVeEscritoEnLaLista() throws IOException {
+        reservas.reservar("cancha-1", DIA, "10:00", "11:00", "Eva <b>Paz</b>");
+
+        HtmlElement hora = hora(abrir("/?recurso=cancha-1&fecha=" + DIA), "10:00");
+
+        assertEquals("Eva <b>Paz</b>", hora.querySelector(".nombre").getTextContent());
+        assertNull(hora.querySelector("b"));
     }
 
     @ParameterizedTest
@@ -95,7 +135,7 @@ class ReservasControllerIT {
         assertAll(
                 () -> assertEquals(400, codigo(pagina)),
                 () -> assertEquals(motivo, error(pagina)),
-                () -> assertEquals(0, pagina.querySelectorAll(".horas li").size()));
+                () -> assertEquals(0, pagina.querySelectorAll(".horas > li").size()));
     }
 
     @Test
@@ -250,6 +290,14 @@ class ReservasControllerIT {
         // Sin las ayudas del navegador (required, type="date"): se prueba lo que decide el sitio.
         formulario.setAttribute("novalidate", "novalidate");
         return formulario.<HtmlButton>querySelector("button").click();
+    }
+
+    private static HtmlElement hora(HtmlPage pagina, String desde) {
+        return pagina.querySelectorAll(".horas > li").stream()
+                .map(HtmlElement.class::cast)
+                .filter(hora -> hora.asNormalizedText().startsWith(desde))
+                .findFirst()
+                .orElseThrow();
     }
 
     private static int codigo(HtmlPage pagina) {

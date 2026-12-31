@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import club.reservas.api.ReservasApi;
+import club.reservas.api.ReservasApi.Alta;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.After;
 import io.cucumber.java.en.Given;
@@ -15,8 +16,11 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Clock;
 import java.time.LocalDateTime;
+import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 import org.htmlunit.WebClient;
+import org.htmlunit.html.DomNode;
 import org.htmlunit.html.HtmlAnchor;
 import org.htmlunit.html.HtmlButton;
 import org.htmlunit.html.HtmlForm;
@@ -74,7 +78,15 @@ public class SitioSteps {
 
     @Given("que {string} está reservada el {string} de {string} a {string}")
     public void reservada(String recurso, String fecha, String desde, String hasta) {
-        numero = negocio.reservar(recurso, fecha, desde, hasta, "Beto").numero();
+        reservadaPor("Beto", recurso, fecha, desde, hasta);
+    }
+
+    @Given("que {string} reservó {string} el {string} de {string} a {string}")
+    public void reservadaPor(
+            String nombre, String recurso, String fecha, String desde, String hasta) {
+        Alta alta = negocio.reservar(recurso, fecha, desde, hasta, nombre);
+        assertTrue(alta.respuesta().aceptada(), alta.respuesta().texto());
+        numero = alta.numero();
     }
 
     @When("otra persona reserva {string} el {string} de {string} a {string}")
@@ -108,6 +120,11 @@ public class SitioSteps {
                         .click();
     }
 
+    @When("toco el código {string}")
+    public void tocarCodigo(String codigo) throws IOException {
+        pagina = pagina.getAnchorByText(codigo).click();
+    }
+
     @When("completo el nombre {string} y confirmo")
     public void confirmar(String nombre) throws IOException {
         formulario().getInputByName("nombre").setValue(nombre);
@@ -135,14 +152,37 @@ public class SitioSteps {
     @Then("las horas se ven así:")
     public void lasHoras(DataTable esperadas) {
         List<List<String>> horas =
-                pagina.querySelectorAll(".horas li").stream()
+                pagina.querySelectorAll(".horas > li").stream()
                         .map(
                                 hora ->
                                         List.of(
-                                                hora.querySelector(".hora").getTextContent(),
-                                                hora.querySelector(".estado").getTextContent()))
+                                                texto(hora, ".hora"),
+                                                texto(hora, ".estado")))
                         .toList();
         assertEquals(esperadas.asLists(), horas);
+    }
+
+    @Then("cada hora muestra sus reservas:")
+    public void lasReservas(DataTable esperadas) {
+        List<List<String>> horas =
+                pagina.querySelectorAll(".horas > li").stream()
+                        .map(
+                                hora ->
+                                        // Cucumber lee una celda vacía como null.
+                                        Arrays.asList(
+                                                texto(hora, ".hora"),
+                                                texto(hora, ".estado"),
+                                                reservas(hora)))
+                        .toList();
+        assertEquals(esperadas.rows(1).asLists(), horas);
+    }
+
+    private static String reservas(DomNode hora) {
+        String todas =
+                hora.querySelectorAll(".reservas li").stream()
+                        .map(una -> una.getTextContent().strip().replaceAll("\\s+", " "))
+                        .collect(Collectors.joining(", "));
+        return todas.isEmpty() ? null : todas;
     }
 
     @Then("veo la reserva {string} con su número")
@@ -156,13 +196,12 @@ public class SitioSteps {
     public void aLasSeVe(String hora, String fecha, String recurso, String estado)
             throws IOException {
         abrir("/?recurso=" + recurso + "&fecha=" + fecha);
-        String fila =
-                pagina.querySelectorAll(".horas li").stream()
-                        .map(una -> una.getTextContent().strip().replaceAll("\\s+", " "))
-                        .filter(una -> una.startsWith(hora))
+        DomNode fila =
+                pagina.querySelectorAll(".horas > li").stream()
+                        .filter(una -> texto(una, ".hora").startsWith(hora))
                         .findFirst()
                         .orElseThrow();
-        assertTrue(fila.endsWith(estado), fila);
+        assertEquals(estado, texto(fila, ".estado"));
     }
 
     @Then("veo el error {string}")
@@ -194,6 +233,10 @@ public class SitioSteps {
     }
 
     private String texto(String selector) {
-        return pagina.querySelector(selector).getTextContent();
+        return texto(pagina, selector);
+    }
+
+    private static String texto(DomNode donde, String selector) {
+        return donde.querySelector(selector).getTextContent();
     }
 }

@@ -100,8 +100,10 @@ Escribilos en `{modulo}/src/test/java`, en el módulo y paquete de A, con la pla
 
 ```bash
 .claude/kit test integration
-.claude/kit test all
+.claude/kit test unit
 ```
+
+No corras `kit test all` todavía si la US lleva BDD: incluye sus escenarios, que fallan hasta que la Fase 6 escriba los pasos. No los adelantes acá.
 
 Corré **dos veces seguidas**: el resultado debe ser idéntico. Un test que cambia entre corridas es inestable y se corrige antes de seguir. No se corre en paralelo cuando hay base de datos compartida. No hay umbral de cobertura en esta fase: la miden la Fase 4 y la Fase 7.
 
@@ -121,7 +123,7 @@ Falla si alguna arista propia no tiene fila en `## Integración`. Corregí la ta
 
 Mostrale al usuario, sin esperar respuesta:
 
-- la cantidad de tests de integración y de la suite;
+- la cantidad de tests de integración y de tests unitarios;
 - las aristas con `n/a` y su motivo;
 - la ruta de `docs/plans/{US_ID}-test-design.md`, donde está la tabla completa.
 
@@ -131,7 +133,7 @@ Mostrale al usuario, sin esperar respuesta:
 ## ✅ Checklist de Salida
 
 - [ ] `kit edges {US_ID} --check` pasó sin errores.
-- [ ] `kit test integration` y `kit test all` pasan, y dos corridas seguidas dan el mismo resultado.
+- [ ] `kit test integration` y `kit test unit` pasan, y dos corridas seguidas dan el mismo resultado.
 - [ ] Cada arista propia tiene un caso feliz y uno de falla (o `n/a` con motivo).
 - [ ] Ningún test de integración sustituye código propio por un doble.
 
