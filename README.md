@@ -2,20 +2,21 @@
 
 Framework para desarrollo asistido con Claude Code en proyectos Java: lleva una historia de usuario de punta a punta, con BDD, tests y control de calidad. Es la versión Java de [claude-dev-kit](https://github.com/vvalotto/claude-dev-kit).
 
-> **Estado:** v0.2, hito 4 de 6. Faltan dos perfiles y `/adapt-project`. Tres historias ya pasaron por las diez fases en [`examples/csv-tool`](examples/csv-tool/README.md), dos de ellas en sesiones reales de Claude Code. Una cuarta, en [`examples/reservas-hexagonal`](examples/reservas-hexagonal/README.md), prueba el perfil hexagonal; [`examples/contactos-spring`](examples/contactos-spring/README.md), el de API web, y [`examples/reservas-web`](examples/reservas-web/README.md), el de páginas web. Los dos últimos se usan desde el navegador.
+> **Estado:** v0.2, hito 4 de 6. Falta un perfil y `/adapt-project`. Tres historias ya pasaron por las diez fases en [`examples/csv-tool`](examples/csv-tool/README.md), dos de ellas en sesiones reales de Claude Code. Una cuarta, en [`examples/reservas-hexagonal`](examples/reservas-hexagonal/README.md), prueba el perfil hexagonal; [`examples/contactos-spring`](examples/contactos-spring/README.md), el de API web, y [`examples/reservas-web`](examples/reservas-web/README.md), el de páginas web. [`examples/suscripciones-clean`](examples/suscripciones-clean/README.md) prueba el de Clean Architecture. Los tres últimos se usan desde el navegador.
 
 ## Qué hay hoy
 
 | Carpeta | Contenido |
 | --- | --- |
 | `src/` | Programa `kit`: instala, mide el tiempo, corre los tests con Maven, verifica cada fase y genera el reporte final |
-| `skills/implement-us/` | Las diez fases y cuatro perfiles con su guía de diseño: `generic-java`, `hexagonal-ddd-bc`, `spring-rest` y `spring-webapp` |
+| `skills/implement-us/` | Las diez fases y cinco perfiles con su guía de diseño: `generic-java`, `hexagonal-ddd-bc`, `clean-architecture-bc`, `spring-rest` y `spring-webapp` |
 | `skills/track-*` | Pausar, reanudar y ver el tiempo de cada historia |
 | `skills/adapt-project/` | Copia del kit base, sin adaptar. No se instala. Ver [UPSTREAM.md](UPSTREAM.md) |
 | `templates/` | Plantillas de escenarios, tests, reglas de capas, plan, reporte y `pom.xml` |
 | `examples/csv-tool/` | Ejemplo de `generic-java`, con los artefactos que dejó cada fase |
 | `examples/reservas-hexagonal/` | Ejemplo de `hexagonal-ddd-bc`: varios módulos, con las capas controladas por un test |
 | `examples/contactos-spring/` | Ejemplo de `spring-rest`: una API con base de datos y una página para probarla |
+| `examples/suscripciones-clean/` | Ejemplo de `clean-architecture-bc`: una API con un módulo por capa |
 | `examples/reservas-web/` | Ejemplo de `spring-webapp`: páginas para reservar, con las reglas del ejemplo hexagonal |
 | `docs/hallazgos.md` | [Qué falló al usar el kit y qué se corrigió](docs/hallazgos.md) |
 | `CHANGELOG.md` | [Qué trae cada versión](CHANGELOG.md) |

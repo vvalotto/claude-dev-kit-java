@@ -1,0 +1,29 @@
+{
+  "us_id" : "US-001",
+  "fecha" : "2026-12-31",
+  "herramienta" : "codeguard",
+  "archivos" : [ "suscripciones/entities/src/main/java/servicio/suscripciones/entities/Plan.java", "suscripciones/entities/src/main/java/servicio/suscripciones/entities/DatoInvalido.java", "suscripciones/entities/src/main/java/servicio/suscripciones/entities/Email.java", "suscripciones/entities/src/main/java/servicio/suscripciones/entities/Suscripcion.java", "suscripciones/entities/src/main/java/servicio/suscripciones/entities/SuscripcionYaCancelada.java", "suscripciones/usecases/src/main/java/servicio/suscripciones/usecases/ports/Suscripciones.java", "suscripciones/usecases/src/main/java/servicio/suscripciones/usecases/ports/EmailConSuscripcion.java", "suscripciones/usecases/src/main/java/servicio/suscripciones/usecases/ports/Avisos.java", "suscripciones/usecases/src/main/java/servicio/suscripciones/usecases/ports/AvisoNoEnviado.java", "suscripciones/usecases/src/main/java/servicio/suscripciones/usecases/DarDeAltaUseCase.java", "suscripciones/usecases/src/main/java/servicio/suscripciones/usecases/CancelarUseCase.java", "suscripciones/usecases/src/main/java/servicio/suscripciones/usecases/SuscripcionInexistente.java", "suscripciones/usecases/src/main/java/servicio/suscripciones/usecases/VerSuscripcionUseCase.java", "suscripciones/frameworks/src/main/java/servicio/suscripciones/frameworks/persistence/SuscripcionModel.java", "suscripciones/frameworks/src/main/java/servicio/suscripciones/frameworks/persistence/SuscripcionJpaRepository.java", "suscripciones/frameworks/src/main/java/servicio/suscripciones/frameworks/persistence/SuscripcionesJpa.java", "suscripciones/adapters/src/main/java/servicio/suscripciones/adapters/gateways/AvisosEnArchivo.java", "suscripciones/adapters/src/main/java/servicio/suscripciones/adapters/controllers/SuscripcionController.java", "suscripciones/frameworks/src/main/java/servicio/suscripciones/frameworks/web/SuscripcionRouter.java", "suscripciones/frameworks/src/main/java/servicio/suscripciones/frameworks/web/AltaRequest.java", "suscripciones/frameworks/src/main/java/servicio/suscripciones/frameworks/web/SuscripcionErrors.java", "bootstrap/src/main/java/servicio/bootstrap/SuscripcionesConfig.java", "bootstrap/src/main/java/servicio/bootstrap/ServicioApplication.java" ],
+  "metricas" : {
+    "codeguard" : {
+      "errors" : 0,
+      "warnings" : 1,
+      "info" : 0
+    },
+    "cc_max" : 3,
+    "cc_promedio" : 1.09,
+    "coverage" : 98.88
+  },
+  "tests" : {
+    "unitarios" : 47,
+    "integracion" : 20
+  },
+  "umbrales" : {
+    "cc_max" : 10,
+    "coverage_min" : 90.0
+  },
+  "hallazgos" : { },
+  "advertencias" : [ "general_rules suscripciones/frameworks/src/main/java/servicio/suscripciones/frameworks/persistence/SuscripcionesJpa.java:28 — La excepción nueva no incluye la original como causa." ],
+  "excepciones" : [ ],
+  "estado" : "APROBADO",
+  "observaciones" : ""
+}

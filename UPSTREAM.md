@@ -24,6 +24,7 @@ El método viene de [claude-dev-kit](https://github.com/vvalotto/claude-dev-kit)
 | Perfil y guía `hexagonal-ddd-bc` | Reescritos para Java ([0008](docs/decisiones/0008-perfil-hexagonal.md)) | Hecho |
 | Perfil y guía `flask-rest`, y `examples/code/flask-contacts-api` | Reemplazados por `spring-rest` y `examples/contactos-spring` ([0009](docs/decisiones/0009-perfil-spring-rest.md)) | Hecho |
 | Perfil y guía `flask-webapp`, y `examples/code/flask-blog-app` | Reemplazados por `spring-webapp` y `examples/reservas-web` ([0010](docs/decisiones/0010-perfil-spring-webapp.md)) | Hecho |
+| Perfil y guía `clean-architecture-bc`, y `examples/code/suscripciones-clean-arch` | Reescritos para Java, con `examples/suscripciones-clean` ([0011](docs/decisiones/0011-perfil-clean-architecture.md)) | Hecho |
 | Otros perfiles, sus guías y ejemplos | No se copian; se escriben para Java | Hito 5 |
 
 ## Qué cambia en `kit track`
