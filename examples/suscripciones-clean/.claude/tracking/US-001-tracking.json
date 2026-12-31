@@ -1,0 +1,214 @@
+{
+  "metadata" : {
+    "us_id" : "US-001",
+    "us_title" : "Alta y baja de suscripciones",
+    "us_points" : 5,
+    "producto" : "suscripciones",
+    "tracking_version" : "1.0"
+  },
+  "timeline" : {
+    "started_at" : "2026-12-31T14:10:41.704897Z",
+    "completed_at" : "2026-12-31T14:21:08.974534Z",
+    "total_elapsed_seconds" : 627,
+    "effective_seconds" : 627,
+    "paused_seconds" : 0
+  },
+  "phases" : [ {
+    "phase_number" : 0,
+    "phase_name" : "Validación de Contexto",
+    "started_at" : "2026-12-31T14:10:42.427882Z",
+    "completed_at" : "2026-12-31T14:10:43.469914Z",
+    "elapsed_seconds" : 1,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 1,
+    "phase_name" : "Generación de Escenarios BDD",
+    "started_at" : "2026-12-31T14:10:44.140722Z",
+    "completed_at" : "2026-12-31T14:10:45.101539Z",
+    "elapsed_seconds" : 0,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 2,
+    "phase_name" : "Generación del Plan de Implementación",
+    "started_at" : "2026-12-31T14:10:45.769029Z",
+    "completed_at" : "2026-12-31T14:10:46.841576Z",
+    "elapsed_seconds" : 1,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 3,
+    "phase_name" : "Implementación Guiada por Tareas",
+    "started_at" : "2026-12-31T14:10:47.573659Z",
+    "completed_at" : "2026-12-31T14:14:06.471602Z",
+    "elapsed_seconds" : 198,
+    "status" : "completed",
+    "tasks" : [ {
+      "task_id" : "T1",
+      "task_name" : "Plan",
+      "task_type" : "value_object",
+      "started_at" : "2026-12-31T14:11:54.884798Z",
+      "completed_at" : "2026-12-31T14:12:00.24721Z",
+      "elapsed_seconds" : 5,
+      "file_created" : "suscripciones/entities/src/main/java/servicio/suscripciones/entities/Plan.java",
+      "status" : "completed",
+      "actual_minutes" : 0.08
+    }, {
+      "task_id" : "T2",
+      "task_name" : "Email",
+      "task_type" : "value_object",
+      "started_at" : "2026-12-31T14:12:00.858665Z",
+      "completed_at" : "2026-12-31T14:12:05.906506Z",
+      "elapsed_seconds" : 5,
+      "file_created" : "suscripciones/entities/src/main/java/servicio/suscripciones/entities/Email.java",
+      "status" : "completed",
+      "actual_minutes" : 0.08
+    }, {
+      "task_id" : "T3",
+      "task_name" : "Suscripcion",
+      "task_type" : "entity",
+      "started_at" : "2026-12-31T14:12:06.518092Z",
+      "completed_at" : "2026-12-31T14:12:11.325311Z",
+      "elapsed_seconds" : 4,
+      "file_created" : "suscripciones/entities/src/main/java/servicio/suscripciones/entities/Suscripcion.java",
+      "status" : "completed",
+      "actual_minutes" : 0.07
+    }, {
+      "task_id" : "T4",
+      "task_name" : "Suscripciones",
+      "task_type" : "port",
+      "started_at" : "2026-12-31T14:12:11.934562Z",
+      "completed_at" : "2026-12-31T14:12:12.549073Z",
+      "elapsed_seconds" : 0,
+      "file_created" : "suscripciones/usecases/src/main/java/servicio/suscripciones/usecases/ports/Suscripciones.java",
+      "status" : "completed",
+      "actual_minutes" : 0.0
+    }, {
+      "task_id" : "T5",
+      "task_name" : "Avisos",
+      "task_type" : "port",
+      "started_at" : "2026-12-31T14:12:13.205585Z",
+      "completed_at" : "2026-12-31T14:12:13.870739Z",
+      "elapsed_seconds" : 0,
+      "file_created" : "suscripciones/usecases/src/main/java/servicio/suscripciones/usecases/ports/Avisos.java",
+      "status" : "completed",
+      "actual_minutes" : 0.0
+    }, {
+      "task_id" : "T6",
+      "task_name" : "DarDeAltaUseCase",
+      "task_type" : "use_case",
+      "started_at" : "2026-12-31T14:12:14.490874Z",
+      "completed_at" : "2026-12-31T14:12:19.749984Z",
+      "elapsed_seconds" : 5,
+      "file_created" : "suscripciones/usecases/src/main/java/servicio/suscripciones/usecases/DarDeAltaUseCase.java",
+      "status" : "completed",
+      "actual_minutes" : 0.08
+    }, {
+      "task_id" : "T7",
+      "task_name" : "CancelarUseCase",
+      "task_type" : "use_case",
+      "started_at" : "2026-12-31T14:12:20.388892Z",
+      "completed_at" : "2026-12-31T14:12:25.598447Z",
+      "elapsed_seconds" : 5,
+      "file_created" : "suscripciones/usecases/src/main/java/servicio/suscripciones/usecases/CancelarUseCase.java",
+      "status" : "completed",
+      "actual_minutes" : 0.08
+    }, {
+      "task_id" : "T8",
+      "task_name" : "VerSuscripcionUseCase",
+      "task_type" : "use_case",
+      "started_at" : "2026-12-31T14:12:26.297809Z",
+      "completed_at" : "2026-12-31T14:12:31.616501Z",
+      "elapsed_seconds" : 5,
+      "file_created" : "suscripciones/usecases/src/main/java/servicio/suscripciones/usecases/VerSuscripcionUseCase.java",
+      "status" : "completed",
+      "actual_minutes" : 0.08
+    }, {
+      "task_id" : "T10",
+      "task_name" : "SuscripcionController",
+      "task_type" : "controller",
+      "started_at" : "2026-12-31T14:12:32.227825Z",
+      "completed_at" : "2026-12-31T14:13:47.408355Z",
+      "elapsed_seconds" : 75,
+      "file_created" : "suscripciones/adapters/src/main/java/servicio/suscripciones/adapters/controllers/SuscripcionController.java",
+      "status" : "completed",
+      "actual_minutes" : 1.25
+    } ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 4,
+    "phase_name" : "Tests Unitarios",
+    "started_at" : "2026-12-31T14:14:07.142253Z",
+    "completed_at" : "2026-12-31T14:14:20.096289Z",
+    "elapsed_seconds" : 12,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 5,
+    "phase_name" : "Tests de Integración",
+    "started_at" : "2026-12-31T14:14:20.827322Z",
+    "completed_at" : "2026-12-31T14:17:42.136207Z",
+    "elapsed_seconds" : 201,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 6,
+    "phase_name" : "Validación BDD",
+    "started_at" : "2026-12-31T14:17:42.894692Z",
+    "completed_at" : "2026-12-31T14:18:47.7484Z",
+    "elapsed_seconds" : 64,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 7,
+    "phase_name" : "Quality Gates",
+    "started_at" : "2026-12-31T14:18:48.473514Z",
+    "completed_at" : "2026-12-31T14:19:48.890216Z",
+    "elapsed_seconds" : 60,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 8,
+    "phase_name" : "Documentación",
+    "started_at" : "2026-12-31T14:19:49.692292Z",
+    "completed_at" : "2026-12-31T14:20:31.138113Z",
+    "elapsed_seconds" : 41,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 9,
+    "phase_name" : "Reporte Final",
+    "started_at" : "2026-12-31T14:20:31.833546Z",
+    "completed_at" : "2026-12-31T14:21:08.316817Z",
+    "elapsed_seconds" : 36,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  } ],
+  "pauses" : [ ],
+  "summary" : {
+    "total_tasks" : 9,
+    "completed_tasks" : 9,
+    "total_phases" : 10,
+    "actual_total_minutes" : 1.73
+  }
+}

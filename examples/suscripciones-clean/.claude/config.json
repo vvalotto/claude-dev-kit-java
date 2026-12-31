@@ -1,0 +1,8 @@
+{
+  "version" : "0.2.0",
+  "profile" : "clean-architecture-bc",
+  "profile_name" : "Clean Architecture por contexto",
+  "architecture_pattern" : "clean-architecture",
+  "installed_at" : "2026-12-31T14:21:28.776585981Z",
+  "module_layout" : "por-bc-y-capa"
+}

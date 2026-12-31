@@ -1,0 +1,240 @@
+{
+  "profile_metadata": {
+    "name": "clean-architecture-bc",
+    "display_name": "Clean Architecture por contexto",
+    "description": "Clean Architecture organizada por bounded context: entities, usecases, adapters y frameworks, en un proyecto Maven de varios módulos. No exige framework.",
+    "target_stack": "Java 21 o posterior, Maven, ArchUnit"
+  },
+  "variables": {
+    "architecture_pattern": {
+      "default": "clean-architecture"
+    },
+    "bc": {
+      "description": "Nombre del bounded context, en minúsculas y sin guiones.",
+      "source": "Sale de la historia o del documento de arquitectura. Si no figura, la Fase 2 lo pregunta antes de armar el plan."
+    }
+  },
+  "module_layouts": {
+    "suggested": "por-bc-y-capa",
+    "options": {
+      "por-bc-y-capa": {
+        "display_name": "Un módulo por contexto y capa",
+        "description": "Las capas son módulos, cuatro por contexto. El compilador impide que una capa interna use a una externa; el resto lo controla ArchUnit.",
+        "modules": {
+          "entities": "{bc}/entities",
+          "usecases": "{bc}/usecases",
+          "adapters": "{bc}/adapters",
+          "frameworks": "{bc}/frameworks",
+          "shared": "shared",
+          "bootstrap": "bootstrap"
+        },
+        "module_dependencies": {
+          "{bc}/entities": [
+            "shared"
+          ],
+          "{bc}/usecases": [
+            "{bc}/entities"
+          ],
+          "{bc}/adapters": [
+            "{bc}/usecases"
+          ],
+          "{bc}/frameworks": [
+            "{bc}/usecases",
+            "{bc}/adapters"
+          ],
+          "bootstrap": [
+            "shared",
+            "{bc}/adapters",
+            "{bc}/frameworks"
+          ]
+        }
+      },
+      "por-bc": {
+        "display_name": "Un módulo por contexto",
+        "description": "Las capas son paquetes. Las controla ArchUnit.",
+        "modules": {
+          "entities": "{bc}",
+          "usecases": "{bc}",
+          "adapters": "{bc}",
+          "frameworks": "{bc}",
+          "shared": "shared",
+          "bootstrap": "bootstrap"
+        },
+        "module_dependencies": {
+          "{bc}": [
+            "shared"
+          ],
+          "bootstrap": [
+            "shared",
+            "{bc}"
+          ]
+        }
+      }
+    }
+  },
+  "component_structure": {
+    "value_object": {
+      "description": "record inmutable que se valida al construirse y compara por valor.",
+      "layer": "entities",
+      "base_path": "{modulo}/src/main/java/{paquete}/{bc}/entities/",
+      "files": [
+        "{Nombre}.java"
+      ],
+      "test_files": {
+        "unit": "{modulo}/src/test/java/{paquete}/{bc}/entities/{Nombre}Test.java"
+      }
+    },
+    "entity": {
+      "description": "Reglas de negocio que valen aunque no hubiera programa. Cuida sus invariantes y define sus excepciones.",
+      "layer": "entities",
+      "base_path": "{modulo}/src/main/java/{paquete}/{bc}/entities/",
+      "files": [
+        "{Nombre}.java"
+      ],
+      "test_files": {
+        "unit": "{modulo}/src/test/java/{paquete}/{bc}/entities/{Nombre}Test.java"
+      }
+    },
+    "port": {
+      "description": "Interfaz con lo que un caso de uso necesita de afuera: guardar, avisar, consultar otro contexto. Declara sus excepciones.",
+      "layer": "usecases",
+      "base_path": "{modulo}/src/main/java/{paquete}/{bc}/usecases/ports/",
+      "files": [
+        "{Nombre}.java"
+      ]
+    },
+    "use_case": {
+      "description": "Una operación de la aplicación. Recibe Input, usa las entities y los puertos, y devuelve Output: dos record definidos adentro de la clase.",
+      "layer": "usecases",
+      "base_path": "{modulo}/src/main/java/{paquete}/{bc}/usecases/",
+      "files": [
+        "{Nombre}UseCase.java"
+      ],
+      "test_files": {
+        "unit": "{modulo}/src/test/java/{paquete}/{bc}/usecases/{Nombre}UseCaseTest.java"
+      }
+    },
+    "gateway": {
+      "description": "Implementa el puerto hacia un servicio externo u otro contexto. Sin frameworks.",
+      "layer": "adapters",
+      "base_path": "{modulo}/src/main/java/{paquete}/{bc}/adapters/gateways/",
+      "files": [
+        "{Nombre}.java"
+      ],
+      "test_files": {
+        "integration": "{modulo}/src/test/java/{paquete}/{bc}/adapters/gateways/{Nombre}IT.java"
+      }
+    },
+    "controller": {
+      "description": "Traduce lo que llega de afuera al Input del caso de uso, y el Output a la respuesta. No conoce HTTP.",
+      "layer": "adapters",
+      "base_path": "{modulo}/src/main/java/{paquete}/{bc}/adapters/controllers/",
+      "files": [
+        "{Nombre}Controller.java"
+      ],
+      "test_files": {
+        "unit": "{modulo}/src/test/java/{paquete}/{bc}/adapters/controllers/{Nombre}ControllerTest.java"
+      }
+    },
+    "orm_model": {
+      "description": "La fila de una tabla. Solo si se guarda con JPA. No sale de este paquete.",
+      "layer": "frameworks",
+      "base_path": "{modulo}/src/main/java/{paquete}/{bc}/frameworks/persistence/",
+      "files": [
+        "{Nombre}Model.java"
+      ]
+    },
+    "repository": {
+      "description": "Implementa el puerto de persistencia y traduce entre la entity y la tabla o el archivo.",
+      "layer": "frameworks",
+      "base_path": "{modulo}/src/main/java/{paquete}/{bc}/frameworks/persistence/",
+      "files": [
+        "{Nombre}{Tecnologia}.java"
+      ],
+      "test_files": {
+        "integration": "{modulo}/src/test/java/{paquete}/{bc}/frameworks/persistence/{Nombre}{Tecnologia}IT.java"
+      }
+    },
+    "router": {
+      "description": "Las rutas HTTP: delega en el controller y traduce las excepciones a códigos de estado.",
+      "layer": "frameworks",
+      "base_path": "{modulo}/src/main/java/{paquete}/{bc}/frameworks/web/",
+      "files": [
+        "{Nombre}Router.java"
+      ],
+      "test_files": {
+        "integration": "{modulo}/src/test/java/{paquete}/{bc}/frameworks/web/{Nombre}RouterIT.java"
+      }
+    },
+    "shared": {
+      "description": "Tipos que comparten todos los contextos. Se agrega algo solo si dos contextos ya lo necesitan.",
+      "layer": "shared",
+      "base_path": "{modulo}/src/main/java/{paquete}/shared/entities/",
+      "files": [
+        "{Nombre}.java"
+      ],
+      "test_files": {
+        "unit": "{modulo}/src/test/java/{paquete}/shared/entities/{Nombre}Test.java"
+      }
+    },
+    "bootstrap": {
+      "description": "Clase con main y configuración. Es el único lugar que elige qué repositorio y qué gateway recibe cada caso de uso. Se modifica para sumar lo de la historia.",
+      "layer": "bootstrap",
+      "base_path": "{modulo}/src/main/java/{paquete}/bootstrap/",
+      "files": [
+        "{Nombre}.java"
+      ],
+      "test_files": {
+        "integration": "{modulo}/src/test/java/{paquete}/bootstrap/{Nombre}IT.java"
+      }
+    }
+  },
+  "implementation_order": [
+    "value_object",
+    "entity",
+    "port",
+    "use_case",
+    "orm_model",
+    "repository",
+    "gateway",
+    "controller",
+    "router",
+    "bootstrap"
+  ],
+  "test_framework_config": {
+    "runner": "junit-jupiter",
+    "architecture_test": "ArquitecturaTest",
+    "naming": {
+      "unit": "*Test",
+      "integration": "*IT",
+      "bdd": "*BddTest"
+    },
+    "trivial_pieces": [
+      "port",
+      "orm_model",
+      "record sin validaciones",
+      "enum sin métodos propios",
+      "getter",
+      "constructor que solo asigna"
+    ]
+  },
+  "bdd_config": {
+    "entry_point": "El punto de entrada del sistema: las rutas HTTP si hay router, o el controller si no. Con los adaptadores conectados como en bootstrap. Los escenarios van en el módulo bootstrap.",
+    "step_patterns": []
+  },
+  "quality_gates": {
+    "cyclomatic_complexity": {
+      "max_per_function": 10
+    },
+    "coverage": {
+      "min_percent": 90
+    }
+  },
+  "integration_checklist": [
+    "bootstrap crea el caso de uso con su repositorio y su gateway, y el controller",
+    "El pom.xml de cada módulo declara los módulos que usa",
+    "Un contexto nuevo figura en <modules> del pom.xml de la raíz y en las dependencias de bootstrap",
+    "Las bibliotecas nuevas están en el pom.xml del módulo que las usa; en los de entities y usecases, ninguna"
+  ],
+  "design_guide": "guides/clean-architecture-bc.md"
+}

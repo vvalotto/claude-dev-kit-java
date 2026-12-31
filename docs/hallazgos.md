@@ -166,3 +166,18 @@ Historia: [ver en la lista quién reservó y con qué código](../examples/reser
 
 - **Las aprobaciones fueron las previstas:** escenarios, plan y documentación. La Fase 6 pidió una más porque un nombre largo en un teléfono se comprueba a mano.
 - **Mirar la página encontró algo que los escenarios no decían:** un primer nombre muy largo da un código igual de largo. Quedó como deuda del módulo de reservas.
+
+## Corrida 10: `suscripciones-clean`, US-001
+
+Historia: [alta y baja de suscripciones](../examples/suscripciones-clean/docs/user-stories/US-001.md). Siete criterios, doce tareas, fases 0 a 9. Terminó aprobada, con 98,88 % de cobertura. La hizo Claude, igual que la corrida 4. Es la primera con un módulo por contexto y capa.
+
+### Problemas encontrados
+
+| # | Fase | Qué pasó | Qué se cambió |
+| --- | --- | --- | --- |
+| 32 | 5 | Con Spring Boot en un proyecto de varios módulos, los tests de integración de `bootstrap` no encontraban sus propias clases: el archivo ejecutable las guarda en otra carpeta | La guía del perfil indica la configuración que falta |
+
+### Lo que funcionó
+
+- **El compilador cuida las capas:** usar un puerto desde `entities` no compila. Lo que el compilador no ve, como un adaptador que usa una entity, lo rechaza `ArquitecturaTest`.
+- **`kit edges`, `coverage` y `quality` funcionaron con módulos anidados,** como `suscripciones/usecases`, sin cambios.

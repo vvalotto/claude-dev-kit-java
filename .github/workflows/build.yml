@@ -148,3 +148,27 @@ jobs:
           diff <(sed -n '/^package/,$p' templates/architecture/SpringWebappTest.java.tpl \
               | sed 's/{paquete}/sitio/; s/{negocio}/club.reservas/') \
             examples/reservas-web/src/test/java/sitio/ArquitecturaTest.java
+      - name: Instalar el kit en el ejemplo de Clean Architecture
+        working-directory: examples/suscripciones-clean
+        run: java -jar ../../target/kit.jar install --profile clean-architecture-bc --modules por-bc-y-capa
+      - name: Compilar y probar el ejemplo de Clean Architecture
+        working-directory: examples/suscripciones-clean
+        run: ./mvnw --batch-mode --no-transfer-progress verify
+      - name: Verificar los artefactos del ejemplo de Clean Architecture
+        working-directory: examples/suscripciones-clean
+        run: |
+          .claude/kit tools --bdd
+          .claude/kit profile clean-architecture-bc
+          .claude/kit context US-001
+          .claude/kit feature US-001 --criteria 7
+          .claude/kit plan US-001 --criteria 7 --complete
+          .claude/kit bdd-results US-001 --criteria 7
+          .claude/kit docs US-001
+          .claude/kit quality US-001 --check
+          .claude/kit report US-001 --check
+          .claude/kit edges US-001 --check
+      - name: Comprobar que la plantilla de reglas es la que usa el ejemplo de Clean Architecture
+        run: |
+          diff <(sed -n '/^package/,$p' templates/architecture/CleanArchitectureTest.java.tpl \
+              | sed 's/{paquete}/servicio/') \
+            examples/suscripciones-clean/bootstrap/src/test/java/servicio/bootstrap/ArquitecturaTest.java
