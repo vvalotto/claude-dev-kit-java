@@ -111,11 +111,11 @@ public final class AgendasEnArchivo implements Agendas {
         }
     }
 
-    /** Escribe en un archivo aparte y lo renombra: un corte a la mitad no daña el anterior. */
+    /** Reemplaza el archivo de una sola vez: quien lee ve el anterior o el nuevo entero. */
     private void escribir(List<String> lineas) throws IOException {
         Path nuevo = alLado(".nuevo");
         Files.write(nuevo, lineas);
-        Files.move(nuevo, archivo, StandardCopyOption.REPLACE_EXISTING);
+        Files.move(nuevo, archivo, StandardCopyOption.ATOMIC_MOVE);
     }
 
     private Path alLado(String sufijo) {

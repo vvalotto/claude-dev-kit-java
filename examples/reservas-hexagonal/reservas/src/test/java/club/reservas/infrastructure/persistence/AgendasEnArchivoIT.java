@@ -139,6 +139,25 @@ class AgendasEnArchivoIT {
         assertEquals(List.of(deAna), repositorio().de("cancha-1", LUNES).reservas());
     }
 
+    @Test
+    void leerMientrasOtroGuardaMuestraLoYaGuardado() throws Exception {
+        List<Reserva> guardadas = List.of(reserva("r-1", 10, "Ana"));
+        repositorio().guardar(new Agenda("cancha-1", LUNES, guardadas));
+
+        Thread otro = Thread.startVirtualThread(this::guardarMuchasVeces);
+
+        while (otro.isAlive()) {
+            assertEquals(guardadas, repositorio().de("cancha-1", LUNES).reservas());
+        }
+        otro.join();
+    }
+
+    private void guardarMuchasVeces() {
+        for (int vez = 0; vez < 300; vez++) {
+            repositorio().guardar(new Agenda("cancha-2", LUNES, List.of()));
+        }
+    }
+
     /** Uno nuevo cada vez, como en cada ejecución del programa. */
     private AgendasEnArchivo repositorio() {
         return new AgendasEnArchivo(archivo);
