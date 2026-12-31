@@ -3,6 +3,7 @@ package club.bootstrap;
 import club.reservas.api.ReservasApi;
 import club.reservas.api.ReservasApi.Respuesta;
 import club.reservas.application.command.CrearReservaHandler;
+import club.reservas.application.query.VerAgendaHandler;
 import club.reservas.application.query.VerReservaHandler;
 import club.reservas.domain.agenda.Agendas;
 import club.reservas.infrastructure.persistence.AgendasEnArchivo;
@@ -22,6 +23,7 @@ public final class Club {
             Uso:
               reservar recurso fecha desde hasta nombre
               ver número
+              agenda recurso fecha
 
             Ejemplo: reservar cancha-1 2027-03-15 10:00 11:00 Ana""";
 
@@ -40,7 +42,8 @@ public final class Club {
                 new ReservasApi(
                         new CrearReservaHandler(
                                 agendas, () -> UUID.randomUUID().toString(), reloj),
-                        new VerReservaHandler(agendas));
+                        new VerReservaHandler(agendas),
+                        new VerAgendaHandler(agendas));
     }
 
     /**
@@ -86,10 +89,13 @@ public final class Club {
 
     private Respuesta responder(String... args) {
         if (args.length == 6 && "reservar".equals(args[0])) {
-            return reservas.reservar(args[1], args[2], args[3], args[4], args[5]);
+            return reservas.reservar(args[1], args[2], args[3], args[4], args[5]).respuesta();
         }
         if (args.length == 2 && "ver".equals(args[0])) {
             return reservas.ver(args[1]);
+        }
+        if (args.length == 3 && "agenda".equals(args[0])) {
+            return reservas.agenda(args[1], args[2]).respuesta();
         }
         return new Respuesta(false, AYUDA);
     }

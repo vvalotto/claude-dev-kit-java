@@ -4,25 +4,31 @@ import club.reservas.domain.agenda.Agenda;
 import club.reservas.domain.agenda.Agendas;
 import club.reservas.domain.agenda.Horario;
 import club.reservas.domain.agenda.Reserva;
+import club.reservas.domain.agenda.ReservaRechazada;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.net.URLDecoder;
 import java.net.URLEncoder;
+import java.nio.channels.FileChannel;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.nio.file.StandardOpenOption;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.stream.Stream;
+import java.util.Set;
 
 /** Guarda las agendas en un archivo de texto, con una línea por reserva. */
 public final class AgendasEnArchivo implements Agendas {
 
     private static final String SEPARADOR = "\t";
     private static final int CAMPOS = 6;
+    private static final Set<StandardOpenOption> ABRIR =
+            Set.of(StandardOpenOption.CREATE, StandardOpenOption.WRITE);
 
     private final Path archivo;
 
@@ -54,14 +60,44 @@ public final class AgendasEnArchivo implements Agendas {
                 .map(linea -> de(linea.recurso(), linea.fecha()));
     }
 
+    /** Guarda de a uno por vez, también si el otro es otro programa: el candado es un archivo. */
     @Override
     public void guardar(Agenda agenda) {
-        Stream<Linea> otras =
-                leer().stream().filter(linea -> !linea.esDe(agenda.recurso(), agenda.fecha()));
-        Stream<Linea> propias =
-                agenda.reservas().stream()
-                        .map(reserva -> new Linea(agenda.recurso(), agenda.fecha(), reserva));
-        escribir(Stream.concat(otras, propias).map(Linea::texto).toList());
+        synchronized (AgendasEnArchivo.class) {
+            try {
+                Files.createDirectories(archivo.getParent());
+                try (FileChannel candado = FileChannel.open(alLado(".candado"), ABRIR)) {
+                    // Se libera al cerrar el archivo.
+                    candado.lock();
+                    agregar(agenda);
+                }
+            } catch (IOException error) {
+                throw new UncheckedIOException("No se pudo escribir " + archivo, error);
+            }
+        }
+    }
+
+    /** Vuelve a leer: otro pudo guardar después de que se cargó la agenda. */
+    private void agregar(Agenda agenda) throws IOException {
+        List<Linea> lineas = new ArrayList<>(leer());
+        List<Reserva> guardadas = de(agenda.recurso(), agenda.fecha()).reservas();
+        for (Reserva reserva : agenda.reservas()) {
+            if (!guardadas.contains(reserva)) {
+                comprobar(agenda, guardadas, reserva);
+                lineas.add(new Linea(agenda.recurso(), agenda.fecha(), reserva));
+            }
+        }
+        escribir(lineas.stream().map(Linea::texto).toList());
+    }
+
+    private static void comprobar(Agenda agenda, List<Reserva> guardadas, Reserva nueva) {
+        for (Reserva guardada : guardadas) {
+            if (guardada.horario().seSuperponeCon(nueva.horario())) {
+                throw new ReservaRechazada(
+                        "%s ya está reservado el %s de %s"
+                                .formatted(agenda.recurso(), agenda.fecha(), guardada.horario()));
+            }
+        }
     }
 
     private List<Linea> leer() {
@@ -76,15 +112,14 @@ public final class AgendasEnArchivo implements Agendas {
     }
 
     /** Escribe en un archivo aparte y lo renombra: un corte a la mitad no daña el anterior. */
-    private void escribir(List<String> lineas) {
-        Path nuevo = archivo.resolveSibling(archivo.getFileName() + ".nuevo");
-        try {
-            Files.createDirectories(archivo.getParent());
-            Files.write(nuevo, lineas);
-            Files.move(nuevo, archivo, StandardCopyOption.REPLACE_EXISTING);
-        } catch (IOException error) {
-            throw new UncheckedIOException("No se pudo escribir " + archivo, error);
-        }
+    private void escribir(List<String> lineas) throws IOException {
+        Path nuevo = alLado(".nuevo");
+        Files.write(nuevo, lineas);
+        Files.move(nuevo, archivo, StandardCopyOption.REPLACE_EXISTING);
+    }
+
+    private Path alLado(String sufijo) {
+        return archivo.resolveSibling(archivo.getFileName() + sufijo);
     }
 
     private Linea interpretar(String texto) {

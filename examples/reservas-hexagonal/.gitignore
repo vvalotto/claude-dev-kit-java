@@ -1,7 +1,7 @@
 target/
 
 # Donde el programa guarda las reservas.
-reservas.txt
+reservas.txt*
 
 # Lo instala `kit install`: acá no se sube, para no repetir el kit dentro de su propio repositorio.
 .claude/kit

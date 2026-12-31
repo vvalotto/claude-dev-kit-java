@@ -1,0 +1,29 @@
+{
+  "us_id" : "US-003",
+  "fecha" : "2026-12-31",
+  "herramienta" : "codeguard",
+  "archivos" : [ "reservas/src/main/java/club/reservas/application/query/VerAgenda.java", "reservas/src/main/java/club/reservas/application/query/VerAgendaView.java", "reservas/src/main/java/club/reservas/application/query/VerAgendaHandler.java", "reservas/src/main/java/club/reservas/infrastructure/persistence/AgendasEnArchivo.java", "reservas/src/main/java/club/reservas/api/ReservasApi.java", "bootstrap/src/main/java/club/bootstrap/Club.java" ],
+  "metricas" : {
+    "codeguard" : {
+      "errors" : 0,
+      "warnings" : 0,
+      "info" : 0
+    },
+    "cc_max" : 7,
+    "cc_promedio" : 1.42,
+    "coverage" : 97.98
+  },
+  "tests" : {
+    "unitarios" : 52,
+    "integracion" : 44
+  },
+  "umbrales" : {
+    "cc_max" : 10,
+    "coverage_min" : 90.0
+  },
+  "hallazgos" : { },
+  "advertencias" : [ ],
+  "excepciones" : [ ],
+  "estado" : "APROBADO",
+  "observaciones" : ""
+}

@@ -44,6 +44,14 @@ class ClubIT {
     }
 
     @Test
+    void muestraLaAgendaDeUnDia() {
+        reservar("10:00", "11:00");
+
+        assertEquals(0, atender("agenda", "cancha-1", "2027-03-15"));
+        assertEquals("cancha-1, 2027-03-15, ocupado: 10:00 a 11:00\n", texto(salida));
+    }
+
+    @Test
     void unRechazoVaALosErroresConCodigo1() {
         assertEquals(1, atender("ver", "r-9"));
         assertEquals("", texto(salida));

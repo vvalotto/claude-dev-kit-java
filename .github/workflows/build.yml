@@ -74,7 +74,7 @@ jobs:
         working-directory: examples/reservas-hexagonal
         run: |
           .claude/kit tools --bdd
-          for historia in US-001:6 US-002:3; do
+          for historia in US-001:6 US-002:3 US-003:4; do
             us=${historia%:*}
             criterios=${historia#*:}
             .claude/kit context "$us"
@@ -85,7 +85,7 @@ jobs:
             .claude/kit quality "$us" --check
             .claude/kit report "$us" --check
           done
-          .claude/kit edges US-002 --check
+          .claude/kit edges US-003 --check
       - name: Comprobar que violar una regla de capas rompe la compilación
         working-directory: examples/reservas-hexagonal
         run: |
