@@ -1,7 +1,7 @@
 # 0013. El kit se instala en cada proyecto, no como plugin de Claude Code
 
 - **Fecha:** 2026-12-31
-- **Estado:** Propuesta
+- **Estado:** Aceptada
 
 ## Contexto
 

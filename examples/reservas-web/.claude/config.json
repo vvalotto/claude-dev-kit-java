@@ -1,7 +1,7 @@
 {
-  "version" : "0.3.1",
+  "version" : "1.0.0",
   "profile" : "spring-webapp",
   "profile_name" : "Páginas web con Spring",
   "architecture_pattern" : "layered",
-  "installed_at" : "2026-12-31T17:11:01.866423516Z"
+  "installed_at" : "2026-12-31T17:14:54.603578326Z"
 }
