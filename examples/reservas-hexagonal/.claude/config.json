@@ -1,5 +1,5 @@
 {
-  "version" : "0.2.0",
+  "version" : "0.3.0",
   "profile" : "hexagonal-ddd-bc",
   "profile_name" : "Hexagonal con DDD",
   "architecture_pattern" : "hexagonal",

@@ -13,6 +13,6 @@
 | [0009](0009-perfil-spring-rest.md) | El perfil de API web usa Spring y separa el dominio | Aceptada |
 | [0010](0010-perfil-spring-webapp.md) | Las páginas las arma el servidor y las reglas quedan afuera | Aceptada |
 | [0011](0011-perfil-clean-architecture.md) | Cómo se traduce el perfil de Clean Architecture a Java | Aceptada |
-| [0012](0012-perfil-javafx-mvc.md) | En una aplicación de escritorio, solo la vista conoce JavaFX | Propuesta |
+| [0012](0012-perfil-javafx-mvc.md) | En una aplicación de escritorio, solo la vista conoce JavaFX | Aceptada |
 
 Cada decisión nueva se agrega en un archivo numerado con cuatro partes: fecha y estado, contexto, decisión y consecuencias.

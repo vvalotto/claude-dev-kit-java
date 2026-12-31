@@ -1,7 +1,7 @@
 # 0012. En una aplicación de escritorio, solo la vista conoce JavaFX
 
 - **Fecha:** 2026-12-31
-- **Estado:** Propuesta
+- **Estado:** Aceptada
 
 ## Contexto
 

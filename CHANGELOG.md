@@ -4,6 +4,12 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ## [Sin publicar]
 
+## [0.3.0] - 2026-12-31
+
+Completa los perfiles: ya son seis. Reúne el hito 5 del plan.
+
+Para actualizar un proyecto que ya usa el kit, ejecutá `java -jar ruta/a/kit.jar install` en su raíz, con el `kit.jar` nuevo.
+
 ### Agregado
 
 - **Perfil `spring-webapp`:** páginas web con Spring Boot y Thymeleaf (`examples/reservas-web`).
@@ -17,6 +23,11 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 ### Corregido
 
 - La Fase 5 ya no corre los escenarios de la historia, que todavía no tienen pasos.
+
+### Limitaciones
+
+- `/adapt-project` se probó en dos proyectos existentes, pero todavía no en una conversación con su autor.
+- El perfil `javafx-mvc` se probó con un ejemplo cuyo código se escribió antes de recorrer las fases. El de `clean-architecture-bc` recorrió las fases sin una persona que aprobara.
 
 ## [0.2.0] - 2026-12-30
 

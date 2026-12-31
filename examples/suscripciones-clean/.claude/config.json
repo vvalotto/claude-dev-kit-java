@@ -1,5 +1,5 @@
 {
-  "version" : "0.2.0",
+  "version" : "0.3.0",
   "profile" : "clean-architecture-bc",
   "profile_name" : "Clean Architecture por contexto",
   "architecture_pattern" : "clean-architecture",

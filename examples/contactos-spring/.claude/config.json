@@ -1,5 +1,5 @@
 {
-  "version" : "0.2.0",
+  "version" : "0.3.0",
   "profile" : "spring-rest",
   "profile_name" : "API REST con Spring",
   "architecture_pattern" : "layered",
