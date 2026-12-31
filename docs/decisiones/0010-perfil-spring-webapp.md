@@ -1,7 +1,7 @@
 # 0010. Las páginas las arma el servidor y las reglas quedan afuera
 
 - **Fecha:** 2026-12-31
-- **Estado:** Propuesta
+- **Estado:** Aceptada
 
 ## Contexto
 
