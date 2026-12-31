@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:fragment="pagina(titulo, contenido)">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="|${titulo} · Reservas del club|">Reservas del club</title>
+  <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header>
+  <a class="marca" th:href="@{/}">Reservas del club</a>
+  <nav aria-label="Principal">
+    <a th:href="@{/}">Horarios</a>
+    <a th:href="@{/reservas}">Consultar una reserva</a>
+  </nav>
+</header>
+<main id="contenido" tabindex="-1">
+  <th:block th:replace="${contenido}"/>
+</main>
+</body>
+</html>

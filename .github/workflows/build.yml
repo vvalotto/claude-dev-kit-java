@@ -118,3 +118,28 @@ jobs:
         run: |
           diff <(sed -n '/^package/,$p' templates/architecture/SpringRestTest.java.tpl | sed 's/{paquete}/agenda/') \
             examples/contactos-spring/src/test/java/agenda/ArquitecturaTest.java
+      - name: Instalar el kit y el módulo de reservas para el ejemplo de páginas web
+        run: |
+          (cd examples/reservas-hexagonal &&
+            ./mvnw --batch-mode --no-transfer-progress install -pl reservas -am -DskipTests)
+          (cd examples/reservas-web && java -jar ../../target/kit.jar install --profile spring-webapp)
+      - name: Compilar y probar el ejemplo de páginas web
+        working-directory: examples/reservas-web
+        run: ./mvnw --batch-mode --no-transfer-progress verify
+      - name: Verificar los artefactos del ejemplo de páginas web
+        working-directory: examples/reservas-web
+        run: |
+          .claude/kit tools --bdd
+          .claude/kit context US-001
+          .claude/kit feature US-001 --criteria 7 --manual 7
+          .claude/kit plan US-001 --criteria 7 --complete
+          .claude/kit bdd-results US-001 --criteria 7 --manual 7
+          .claude/kit docs US-001
+          .claude/kit quality US-001 --check
+          .claude/kit report US-001 --check
+          .claude/kit edges US-001 --check
+      - name: Comprobar que la plantilla de reglas es la que usa el ejemplo de páginas web
+        run: |
+          diff <(sed -n '/^package/,$p' templates/architecture/SpringWebappTest.java.tpl \
+              | sed 's/{paquete}/sitio/; s/{negocio}/club.reservas/') \
+            examples/reservas-web/src/test/java/sitio/ArquitecturaTest.java

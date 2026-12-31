@@ -165,6 +165,14 @@ public final class TrackCommand implements Callable<Integer> {
         print("🏁 Tracking finalizado: %s", tracking.usId());
         print("   Fases completadas: %s", completedPhases(file.phases()));
         print("   Tiempo total: %s", Times.duration(file.timeline().totalElapsedSeconds()));
+        String unmeasured =
+                file.phases().stream()
+                        .filter(phase -> phase.status() != Status.COMPLETED)
+                        .map(phase -> String.valueOf(phase.phaseNumber()))
+                        .collect(Collectors.joining(" "));
+        if (!unmeasured.isEmpty()) {
+            print("⚠️  Fases sin cerrar, que quedan sin medir: %s", unmeasured);
+        }
     }
 
     @Command(name = "report", description = "Muestra el reporte de una historia, en Markdown.")

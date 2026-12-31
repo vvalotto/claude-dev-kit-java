@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: pagina('No se pudo atender el pedido', ~{::section})}">
+<body>
+<section>
+  <h1>No se pudo atender el pedido</h1>
+  <p>Si estabas completando un formulario, la página pudo haber vencido: abrila otra vez y volvé a probar.</p>
+  <p><a class="boton" th:href="@{/}">Volver a los horarios</a></p>
+</section>
+</body>
+</html>

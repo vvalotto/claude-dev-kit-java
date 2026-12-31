@@ -2,6 +2,13 @@
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
+## [Sin publicar]
+
+### Agregado
+
+- **Perfil `spring-webapp`:** páginas web con Spring Boot y Thymeleaf (`examples/reservas-web`).
+- `kit track end` avisa si alguna fase quedó sin cerrar.
+
 ## [0.2.0] - 2026-12-30
 
 Primera versión publicada. Reúne los hitos 0 a 4 del plan.

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: pagina('Reserva', ~{::section})}">
+<body>
+<section>
+  <h1 th:text="${nueva} ? 'Reserva confirmada' : 'Reserva'">Reserva</h1>
+  <p class="dato" th:text="${datos}">cancha-1, 2027-03-15, 10:00 a 11:00, a nombre de Ana</p>
+  <p>Número: <strong class="numero" th:text="${numero}">123</strong></p>
+  <p th:if="${nueva}">Guardalo: sirve para volver a consultar la reserva.</p>
+  <p><a class="boton" th:href="@{/}">Volver a los horarios</a></p>
+</section>
+</body>
+</html>

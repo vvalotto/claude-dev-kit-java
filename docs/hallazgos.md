@@ -113,3 +113,25 @@ Historia: [administrar contactos](../examples/contactos-spring/docs/user-stories
 
 - **Los pedidos simultáneos:** de seis altas con el mismo email a la vez, la restricción de la base dejó entrar una. Las demás recibieron 409.
 - **Las capas:** se violaron a propósito las cinco reglas, y cada una falló con su nombre.
+
+## Corrida 7: `reservas-web`, US-001
+
+Historia: [reservar desde el navegador](../examples/reservas-web/docs/user-stories/US-001.md). Siete criterios, siete tareas, fases 0 a 9, en un proyecto nuevo con el perfil `spring-webapp`. Terminó aprobada, con 98,43 % de cobertura. La hizo Claude, igual que la corrida 4.
+
+Antes, `reservas-hexagonal` sumó la [US-003](../examples/reservas-hexagonal/docs/user-stories/US-003.md): el sitio necesitaba los horarios ocupados.
+
+### Problemas encontrados
+
+| # | Fase | Qué pasó | Qué se cambió |
+| --- | --- | --- | --- |
+| 23 | 2 | El perfil no decía dónde va la configuración que usan las páginas, como las canchas | Hay una pieza `settings` |
+| 24 | 5 | Buscar una reserva escribiendo «100%» daba un error sin explicación: Spring Security rechaza algunos caracteres en la dirección | La guía pide mandar como parámetro lo que se escribe, y probarlo |
+| 25 | 6 | HtmlUnit lee «12:00» como «00:00» en un campo de hora. En un navegador real funciona | La guía lo advierte |
+| 26 | 6 | Al arrancar, Spring mostraba una contraseña inventada, aunque el sitio no pide usuario | La guía incluye la línea que lo evita |
+| 27 | 9 | Una fase quedó abierta y otra sin medir, por un error al dar los comandos. `kit track end` cerró la historia sin decir nada | Avisa qué fases quedaron abiertas |
+
+### Lo que funcionó
+
+- **Las reglas no cambiaron:** el sitio usa el módulo tal como está, con el mismo archivo de reservas que la terminal.
+- **El error más grave apareció antes de hacer las pantallas:** con el archivo, dos reservas a la vez podían pisarse. En la terminal es raro; en un sitio, no.
+- **Las capas y el HTML:** se usó a propósito una clase interna del módulo, y falló la regla. Se mostró un nombre sin protección, y falló el escenario del criterio 6.

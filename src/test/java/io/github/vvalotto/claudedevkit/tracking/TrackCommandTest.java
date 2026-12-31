@@ -262,6 +262,21 @@ class TrackCommandTest {
         }
 
         @Test
+        void avisaQueQuedaronFasesAbiertas() {
+            ok("start-phase", "2", "Plan");
+            ok("end");
+            assertTrue(out.contains("Fases sin cerrar, que quedan sin medir: 2"), out);
+        }
+
+        @Test
+        void sinFasesAbiertasNoAvisa() {
+            ok("start-phase", "2", "Plan");
+            ok("end-phase", "2");
+            ok("end");
+            assertFalse(out.contains("sin cerrar"), out);
+        }
+
+        @Test
         void unaHistoriaCerradaNoSeModifica() {
             ok("end");
             fails("ya está cerrado", "start-phase", "1", "BDD", "--us-id", US);

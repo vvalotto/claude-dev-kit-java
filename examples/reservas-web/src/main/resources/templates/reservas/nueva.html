@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: pagina('Reservar', ~{::section})}">
+<body>
+<section>
+  <h1>Reservar</h1>
+  <p class="error" role="alert" th:if="${error}" th:text="${error}">Motivo</p>
+  <form method="post" th:action="@{/reservas}">
+    <div class="fila">
+      <div class="campo">
+        <label for="recurso">Cancha</label>
+        <select id="recurso" name="recurso">
+          <option th:each="una : ${canchas}" th:value="${una}" th:text="${una}"
+                  th:selected="${una == form.recurso()}">cancha-1</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="fecha">Día</label>
+        <input id="fecha" name="fecha" type="date" th:value="${form.fecha()}" required>
+      </div>
+    </div>
+    <div class="fila">
+      <div class="campo">
+        <label for="desde">Desde</label>
+        <input id="desde" name="desde" type="time" th:value="${form.desde()}" required>
+      </div>
+      <div class="campo">
+        <label for="hasta">Hasta</label>
+        <input id="hasta" name="hasta" type="time" th:value="${form.hasta()}" required>
+      </div>
+    </div>
+    <div class="campo">
+      <label for="nombre">A nombre de</label>
+      <input id="nombre" name="nombre" autocomplete="name" th:value="${form.nombre()}" required>
+    </div>
+    <button type="submit">Confirmar la reserva</button>
+  </form>
+  <p><a th:href="@{/(recurso=${form.recurso()},fecha=${form.fecha()})}">Volver a los horarios</a></p>
+</section>
+</body>
+</html>
