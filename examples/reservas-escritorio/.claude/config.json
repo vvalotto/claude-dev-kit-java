@@ -1,7 +1,7 @@
 {
-  "version" : "0.3.0",
+  "version" : "0.3.1",
   "profile" : "javafx-mvc",
   "profile_name" : "Aplicación de escritorio con JavaFX",
   "architecture_pattern" : "mvc",
-  "installed_at" : "2026-12-31T15:03:33.931241891Z"
+  "installed_at" : "2026-12-31T17:11:02.052053224Z"
 }

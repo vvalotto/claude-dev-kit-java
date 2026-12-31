@@ -6,7 +6,7 @@
 
   <groupId>io.github.vvalotto</groupId>
   <artifactId>claude-dev-kit-java</artifactId>
-  <version>0.3.0</version>
+  <version>0.3.1</version>
 
   <name>Claude Dev Kit para Java</name>
   <description>Desarrollo asistido con Claude Code en proyectos Java, de la historia de usuario al reporte final.</description>

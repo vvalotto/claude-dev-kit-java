@@ -4,6 +4,12 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ## [Sin publicar]
 
+## [0.3.1] - 2026-12-31
+
+La instalación es más clara para quien usa el kit por primera vez.
+
+Para actualizar un proyecto que ya usa el kit, ejecutá `java -jar ruta/a/kit.jar install` en su raíz, con el `kit.jar` nuevo.
+
 ### Agregado
 
 - **[Guía de usuario](docs/guia/README.md):** instalación, primera historia paso a paso, uso diario, problemas frecuentes y un tutorial por perfil.
