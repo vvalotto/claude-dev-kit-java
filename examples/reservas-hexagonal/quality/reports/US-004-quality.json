@@ -11,18 +11,18 @@
     },
     "cc_max" : 7,
     "cc_promedio" : 1.4,
-    "coverage" : 98.43
+    "coverage" : 98.44
   },
   "tests" : {
     "unitarios" : 80,
-    "integracion" : 55
+    "integracion" : 56
   },
   "umbrales" : {
     "cc_max" : 10,
     "coverage_min" : 90.0
   },
   "hallazgos" : { },
-  "advertencias" : [ "general_rules reservas/src/main/java/club/reservas/infrastructure/persistence/AgendasPostgres.java:163 — La excepción nueva no incluye la original como causa." ],
+  "advertencias" : [ "general_rules reservas/src/main/java/club/reservas/infrastructure/persistence/AgendasPostgres.java:172 — La excepción nueva no incluye la original como causa." ],
   "excepciones" : [ ],
   "estado" : "APROBADO",
   "observaciones" : ""

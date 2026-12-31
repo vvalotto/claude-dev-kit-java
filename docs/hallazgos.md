@@ -146,6 +146,7 @@ Historia: [reconocer una reserva por un código fácil de recordar](../examples/
 | --- | --- | --- | --- |
 | 28 | 5 | Los tests de la corrida 7 guardaban a la vez, pero no leían mientras otro guardaba. En ese instante el archivo no existía y la agenda parecía vacía. Falló una vez en la integración continua | El archivo se reemplaza de una sola vez, y hay un test que lee sin parar mientras otro guarda |
 | 29 | 6 | Los repositorios reconocían una reserva guardada porque era igual a otra. Con códigos cortos, a dos personas con el mismo nombre se les confirmaba el mismo horario | La guía hexagonal pide que el agregado diga qué piezas son nuevas |
+| 30 | 6 | Con PostgreSQL, varias personas que pedían el mismo horario a la vez podían quedar esperándose entre sí. La base cancelaba a las que sobraban y veían «No se pudo usar la base de datos» en lugar de «ya está reservado». Estaba desde la US-002 y falló una vez en la integración continua | Se guarda de a uno por vez, y hay un test que provoca la espera cruzada |
 
 ### Lo que funcionó
 

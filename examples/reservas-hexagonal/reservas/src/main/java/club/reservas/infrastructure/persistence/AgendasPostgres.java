@@ -52,6 +52,13 @@ public final class AgendasPostgres implements Agendas {
 
     private static final String NUMEROS = "SELECT numero FROM reservas WHERE numero LIKE ?";
 
+    /**
+     * De a uno por vez: si varios insertan el mismo horario a la vez, cada uno puede quedar
+     * esperando a otro y PostgreSQL cancela a los que sobran. Leer no espera.
+     */
+    private static final String RESERVAR_TURNO =
+            "LOCK TABLE reservas IN SHARE ROW EXCLUSIVE MODE";
+
     private static final String AGREGAR =
             """
             INSERT INTO reservas (numero, recurso, fecha, desde, hasta, nombre)
@@ -145,7 +152,9 @@ public final class AgendasPostgres implements Agendas {
     }
 
     private static Void agregar(Connection conexion, Agenda agenda) throws SQLException {
-        try (PreparedStatement sentencia = conexion.prepareStatement(AGREGAR)) {
+        try (Statement turno = conexion.createStatement();
+                PreparedStatement sentencia = conexion.prepareStatement(AGREGAR)) {
+            turno.execute(RESERVAR_TURNO);
             for (Reserva reserva : agenda.nuevas()) {
                 sentencia.setString(1, reserva.numero());
                 sentencia.setString(2, agenda.recurso());
