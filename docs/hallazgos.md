@@ -204,3 +204,24 @@ La hizo Claude en copias descartables, sin las respuestas de un usuario. En [sof
 
 - La conversación con una persona: las preguntas, las correcciones y la aprobación.
 - `kit quality` en software_limpio_java. Al crear `softwarelimpio.toml` en la raíz fallan sus propios tests del plugin de Maven, porque los proyectos de ejemplo que usan toman esa configuración. Pasa también sin el kit.
+
+## Corrida 12: `reservas-escritorio`, US-001
+
+Historia: [reservar desde el mostrador](../examples/reservas-escritorio/docs/user-stories/US-001.md). Siete criterios, siete tareas. Terminó aprobada, con 98,35 % de cobertura. La hizo Claude junto con el perfil `javafx-mvc`: el código se escribió antes de recorrer las fases. Sirve para probar el perfil, la guía y las verificaciones, no el recorrido.
+
+### Problemas encontrados
+
+| # | Fase | Qué pasó | Qué se cambió |
+| --- | --- | --- | --- |
+| 36 | 5 | La lista volvía a crear sus botones en cada cambio, y quien usaba el teclado perdía el lugar | La guía pide reutilizar los controles y hacer un caso completo solo con el teclado |
+| 37 | 3 | Al actualizar, la lista se vaciaba. Al dejar los horarios a la vista, lo que se elegía mientras tanto se perdía | La guía pide numerar los pedidos, y el ejemplo tiene un test para ese caso |
+
+### Lo que funcionó
+
+- **Las mismas reglas en una tercera interfaz:** el módulo de reservas no cambió.
+- **La ventana real se prueba sin pantalla,** con clics y teclas, igual en GitHub y en una computadora.
+
+### Lo que falta probar
+
+- Una historia completa con `/implement-us` en este perfil.
+- Cómo se ve la ventana en macOS y Windows.

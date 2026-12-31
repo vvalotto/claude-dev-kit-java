@@ -1,0 +1,84 @@
+{
+  "metadata" : {
+    "us_id" : "US-001",
+    "us_title" : "Reservar desde el mostrador",
+    "us_points" : 5,
+    "producto" : "reservas-escritorio",
+    "tracking_version" : "1.0"
+  },
+  "timeline" : {
+    "started_at" : "2026-12-31T15:04:27.094845Z",
+    "completed_at" : "2026-12-31T15:08:02.474756Z",
+    "total_elapsed_seconds" : 215,
+    "effective_seconds" : 215,
+    "paused_seconds" : 0
+  },
+  "phases" : [ {
+    "phase_number" : 4,
+    "phase_name" : "Tests Unitarios",
+    "started_at" : "2026-12-31T15:04:27.712446Z",
+    "completed_at" : "2026-12-31T15:04:41.772235Z",
+    "elapsed_seconds" : 14,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 5,
+    "phase_name" : "Tests de Integración",
+    "started_at" : "2026-12-31T15:04:42.35441Z",
+    "completed_at" : "2026-12-31T15:05:33.11213Z",
+    "elapsed_seconds" : 50,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 6,
+    "phase_name" : "Validación BDD",
+    "started_at" : "2026-12-31T15:05:33.751138Z",
+    "completed_at" : "2026-12-31T15:05:57.536466Z",
+    "elapsed_seconds" : 23,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 7,
+    "phase_name" : "Quality Gates",
+    "started_at" : "2026-12-31T15:05:58.130356Z",
+    "completed_at" : "2026-12-31T15:07:13.256292Z",
+    "elapsed_seconds" : 75,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 8,
+    "phase_name" : "Documentación",
+    "started_at" : "2026-12-31T15:07:13.837617Z",
+    "completed_at" : "2026-12-31T15:07:16.962312Z",
+    "elapsed_seconds" : 3,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  }, {
+    "phase_number" : 9,
+    "phase_name" : "Reporte Final",
+    "started_at" : "2026-12-31T15:07:17.533193Z",
+    "completed_at" : "2026-12-31T15:08:01.878029Z",
+    "elapsed_seconds" : 44,
+    "status" : "completed",
+    "tasks" : [ ],
+    "auto_approved" : true,
+    "user_approval_time_seconds" : 0
+  } ],
+  "pauses" : [ ],
+  "summary" : {
+    "total_tasks" : 0,
+    "completed_tasks" : 0,
+    "total_phases" : 6,
+    "actual_total_minutes" : 0.0
+  }
+}

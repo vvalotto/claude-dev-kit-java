@@ -2,14 +2,14 @@
 
 Framework para desarrollo asistido con Claude Code en proyectos Java: lleva una historia de usuario de punta a punta, con BDD, tests y control de calidad. Es la versión Java de [claude-dev-kit](https://github.com/vvalotto/claude-dev-kit).
 
-> **Estado:** v0.2, hito 4 de 6. Falta el perfil `javafx-mvc`. Tres historias ya pasaron por las diez fases en [`examples/csv-tool`](examples/csv-tool/README.md), dos de ellas en sesiones reales de Claude Code. Una cuarta, en [`examples/reservas-hexagonal`](examples/reservas-hexagonal/README.md), prueba el perfil hexagonal; [`examples/contactos-spring`](examples/contactos-spring/README.md), el de API web, y [`examples/reservas-web`](examples/reservas-web/README.md), el de páginas web. [`examples/suscripciones-clean`](examples/suscripciones-clean/README.md) prueba el de Clean Architecture. Los tres últimos se usan desde el navegador.
+> **Estado:** v0.2; el hito 5, de 6, está completo y se publica con la v0.3. Tres historias ya pasaron por las diez fases en [`examples/csv-tool`](examples/csv-tool/README.md), dos de ellas en sesiones reales de Claude Code. Una cuarta, en [`examples/reservas-hexagonal`](examples/reservas-hexagonal/README.md), prueba el perfil hexagonal; [`examples/contactos-spring`](examples/contactos-spring/README.md), el de API web, y [`examples/reservas-web`](examples/reservas-web/README.md), el de páginas web. [`examples/suscripciones-clean`](examples/suscripciones-clean/README.md) prueba el de Clean Architecture, y [`examples/reservas-escritorio`](examples/reservas-escritorio/README.md), el de escritorio.
 
 ## Qué hay hoy
 
 | Carpeta | Contenido |
 | --- | --- |
 | `src/` | Programa `kit`: instala, mide el tiempo, corre los tests con Maven, verifica cada fase y genera el reporte final |
-| `skills/implement-us/` | Las diez fases y cinco perfiles con su guía de diseño: `generic-java`, `hexagonal-ddd-bc`, `clean-architecture-bc`, `spring-rest` y `spring-webapp` |
+| `skills/implement-us/` | Las diez fases y seis perfiles con su guía de diseño: `generic-java`, `hexagonal-ddd-bc`, `clean-architecture-bc`, `spring-rest`, `spring-webapp` y `javafx-mvc` |
 | `skills/track-*` | Pausar, reanudar y ver el tiempo de cada historia |
 | `skills/adapt-project/` | Crea un perfil propio para un proyecto que ya existe y no se parece a ninguno del kit |
 | `templates/` | Plantillas de escenarios, tests, reglas de capas, plan, reporte y `pom.xml` |
@@ -18,6 +18,7 @@ Framework para desarrollo asistido con Claude Code en proyectos Java: lleva una 
 | `examples/contactos-spring/` | Ejemplo de `spring-rest`: una API con base de datos y una página para probarla |
 | `examples/suscripciones-clean/` | Ejemplo de `clean-architecture-bc`: una API con un módulo por capa |
 | `examples/reservas-web/` | Ejemplo de `spring-webapp`: páginas para reservar, con las reglas del ejemplo hexagonal |
+| `examples/reservas-escritorio/` | Ejemplo de `javafx-mvc`: las mismas reservas desde una ventana |
 | `docs/hallazgos.md` | [Qué falló al usar el kit y qué se corrigió](docs/hallazgos.md) |
 | `CHANGELOG.md` | [Qué trae cada versión](CHANGELOG.md) |
 | `docs/decisiones/` | [Registro de decisiones](docs/decisiones/README.md) |
