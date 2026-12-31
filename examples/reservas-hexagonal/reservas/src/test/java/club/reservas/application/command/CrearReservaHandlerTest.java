@@ -17,25 +17,28 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
-/** Tarea T7. Casos: docs/plans/US-001-test-design.md. */
+/** Casos: docs/plans/US-001-test-design.md, T7, y US-004-test-design.md, T3. */
 class CrearReservaHandlerTest {
 
     private static final LocalDate FECHA = LocalDate.of(2027, 3, 15);
+    private static final LocalDate OTRO_DIA = FECHA.plusDays(1);
     private static final Clock RELOJ =
             Clock.fixed(Instant.parse("2027-03-10T09:30:00Z"), ZoneOffset.UTC);
 
     private final AgendasEnMemoria agendas = new AgendasEnMemoria();
-    private final CrearReservaHandler handler =
-            new CrearReservaHandler(agendas, () -> "r-1", RELOJ);
+    private final CrearReservaHandler handler = new CrearReservaHandler(agendas, RELOJ);
 
     @Test
     void guardaLaReservaYDevuelveSuNumero() {
-        assertEquals("r-1", handler.ejecutar(pedido("cancha-1", FECHA, "10:00", "11:00", "Ana")));
+        assertEquals(
+                "ANA-1",
+                handler.ejecutar(pedido("cancha-1", FECHA, "10:00", "11:00", "Ana")));
 
         Horario horario = new Horario(LocalTime.of(10, 0), LocalTime.of(11, 0));
         assertEquals(
-                List.of(new Reserva("r-1", horario, "Ana")),
+                List.of(new Reserva("ANA-1", horario, "Ana")),
                 agendas.de("cancha-1", FECHA).reservas());
     }
 
@@ -65,6 +68,51 @@ class CrearReservaHandlerTest {
         assertTrue(error.getMessage().contains(motivo), error.getMessage());
         assertEquals(antes, agendas.de("cancha-1", FECHA).reservas());
         assertEquals(List.of(), agendas.de("cancha-1", LocalDate.of(2027, 3, 10)).reservas());
+    }
+
+    @Test
+    void sumaUnoPorCadaReservaConEseNombre() {
+        handler.ejecutar(pedido("cancha-1", FECHA, "10:00", "11:00", "Ana"));
+
+        assertEquals(
+                "ANA-2",
+                handler.ejecutar(pedido("cancha-2", OTRO_DIA, "10:00", "11:00", "Ana Paz")));
+        assertEquals(
+                "EVA-1",
+                handler.ejecutar(pedido("cancha-1", FECHA, "12:00", "13:00", "Eva")));
+    }
+
+    @Test
+    void unaReservaRechazadaNoGastaNumero() {
+        handler.ejecutar(pedido("cancha-1", FECHA, "10:00", "11:00", "Ana"));
+        CrearReserva superpuesta = pedido("cancha-1", FECHA, "10:30", "11:30", "Ana");
+        assertThrows(PedidoRechazado.class, () -> handler.ejecutar(superpuesta));
+
+        assertEquals(
+                "ANA-2",
+                handler.ejecutar(pedido("cancha-1", FECHA, "11:00", "12:00", "Ana")));
+    }
+
+    @ParameterizedTest
+    @ValueSource(ints = {1, 99})
+    void siOtroTomaElCodigoPruebaDeNuevo(int veces) {
+        agendas.chocar(veces);
+
+        assertEquals(
+                "ANA-1",
+                handler.ejecutar(pedido("cancha-1", FECHA, "10:00", "11:00", "Ana")));
+    }
+
+    @Test
+    void despuesDeCienIntentosAvisa() {
+        agendas.chocar(100);
+        CrearReserva pedido = pedido("cancha-1", FECHA, "10:00", "11:00", "Ana");
+
+        PedidoRechazado error =
+                assertThrows(PedidoRechazado.class, () -> handler.ejecutar(pedido));
+
+        assertTrue(error.getMessage().contains("volvé a probar"), error.getMessage());
+        assertEquals(List.of(), agendas.de("cancha-1", FECHA).reservas());
     }
 
     private static CrearReserva pedido(

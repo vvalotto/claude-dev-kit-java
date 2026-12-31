@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import club.reservas.domain.agenda.Agenda;
+import club.reservas.domain.agenda.CodigoRepetido;
 import club.reservas.domain.agenda.Horario;
 import club.reservas.domain.agenda.Reserva;
 import club.reservas.domain.agenda.ReservaRechazada;
@@ -62,15 +63,15 @@ class AgendasPostgresIT {
     @Test
     void otraInstanciaLeeLoGuardadoEnElMismoOrden() {
         List<Reserva> reservas = List.of(reserva("r-1", 15, "Íñigo"), reserva("r-2", 10, "Ana"));
-        repositorio().guardar(new Agenda("cancha-1", LUNES, reservas));
+        repositorio().guardar(agenda("cancha-1", LUNES, reservas));
 
         assertEquals(reservas, repositorio().de("cancha-1", LUNES).reservas());
     }
 
     @Test
     void encuentraLaAgendaDeUnaReserva() {
-        repositorio().guardar(new Agenda("cancha-1", LUNES, List.of(reserva("r-1", 10, "Ana"))));
-        repositorio().guardar(new Agenda("cancha-2", MARTES, List.of(reserva("r-2", 10, "Eva"))));
+        repositorio().guardar(agenda("cancha-1", LUNES, List.of(reserva("r-1", 10, "Ana"))));
+        repositorio().guardar(agenda("cancha-2", MARTES, List.of(reserva("r-2", 10, "Eva"))));
 
         Agenda agenda = repositorio().conReserva("r-2").orElseThrow();
 
@@ -125,8 +126,64 @@ class AgendasPostgresIT {
     @Test
     void unFalloAlGuardarNoSeConfundeConUnaSuperposicion() {
         Agenda conNulo =
-                new Agenda("cancha\0", LUNES, List.of(reserva("r-1", 10, "Ana")));
+                agenda("cancha\0", LUNES, List.of(reserva("r-1", 10, "Ana")));
         assertThrows(BaseNoDisponible.class, () -> repositorio().guardar(conNulo));
+    }
+
+    @Test
+    void daElUltimoOrdenEntreTodasLasAgendas() {
+        repositorio().guardar(agenda("cancha-1", LUNES, List.of(reserva("ANA-10", 10, "Ana"))));
+        repositorio()
+                .guardar(
+                        agenda(
+                                "cancha-2",
+                                MARTES,
+                                List.of(
+                                        reserva("ANA-9", 10, "Ana"),
+                                        reserva("ANABEL-30", 11, "Anabel"),
+                                        reserva("34c8188d-15d6", 12, "Ana"))));
+
+        assertEquals(10, repositorio().ultimoOrden("ANA"));
+        assertEquals(0, repositorio().ultimoOrden("EVA"));
+    }
+
+    @Test
+    void dosPersonasConElMismoNombreYHorarioNoSonLaMismaReserva() {
+        List<Reserva> deAna = List.of(reserva("ANA-1", 10, "Ana"));
+        repositorio().guardar(agenda("cancha-1", LUNES, deAna));
+        Agenda deOtraAna = agenda("cancha-1", LUNES, deAna);
+
+        assertThrows(CodigoRepetido.class, () -> repositorio().guardar(deOtraAna));
+    }
+
+    @Test
+    void volverAGuardarNoRepiteLasQueYaEstaban() {
+        repositorio().guardar(agenda("cancha-1", LUNES, List.of(reserva("ANA-1", 10, "Ana"))));
+        Agenda cargada = repositorio().de("cancha-1", LUNES);
+        cargada.reservar(reserva("EVA-1", 11, "Eva"), LUNES.minusDays(5).atStartOfDay());
+
+        repositorio().guardar(cargada);
+
+        assertEquals(2, repositorio().de("cancha-1", LUNES).reservas().size());
+    }
+
+    @Test
+    void encuentraSinDistinguirMayusculas() {
+        repositorio().guardar(agenda("cancha-1", LUNES, List.of(reserva("ANA-1", 10, "Ana"))));
+
+        assertTrue(repositorio().conReserva("ana-1").isPresent());
+    }
+
+    @Test
+    void rechazaUnCodigoQueYaTieneOtraReservaYNoLaPierde() {
+        List<Reserva> deAna = List.of(reserva("ANA-1", 10, "Ana"));
+        repositorio().guardar(agenda("cancha-1", LUNES, deAna));
+        Agenda deOtra = agenda("cancha-2", MARTES, List.of(reserva("ANA-1", 10, "Ana Paz")));
+
+        assertThrows(CodigoRepetido.class, () -> repositorio().guardar(deOtra));
+
+        assertEquals(deAna, repositorio().de("cancha-1", LUNES).reservas());
+        assertEquals(List.of(), repositorio().de("cancha-2", MARTES).reservas());
     }
 
     /** Uno nuevo cada vez, como en cada ejecución del programa. */
@@ -136,6 +193,13 @@ class AgendasPostgresIT {
 
     private static String url() {
         return base.getJdbcUrl("postgres", "postgres");
+    }
+
+    /** Como la vería quien la cargó antes de que otro guardara: solo tiene reservas nuevas. */
+    private static Agenda agenda(String recurso, LocalDate fecha, List<Reserva> nuevas) {
+        Agenda agenda = new Agenda(recurso, fecha, List.of());
+        nuevas.forEach(reserva -> agenda.reservar(reserva, fecha.minusDays(5).atStartOfDay()));
+        return agenda;
     }
 
     private static Reserva reserva(String numero, int hora, String nombre) {

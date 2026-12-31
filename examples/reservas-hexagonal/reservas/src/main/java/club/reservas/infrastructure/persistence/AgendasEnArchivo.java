@@ -2,6 +2,8 @@ package club.reservas.infrastructure.persistence;
 
 import club.reservas.domain.agenda.Agenda;
 import club.reservas.domain.agenda.Agendas;
+import club.reservas.domain.agenda.Codigo;
+import club.reservas.domain.agenda.CodigoRepetido;
 import club.reservas.domain.agenda.Horario;
 import club.reservas.domain.agenda.Reserva;
 import club.reservas.domain.agenda.ReservaRechazada;
@@ -55,9 +57,17 @@ public final class AgendasEnArchivo implements Agendas {
     @Override
     public Optional<Agenda> conReserva(String numero) {
         return leer().stream()
-                .filter(linea -> linea.reserva().numero().equals(numero))
+                .filter(linea -> linea.esLaDe(numero))
                 .findFirst()
                 .map(linea -> de(linea.recurso(), linea.fecha()));
+    }
+
+    @Override
+    public int ultimoOrden(String prefijo) {
+        return leer().stream()
+                .mapToInt(linea -> Codigo.orden(prefijo, linea.reserva().numero()))
+                .max()
+                .orElse(0);
     }
 
     /** Guarda de a uno por vez, también si el otro es otro programa: el candado es un archivo. */
@@ -81,11 +91,12 @@ public final class AgendasEnArchivo implements Agendas {
     private void agregar(Agenda agenda) throws IOException {
         List<Linea> lineas = new ArrayList<>(leer());
         List<Reserva> guardadas = de(agenda.recurso(), agenda.fecha()).reservas();
-        for (Reserva reserva : agenda.reservas()) {
-            if (!guardadas.contains(reserva)) {
-                comprobar(agenda, guardadas, reserva);
-                lineas.add(new Linea(agenda.recurso(), agenda.fecha(), reserva));
+        for (Reserva reserva : agenda.nuevas()) {
+            comprobar(agenda, guardadas, reserva);
+            if (lineas.stream().anyMatch(otra -> otra.esLaDe(reserva.numero()))) {
+                throw new CodigoRepetido(reserva.numero());
             }
+            lineas.add(new Linea(agenda.recurso(), agenda.fecha(), reserva));
         }
         escribir(lineas.stream().map(Linea::texto).toList());
     }
@@ -149,6 +160,10 @@ public final class AgendasEnArchivo implements Agendas {
 
     /** Una reserva con los datos de su agenda. */
     private record Linea(String recurso, LocalDate fecha, Reserva reserva) {
+
+        boolean esLaDe(String numero) {
+            return reserva.tieneNumero(numero);
+        }
 
         boolean esDe(String otroRecurso, LocalDate otraFecha) {
             return recurso.equals(otroRecurso) && fecha.equals(otraFecha);

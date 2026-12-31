@@ -12,6 +12,7 @@ public final class Agenda {
     private final String recurso;
     private final LocalDate fecha;
     private final List<Reserva> reservas;
+    private final List<Reserva> nuevas = new ArrayList<>();
 
     /**
      * Crea la agenda con las reservas que ya tiene.
@@ -49,16 +50,17 @@ public final class Agenda {
             }
         }
         reservas.add(reserva);
+        nuevas.add(reserva);
     }
 
     /**
      * Busca una reserva de esta agenda.
      *
-     * @param numero el de la reserva
+     * @param numero el de la reserva, sin distinguir mayúsculas
      * @return la reserva, o vacío si no es de esta agenda
      */
     public Optional<Reserva> reserva(String numero) {
-        return reservas.stream().filter(reserva -> reserva.numero().equals(numero)).findFirst();
+        return reservas.stream().filter(reserva -> reserva.tieneNumero(numero)).findFirst();
     }
 
     /**
@@ -68,6 +70,15 @@ public final class Agenda {
      */
     public List<Reserva> reservas() {
         return List.copyOf(reservas);
+    }
+
+    /**
+     * Lista las que se sumaron con {@link #reservar}: las que falta guardar.
+     *
+     * @return una copia, en el orden en que se hicieron
+     */
+    public List<Reserva> nuevas() {
+        return List.copyOf(nuevas);
     }
 
     /** Qué se reserva. */

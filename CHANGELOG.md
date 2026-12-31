@@ -7,6 +7,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 ### Agregado
 
 - **Perfil `spring-webapp`:** páginas web con Spring Boot y Thymeleaf (`examples/reservas-web`).
+- La guía `hexagonal-ddd-bc` explica cómo distinguir lo nuevo de lo ya guardado.
 - `kit track end` avisa si alguna fase quedó sin cerrar.
 
 ## [0.2.0] - 2026-12-30

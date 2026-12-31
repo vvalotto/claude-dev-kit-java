@@ -16,10 +16,12 @@ public record VerAgendaView(List<Turno> ocupados) {
     }
 
     /**
-     * Un horario ocupado. No dice quién reservó.
+     * Un horario ocupado y su reserva.
      *
      * @param desde hora en que empieza
      * @param hasta hora en que termina
+     * @param numero el de la reserva
+     * @param nombre quién reservó
      */
-    public record Turno(LocalTime desde, LocalTime hasta) {}
+    public record Turno(LocalTime desde, LocalTime hasta, String numero, String nombre) {}
 }

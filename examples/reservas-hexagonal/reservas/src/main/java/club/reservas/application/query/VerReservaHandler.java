@@ -28,7 +28,7 @@ public final class VerReservaHandler {
      * @throws PedidoRechazado si no existe
      */
     public VerReservaView ejecutar(VerReserva consulta) {
-        String numero = consulta.numero();
+        String numero = consulta.numero().strip();
         Optional<Agenda> agenda = agendas.conReserva(numero);
         return agenda.flatMap(una -> una.reserva(numero).map(reserva -> vista(una, reserva)))
                 .orElseThrow(() -> new PedidoRechazado("No existe la reserva " + numero));

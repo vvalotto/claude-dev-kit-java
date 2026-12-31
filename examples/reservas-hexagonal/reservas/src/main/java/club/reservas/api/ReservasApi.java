@@ -99,7 +99,7 @@ public final class ReservasApi {
             VerAgendaView vista = verAgenda.ejecutar(new VerAgenda(recurso, fecha(fecha)));
             List<Turno> ocupados =
                     vista.ocupados().stream()
-                            .map(turno -> new Turno(turno.desde(), turno.hasta()))
+                            .map(ReservasApi::turno)
                             .toList();
             return new Dia(new Respuesta(true, texto(recurso, fecha, ocupados)), ocupados);
         } catch (PedidoRechazado rechazo) {
@@ -110,13 +110,22 @@ public final class ReservasApi {
     private static String texto(String recurso, String fecha, List<Turno> ocupados) {
         String horarios =
                 ocupados.stream()
-                        .map(turno -> turno.desde() + " a " + turno.hasta())
+                        .map(ReservasApi::texto)
                         .collect(Collectors.joining(", "));
         return "%s, %s, %s"
                 .formatted(
                         recurso,
                         fecha,
                         horarios.isEmpty() ? "sin reservas" : "ocupado: " + horarios);
+    }
+
+    private static Turno turno(VerAgendaView.Turno turno) {
+        return new Turno(turno.desde(), turno.hasta(), turno.numero(), turno.nombre());
+    }
+
+    private static String texto(Turno turno) {
+        return "%s a %s (%s, %s)"
+                .formatted(turno.desde(), turno.hasta(), turno.numero(), turno.nombre());
     }
 
     private static LocalDate fecha(String texto) {
@@ -168,10 +177,12 @@ public final class ReservasApi {
     }
 
     /**
-     * Un horario ocupado. No dice quién reservó.
+     * Un horario ocupado y su reserva.
      *
      * @param desde hora en que empieza
      * @param hasta hora en que termina
+     * @param numero el de la reserva
+     * @param nombre quién reservó
      */
-    public record Turno(LocalTime desde, LocalTime hasta) {}
+    public record Turno(LocalTime desde, LocalTime hasta, String numero, String nombre) {}
 }

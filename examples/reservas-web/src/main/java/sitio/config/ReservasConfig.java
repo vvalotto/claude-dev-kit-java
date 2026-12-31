@@ -9,7 +9,6 @@ import club.reservas.infrastructure.persistence.AgendasEnArchivo;
 import club.reservas.infrastructure.persistence.AgendasPostgres;
 import java.nio.file.Path;
 import java.time.Clock;
-import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -47,7 +46,7 @@ public class ReservasConfig {
     @Bean
     ReservasApi reservas(Agendas agendas, Clock reloj) {
         return new ReservasApi(
-                new CrearReservaHandler(agendas, () -> UUID.randomUUID().toString(), reloj),
+                new CrearReservaHandler(agendas, reloj),
                 new VerReservaHandler(agendas),
                 new VerAgendaHandler(agendas));
     }

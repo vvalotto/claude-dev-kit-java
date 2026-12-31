@@ -13,7 +13,6 @@ import java.io.PrintStream;
 import java.io.UncheckedIOException;
 import java.nio.file.Path;
 import java.time.Clock;
-import java.util.UUID;
 
 /** Punto de entrada: crea los adaptadores, los conecta y atiende un comando. */
 public final class Club {
@@ -40,8 +39,7 @@ public final class Club {
     public Club(Agendas agendas, Clock reloj) {
         this.reservas =
                 new ReservasApi(
-                        new CrearReservaHandler(
-                                agendas, () -> UUID.randomUUID().toString(), reloj),
+                        new CrearReservaHandler(agendas, reloj),
                         new VerReservaHandler(agendas),
                         new VerAgendaHandler(agendas));
     }

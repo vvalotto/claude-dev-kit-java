@@ -2,6 +2,8 @@ package club.reservas.application;
 
 import club.reservas.domain.agenda.Agenda;
 import club.reservas.domain.agenda.Agendas;
+import club.reservas.domain.agenda.Codigo;
+import club.reservas.domain.agenda.CodigoRepetido;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -11,6 +13,12 @@ import java.util.Optional;
 public final class AgendasEnMemoria implements Agendas {
 
     private final List<Agenda> agendas = new ArrayList<>();
+    private int choques;
+
+    /** Las próximas veces que se guarde, otra persona ya habrá tomado el código. */
+    public void chocar(int veces) {
+        choques = veces;
+    }
 
     @Override
     public Agenda de(String recurso, LocalDate fecha) {
@@ -27,7 +35,20 @@ public final class AgendasEnMemoria implements Agendas {
     }
 
     @Override
+    public int ultimoOrden(String prefijo) {
+        return agendas.stream()
+                .flatMap(agenda -> agenda.reservas().stream())
+                .mapToInt(reserva -> Codigo.orden(prefijo, reserva.numero()))
+                .max()
+                .orElse(0);
+    }
+
+    @Override
     public void guardar(Agenda agenda) {
+        if (choques > 0) {
+            choques--;
+            throw new CodigoRepetido(agenda.reservas().getLast().numero());
+        }
         agendas.removeIf(
                 otra ->
                         otra.recurso().equals(agenda.recurso())

@@ -135,3 +135,18 @@ Antes, `reservas-hexagonal` sumó la [US-003](../examples/reservas-hexagonal/doc
 - **Las reglas no cambiaron:** el sitio usa el módulo tal como está, con el mismo archivo de reservas que la terminal.
 - **El error más grave apareció antes de hacer las pantallas:** con el archivo, dos reservas a la vez podían pisarse. En la terminal es raro; en un sitio, no.
 - **Las capas y el HTML:** se usó a propósito una clase interna del módulo, y falló la regla. Se mostró un nombre sin protección, y falló el escenario del criterio 6.
+
+## Corrida 8: `reservas-hexagonal`, US-004
+
+Historia: [reconocer una reserva por un código fácil de recordar](../examples/reservas-hexagonal/docs/user-stories/US-004.md). La pidió Victor después de usar el sitio: el número largo era incómodo y, si se perdía, no había forma de encontrar la reserva. Cinco criterios, siete tareas, fases 0 a 9. Terminó aprobada, con 98,43 % de cobertura. La hizo Claude, igual que la corrida 4.
+
+### Problemas encontrados
+
+| # | Fase | Qué pasó | Qué se cambió |
+| --- | --- | --- | --- |
+| 28 | 5 | Los tests de la corrida 7 guardaban a la vez, pero no leían mientras otro guardaba. En ese instante el archivo no existía y la agenda parecía vacía. Falló una vez en la integración continua | El archivo se reemplaza de una sola vez, y hay un test que lee sin parar mientras otro guarda |
+| 29 | 6 | Los repositorios reconocían una reserva guardada porque era igual a otra. Con códigos cortos, a dos personas con el mismo nombre se les confirmaba el mismo horario | La guía hexagonal pide que el agregado diga qué piezas son nuevas |
+
+### Lo que funcionó
+
+- **Los escenarios de una historia anterior protegieron a esta:** el problema 29 lo mostró el escenario de reservas simultáneas de la US-003, que nadie había tocado.

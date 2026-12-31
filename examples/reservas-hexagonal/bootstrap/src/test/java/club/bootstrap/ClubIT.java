@@ -48,7 +48,7 @@ class ClubIT {
         reservar("10:00", "11:00");
 
         assertEquals(0, atender("agenda", "cancha-1", "2027-03-15"));
-        assertEquals("cancha-1, 2027-03-15, ocupado: 10:00 a 11:00\n", texto(salida));
+        assertEquals("cancha-1, 2027-03-15, ocupado: 10:00 a 11:00 (ANA-1, Ana)\n", texto(salida));
     }
 
     @Test
