@@ -20,6 +20,7 @@ final class Profile {
     private static final String CONFIG = ".claude/config.json";
     private static final String METADATA = "profile_metadata";
     private static final String EXTENSION = ".json";
+    private static final String MODULE = "{modulo}";
 
     /** Umbral que define cada métrica. */
     private static final Map<String, String> GATES =
@@ -53,14 +54,6 @@ final class Profile {
         return profile.findings;
     }
 
-    /** Parte fija de una ruta con variables: {@code src/{bc}/} da {@code src}. */
-    static String fixedFolder(String template) {
-        String path = template.replace('\\', '/');
-        int variable = path.indexOf('{');
-        String fixed = variable < 0 ? path : path.substring(0, path.lastIndexOf('/', variable) + 1);
-        return fixed.replaceAll("^/+|/+$", "");
-    }
-
     private void checkMetadata() {
         if (!name.equals(data.path(METADATA).path("name").asString(""))) {
             findings.error(METADATA + ".name debe ser «" + name + "»");
@@ -75,15 +68,40 @@ final class Profile {
         if (structure.isEmpty()) {
             findings.error("falta component_structure: las rutas de cada tipo de componente");
         }
+        ProjectFiles files = new ProjectFiles(project);
         for (Map.Entry<String, JsonNode> entry : structure.properties()) {
             JsonNode base = entry.getValue().path("base_path");
             String label = "component_structure." + entry.getKey();
             if (!base.isString()) {
                 findings.error(label + " no define base_path");
-            } else if (!Files.isDirectory(project.resolve(fixedFolder(base.asString())))) {
-                findings.warn(label + ": la carpeta de " + base.asString() + " no existe todavía");
+                continue;
+            }
+            String layer = entry.getValue().path("layer").asString("");
+            String path = inModule(label, layer, base.asString());
+            if (!files.hasFolder(path)) {
+                findings.warn(label + ": ninguna carpeta coincide con " + path);
             }
         }
+    }
+
+    /** Reemplaza {@code {modulo}} por el que le toca a la capa en la división activa. */
+    private String inModule(String label, String layer, String path) {
+        Path config = project.resolve(CONFIG);
+        if (!path.contains(MODULE) || !Files.exists(config)) {
+            return path;
+        }
+        String layout = readJson(config).path("module_layout").asString("");
+        JsonNode modules = data.path("module_layouts").path("options").path(layout).path("modules");
+        if (modules.isEmpty()) {
+            return path;
+        }
+        if (!modules.has(layer)) {
+            findings.error(
+                    "%s: la división «%s» no dice en qué módulo va la capa «%s»"
+                            .formatted(label, layout, layer));
+            return path;
+        }
+        return path.replace(MODULE, modules.path(layer).asString(""));
     }
 
     private void checkRunner() {

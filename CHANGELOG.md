@@ -8,6 +8,8 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 - **Perfil `spring-webapp`:** páginas web con Spring Boot y Thymeleaf (`examples/reservas-web`).
 - **Perfil `clean-architecture-bc`:** Clean Architecture por contexto, con un módulo por capa (`examples/suscripciones-clean`). La guía lo compara con `hexagonal-ddd-bc`.
+- **`/adapt-project`:** crea un perfil propio para un proyecto que ya existe, a partir de sus módulos, sus paquetes y las dependencias que muestra el código compilado.
+- `kit profile` avisa qué rutas del perfil no coinciden con ninguna carpeta del proyecto.
 - La guía `hexagonal-ddd-bc` explica cómo distinguir lo nuevo de lo ya guardado.
 - `kit track end` avisa si alguna fase quedó sin cerrar.
 

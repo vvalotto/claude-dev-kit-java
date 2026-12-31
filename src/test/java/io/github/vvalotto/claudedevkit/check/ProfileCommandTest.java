@@ -36,7 +36,7 @@ class ProfileCommandTest {
     void prepare() throws IOException {
         kit = new KitRunner(project, Clock.systemUTC());
         kit.write(SKILL + "guides/mi-proyecto-custom.md", "# Guía");
-        kit.write("src/x", "");
+        kit.write("src/agenda/x", "");
         kit.write(".claude/config.json", "{\"profile\": \"mi-proyecto-custom\"}");
     }
 
@@ -83,7 +83,7 @@ class ProfileCommandTest {
             delimiter = '|',
             quoteCharacter = '\'',
             value = {
-                "src/{bc} | contextos/{bc} | no existe todavía",
+                "src/{bc} | contextos/{bc} | ninguna carpeta coincide con contextos/{bc}/",
                 "\"coverage\" | \"pylint\" | quality_gates.pylint: métrica desconocida",
                 "\"default\" | \"otro\" | se usa el valor general",
             })
@@ -122,11 +122,44 @@ class ProfileCommandTest {
 
     @ParameterizedTest
     @CsvSource({
-        "src/{bc}/, src", "app/api/{feature}/, app/api", "app/, app", "{bc}/x, ''", "a/b/{x}/c, a/b",
-        "{bc}-dominio/src, ''", "ctx/pre{bc}/x, ctx"
+        "src/main/java/{paquete}/domain/, true",
+        "{modulo}/src/main/java/{paquete}/{bc}/domain/, true",
+        "ventas/src/main/java/com/acme/ventas/domain, true",
+        "ventas/src/main/java/com/acme/, true",
+        "src/main/java/{paquete}/dominio/, false",
+        "src/main/java/{paquete}/dom/, false",
+        "src/main/java/domain/, false",
+        "target/{paquete}/, false",
     })
-    void obtieneLaParteFijaDeUnaRuta(String template, String expected) {
-        assertEquals(expected, Profile.fixedFolder(template));
+    void buscaLasRutasEnTodosLosModulos(String path, boolean exists) throws IOException {
+        kit.write("ventas/src/main/java/com/acme/ventas/domain/Venta.java", "");
+        kit.write("ventas/target/classes/Venta.class", "");
+        assertEquals(exists, new ProjectFiles(project).hasFolder(path));
+    }
+
+    @Test
+    void cadaCapaSeBuscaEnElModuloQueLeToca() throws IOException {
+        kit.write("core/src/main/java/com/acme/Regla.java", "");
+        kit.write("web/src/main/java/com/acme/Pagina.java", "");
+        kit.write(
+                ".claude/config.json",
+                "{\"profile\": \"mi-proyecto-custom\", \"module_layout\": \"real\"}");
+        String layouts =
+                """
+                "module_layouts": {"suggested": "real",
+                  "options": {"real": {"modules": {"reglas": "%s"}}}},
+                """;
+        String profile =
+                VALID.replace(
+                        "\"src/{bc}/\"",
+                        "\"{modulo}/src/main/java/{paquete}/\", \"layer\": \"reglas\"");
+        write(profile.replaceFirst("\\{", "{" + layouts.formatted("core")));
+        kit.passes("custom — válido" + System.lineSeparator(), "profile", NAME);
+        write(profile.replaceFirst("\\{", "{" + layouts.formatted("datos")));
+        kit.passes("coincide con datos/src/main/java/{paquete}/", "profile", NAME);
+        String wrongLayer = layouts.formatted("core").replace("reglas", "otra");
+        write(profile.replaceFirst("\\{", "{" + wrongLayer));
+        kit.fails("no dice en qué módulo va la capa «reglas»", "profile", NAME);
     }
 
     private void write(String json) throws IOException {

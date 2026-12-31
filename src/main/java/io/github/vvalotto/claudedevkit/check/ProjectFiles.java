@@ -20,6 +20,7 @@ final class ProjectFiles {
     private static final Path FEATURES = Path.of("src", "test", "resources", "features");
     private static final Path RESULTS = Path.of("target", "bdd-results.xml");
     private static final Set<String> SKIPPED = Set.of("target", "node_modules");
+    private static final Pattern VARIABLE = Pattern.compile("\\{[^}]*}");
 
     private final Path project;
 
@@ -58,6 +59,38 @@ final class ProjectFiles {
         return found.getFirst();
     }
 
+    /**
+     * Si algún módulo tiene una carpeta como la que describe una ruta con variables.
+     *
+     * @param template por ejemplo {@code src/main/java/{paquete}/domain/}
+     */
+    boolean hasFolder(String template) {
+        String path = template.replace('\\', '/').replaceAll("^\\{modulo}/|/+$", "");
+        String fixed =
+                VARIABLE.splitAsStream(path + "/")
+                        .map(Pattern::quote)
+                        .collect(Collectors.joining(".+"));
+        Pattern pattern = Pattern.compile("(.+/)?" + fixed);
+        List<Path> found = new ArrayList<>();
+        walk(
+                new SimpleFileVisitor<>() {
+                    @Override
+                    public FileVisitResult preVisitDirectory(
+                            Path folder, BasicFileAttributes attributes) {
+                        if (isSkipped(folder)) {
+                            return FileVisitResult.SKIP_SUBTREE;
+                        }
+                        String name = project.relativize(folder).toString().replace('\\', '/');
+                        if (pattern.matcher(name + "/").matches()) {
+                            found.add(folder);
+                            return FileVisitResult.TERMINATE;
+                        }
+                        return FileVisitResult.CONTINUE;
+                    }
+                });
+        return !found.isEmpty();
+    }
+
     /** Resultado de Cucumber del módulo al que pertenece un {@code .feature}. */
     static Path bddResults(Path feature) {
         Path module = feature.getParent();
@@ -90,35 +123,38 @@ final class ProjectFiles {
 
     private List<Path> findFeatures(String prefix) {
         List<Path> found = new ArrayList<>();
-        try {
-            Files.walkFileTree(
-                    project,
-                    new SimpleFileVisitor<>() {
-                        @Override
-                        public FileVisitResult preVisitDirectory(
-                                Path folder, BasicFileAttributes attributes) {
-                            return isSkipped(folder)
-                                    ? FileVisitResult.SKIP_SUBTREE
-                                    : FileVisitResult.CONTINUE;
-                        }
+        walk(
+                new SimpleFileVisitor<>() {
+                    @Override
+                    public FileVisitResult preVisitDirectory(
+                            Path folder, BasicFileAttributes attributes) {
+                        return isSkipped(folder)
+                                ? FileVisitResult.SKIP_SUBTREE
+                                : FileVisitResult.CONTINUE;
+                    }
 
-                        @Override
-                        public FileVisitResult visitFile(
-                                Path file, BasicFileAttributes attributes) {
-                            String name = file.getFileName().toString();
-                            if (file.getParent().endsWith(FEATURES)
-                                    && name.startsWith(prefix)
-                                    && name.endsWith(".feature")) {
-                                found.add(file);
-                            }
-                            return FileVisitResult.CONTINUE;
+                    @Override
+                    public FileVisitResult visitFile(
+                            Path file, BasicFileAttributes attributes) {
+                        String name = file.getFileName().toString();
+                        if (file.getParent().endsWith(FEATURES)
+                                && name.startsWith(prefix)
+                                && name.endsWith(".feature")) {
+                            found.add(file);
                         }
-                    });
+                        return FileVisitResult.CONTINUE;
+                    }
+                });
+        found.sort(null);
+        return found;
+    }
+
+    private void walk(SimpleFileVisitor<Path> visitor) {
+        try {
+            Files.walkFileTree(project, visitor);
         } catch (IOException error) {
             throw new KitException("No se pudo recorrer " + project + ": " + error, error);
         }
-        found.sort(null);
-        return found;
     }
 
     private boolean isSkipped(Path folder) {

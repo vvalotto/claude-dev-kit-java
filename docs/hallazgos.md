@@ -181,3 +181,26 @@ Historia: [alta y baja de suscripciones](../examples/suscripciones-clean/docs/us
 
 - **El compilador cuida las capas:** usar un puerto desde `entities` no compila. Lo que el compilador no ve, como un adaptador que usa una entity, lo rechaza `ArquitecturaTest`.
 - **`kit edges`, `coverage` y `quality` funcionaron con módulos anidados,** como `suscripciones/usecases`, sin cambios.
+
+## Corrida 11: `/adapt-project` en dos proyectos que ya existían
+
+La hizo Claude en copias descartables, sin las respuestas de un usuario. En [software_limpio_java](https://github.com/vvalotto/software_limpio_java), de siete `pom.xml`, creó el perfil y la guía, y llevó una historia de prueba por las verificaciones de contexto, plan, tests, cobertura y dependencias. En [spring-petclinic](https://github.com/spring-projects/spring-petclinic), de un solo módulo y sin capas, creó y validó el perfil, sin escribir la guía.
+
+### Problemas encontrados
+
+| # | Paso | Qué pasó | Qué se cambió |
+| --- | --- | --- | --- |
+| 33 | 2 | `kit profile` daba por buenas las rutas que empiezan con una variable, como `{modulo}/`, porque solo miraba la parte fija | Compara la ruta completa con las carpetas del proyecto |
+| 34 | 2 | Después de instalar el kit, spring-petclinic dejó de compilar: revisa todos los archivos en busca de direcciones `http://`, y las hay en `.claude/` | El paso explica qué hacer si el error nombra archivos de `.claude/` |
+| 35 | 5 | `CLAUDE.md` seguía nombrando el perfil anterior | El paso pide actualizarlo |
+
+### Lo que funcionó
+
+- **`jdeps` mostró las dependencias reales en segundos.** En software_limpio_java confirmó lo que dicen sus decisiones: los agentes usan `core` y nunca se usan entre sí.
+- **`kit edges`, `coverage`, `plan` y `context` funcionaron en un proyecto que no nació con el kit,** después de agregar JaCoCo y Failsafe al `pom.xml`.
+- **Una ruta mal escrita a propósito** se detectó en el perfil nuevo.
+
+### Lo que falta probar
+
+- La conversación con una persona: las preguntas, las correcciones y la aprobación.
+- `kit quality` en software_limpio_java. Al crear `softwarelimpio.toml` en la raíz fallan sus propios tests del plugin de Maven, porque los proyectos de ejemplo que usan toman esa configuración. Pasa también sin el kit.

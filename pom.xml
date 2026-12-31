@@ -63,10 +63,6 @@
       <!-- Lo que instala el kit en un proyecto. -->
       <resource>
         <directory>${project.basedir}/skills</directory>
-        <excludes>
-          <!-- Todavía no está adaptado a Java (hito 5). -->
-          <exclude>adapt-project/**</exclude>
-        </excludes>
         <targetPath>kit/skills</targetPath>
       </resource>
       <resource>

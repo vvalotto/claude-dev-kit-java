@@ -31,7 +31,7 @@ class BundledSkillsTest {
     private static final Pattern PYTHON =
             Pattern.compile(
                     "(?i)\\b(pytest|pylint|pyproject|python|radon|jq|docstring|qtbot)\\b|\\.py\\b"
-                            + "|validate-setup|tracker_cli|adapt-project");
+                            + "|validate-setup|tracker_cli");
 
     private static final Pattern COMMAND =
             Pattern.compile("(?:\\.claude/|`)kit (track )?([a-z][a-z-]+)([^`\\n]*)");
@@ -115,7 +115,7 @@ class BundledSkillsTest {
                         .map(path -> path.split("/")[1])
                         .distinct()
                         .toList();
-        assertEquals(6, skills.size(), "" + skills);
+        assertEquals(7, skills.size(), "" + skills);
         for (String skill : skills) {
             String text = texts.get("skills/" + skill + "/SKILL.md");
             String header = text.substring(0, text.indexOf("\n---\n", 1));

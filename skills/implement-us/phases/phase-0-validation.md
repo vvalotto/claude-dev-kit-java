@@ -71,7 +71,7 @@ Si termina con **código 1**, lista lo que falta. Según el caso:
 - **No hay `pom.xml`:** el proyecto es nuevo. Proponé crearlo a partir de `.claude/templates/maven/pom.xml`, o de la plantilla que indique la guía de diseño del perfil, y preguntá los datos entre llaves (`groupId`, `artifactId` y nombre). Agregá `target/` a `.gitignore`: ahí deja Maven lo que genera. Si la guía de diseño del perfil tiene la sección «Preparar un proyecto nuevo», seguila.
 - **Falta Maven:** proponé agregar el *wrapper*, que descarga la versión de Maven que usa el proyecto, así nadie tiene que instalarla. Copiá `mvnw` y `mvnw.cmd` de `.claude/templates/maven/` a la raíz, `maven-wrapper.properties` a `.mvn/wrapper/`, y dale permiso de ejecución con `chmod +x mvnw`.
 - **Falta JUnit, JaCoCo o Failsafe:** proponé agregar al `pom.xml` de la raíz solo esos bloques de esa misma plantilla. No cambies la versión de lo que ya está.
-- **Falta ArchUnit o el test de las capas:** proponé agregarlos como indica la guía de diseño del perfil, en «Preparar un proyecto nuevo».
+- **Falta ArchUnit o el test de las capas:** proponé agregarlos como indica la guía de diseño del perfil, en «Preparar un proyecto nuevo» o, en un perfil propio, en «Test de las capas».
 - **Falta Java o CodeGuard:** los instala el usuario. Para CodeGuard, tiene que volver a ejecutar `.claude/kit install`.
 
 > **🚫 STOP — Faltan herramientas.** Mostrale al usuario qué falta y el cambio que proponés, y esperá su confirmación antes de tocar el `pom.xml` o agregar archivos. Volvé a ejecutar el comando hasta que termine sin errores.
@@ -237,7 +237,7 @@ El objetivo es comprobar que el perfil activo describe la arquitectura real del 
 2. **Compará** el `{ARCHITECTURE_PATTERN}` del Paso 1 con esa documentación y con la estructura real: módulos, paquetes y las rutas base que define `component_structure` del perfil.
 3. Registrá el resultado en `architecture_match`:
    - `true` — coinciden.
-   - `false` — hay una discrepancia. **Avisale al usuario en una línea**, indicando qué difiere, y sugerile documentarla en `docs/plans/PROJECT-CONTEXT.md`. **No frenes la ejecución.**
+   - `false` — hay una discrepancia. **Avisale al usuario en una línea**, indicando qué difiere, y sugerile correr `/adapt-project`, que crea un perfil propio, o documentarla en `docs/plans/PROJECT-CONTEXT.md` si es algo puntual. **No frenes la ejecución.**
    - `unknown` — no hay documentación ni código con qué comparar (proyecto nuevo).
 
 ---

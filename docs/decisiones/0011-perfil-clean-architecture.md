@@ -1,7 +1,7 @@
 # 0011. Cómo se traduce el perfil de Clean Architecture a Java
 
 - **Fecha:** 2026-12-31
-- **Estado:** Propuesta
+- **Estado:** Aceptada
 
 ## Contexto
 
