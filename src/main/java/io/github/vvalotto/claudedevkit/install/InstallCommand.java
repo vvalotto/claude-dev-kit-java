@@ -105,10 +105,7 @@ public final class InstallCommand implements Callable<Integer> {
         List<String> conflicts = installed.conflicts(files);
         if (!conflicts.isEmpty() && !force) {
             conflicts.forEach(path -> out().println("❌ .claude/" + path));
-            throw new KitException(
-                    conflicts.size()
-                            + " archivo(s) tienen cambios que no son del kit. No se instaló nada."
-                            + " Para reemplazarlos: --force");
+            throw new KitException(conflicts.size() + problem(config));
         }
         if (dryRun) {
             files.keySet().forEach(path -> out().println(".claude/" + path));
@@ -119,11 +116,27 @@ public final class InstallCommand implements Callable<Integer> {
         addCodeGuard(files, installed, folder);
         Files.createDirectories(folder);
         installed.replace(files);
+        IgnoredFiles.write(folder);
         makeExecutable(folder.resolve(LAUNCHER));
         config.write(Version.number(), kit.clock().instant(), offer, layout);
         boolean guide = ProjectGuide.create(kit.project(), offer, layout);
         summary(offer, layout, guide);
         return 0;
+    }
+
+    /** Con otra versión del kit, los archivos difieren aunque nadie los haya cambiado. */
+    private static String problem(ProjectConfig config) {
+        String current = config.version();
+        String mine = Version.number();
+        if (current != null && !current.equals(mine)) {
+            return " archivo(s) son distintos: el proyecto usa el kit %s y este es el %s."
+                            .formatted(current, mine)
+                    + " No se instaló nada. Usá kit.jar "
+                    + current
+                    + " o, para cambiar la versión del proyecto: --force";
+        }
+        return " archivo(s) tienen cambios que no son del kit. No se instaló nada."
+                + " Para reemplazarlos: --force";
     }
 
     /** Ofrece también los perfiles propios. Al actualizar se mantiene el actual. */

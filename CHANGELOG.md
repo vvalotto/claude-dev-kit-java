@@ -13,11 +13,16 @@ Para actualizar un proyecto que ya usa el kit, ejecutá `java -jar ruta/a/kit.ja
 ### Agregado
 
 - **[Guía de usuario](docs/guia/README.md):** instalación, primera historia paso a paso, uso diario, problemas frecuentes y un tutorial por perfil.
+- **Ajustes personales:** `.claude/kit-local.md` cambia cómo trabaja el kit en la copia de una persona, sin subirse a Git ni bajar la exigencia del proyecto.
+- `install` crea `.claude/.gitignore`, para que los programas y los ajustes personales no se suban.
+- `kit tools` avisa si alguien modificó archivos del kit en su copia.
 
 ### Corregido
 
 - `install` ofrece primero el perfil más simple, `generic-java`. Antes, tocar Enter elegía `clean-architecture-bc`.
 - En un proyecto recién clonado, `.claude/kit` explica cómo instalar el programa que falta, en lugar de mostrar un error de Java.
+- Quien clona un proyecto e instala el kit ya no genera un cambio en `config.json`.
+- `install` avisa si el proyecto usa otra versión del kit. Antes decía que alguien había modificado los archivos.
 
 ### Limitaciones
 

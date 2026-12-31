@@ -49,10 +49,12 @@ Todo queda en la carpeta `.claude` del proyecto. No cambia nada fuera de ella, s
 | `.claude/skills/` y `.claude/templates/` | las instrucciones que sigue Claude y las plantillas | sí |
 | `.claude/tracking/` | el tiempo de cada historia | sí |
 | `.claude/kit` | el comando que usan las fases | sí |
-| `.claude/lib/` | los programas, unos 25 MB | no: agregá `.claude/lib/` a `.gitignore` |
+| `.claude/lib/` | los programas, unos 25 MB | no |
+| `.claude/kit-local.md` | [tus ajustes](uso-diario.md#ajustar-el-kit-solo-para-vos), si lo creás | no |
+| `.claude/.gitignore` | deja afuera los dos anteriores | sí |
 | `CLAUDE.md` | orientación para Claude Code | sí |
 
-Quien clona el proyecto ejecuta una vez `java -jar ruta/a/kit.jar install`. No pregunta nada, porque lee `config.json`.
+Quien clona el proyecto ejecuta una vez `java -jar ruta/a/kit.jar install`. No pregunta nada, porque lee `config.json`. Tiene que ser la misma versión que figura ahí; si no, lo avisa y no cambia nada.
 
 ## En un proyecto que ya existe
 
@@ -72,7 +74,9 @@ Estudia los módulos, los paquetes y las dependencias reales, te muestra un diag
 
 ## Actualizar
 
-Descargá el `kit.jar` nuevo y repetí `java -jar ruta/a/kit.jar install` en el proyecto. Conserva el perfil, los tiempos y los perfiles propios.
+Descargá el `kit.jar` nuevo y repetí `java -jar ruta/a/kit.jar install` en el proyecto. Conserva el perfil, los tiempos, los perfiles propios y los ajustes personales.
+
+En un equipo, una persona actualiza y sube el cambio. Los demás bajan el cambio y ejecutan `install` con el mismo `kit.jar`.
 
 Si alguien modificó un archivo del kit, no instala nada y los nombra. Con `--force` los reemplaza, y esos cambios se pierden.
 

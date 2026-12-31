@@ -42,6 +42,11 @@ final class ProjectConfig {
         throw new KitException(file + " tiene que ser un objeto JSON.");
     }
 
+    /** Versión del kit instalada, o nula. */
+    String version() {
+        return text("version");
+    }
+
     /** Perfil instalado, o nulo. */
     String profile() {
         return text(PROFILE);
@@ -52,17 +57,22 @@ final class ProjectConfig {
         return text(LAYOUT);
     }
 
+    /** Si nada cambió, conserva la fecha: quien clona el proyecto no genera una diferencia. */
     void write(String version, Instant now, Offer offer, Choice layout) throws IOException {
+        ObjectNode before = data.deepCopy();
         data.put("version", version);
         data.put(PROFILE, offer.profile().id());
         data.put("profile_name", offer.profile().title());
         data.put("architecture_pattern", offer.architecture());
-        data.put("installed_at", now.toString());
         if (layout == null) {
             data.remove(LAYOUT);
         } else {
             data.put(LAYOUT, layout.id());
         }
+        if (data.equals(before) && data.has("installed_at")) {
+            return;
+        }
+        data.put("installed_at", now.toString());
         Files.writeString(file, JSON.writeValueAsString(data) + "\n");
     }
 

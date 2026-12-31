@@ -1,6 +1,7 @@
 package io.github.vvalotto.claudedevkit.install;
 
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -14,7 +15,7 @@ import java.util.TreeMap;
  * <p>Guarda la huella de cada archivo instalado. Así, al actualizar, distingue los que alguien
  * modificó y no toca nada que no haya instalado.
  */
-final class InstalledFiles {
+public final class InstalledFiles {
 
     private static final String LIST = "lib/kit-files.txt";
     private static final String SEPARATOR = "  ";
@@ -24,6 +25,27 @@ final class InstalledFiles {
 
     private InstalledFiles(Path folder) {
         this.folder = folder;
+    }
+
+    /** Instrucciones y plantillas del kit que alguien modificó o borró en este proyecto. */
+    public static List<String> changedIn(Path project) {
+        try {
+            InstalledFiles installed = read(project.resolve(".claude"));
+            SortedMap<String, String> changed = new TreeMap<>();
+            for (String path : installed.hashes.keySet()) {
+                boolean shared = !path.startsWith("lib/");
+                if (shared && (installed.isMissing(path) || installed.isForeign(path, ""))) {
+                    changed.put(path, "");
+                }
+            }
+            return List.copyOf(changed.keySet());
+        } catch (IOException error) {
+            throw new UncheckedIOException(error);
+        }
+    }
+
+    private boolean isMissing(String path) {
+        return !Files.exists(folder.resolve(path));
     }
 
     static InstalledFiles read(Path folder) throws IOException {

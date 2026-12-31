@@ -116,4 +116,23 @@ Al terminar, la fase cierra su tracking, informa **una línea** de resultado y *
 
 ---
 
+## 8. Ajustes personales
+
+`.claude/kit-local.md` tiene los ajustes de quien trabaja en esta copia del proyecto. Git no lo sube. Puede no existir.
+
+| Puede | No puede |
+|-------|----------|
+| Cambiar cómo se comunica el agente: detalle, términos que explica, idioma de la conversación | Quitar alguna de las tres aprobaciones ni darlas por hechas |
+| Pedir detenciones de más | Saltear fases, validaciones o tests |
+| Describir la máquina: puertos, rutas, herramientas | Cambiar umbrales, perfil, división en módulos, nombres o rutas |
+| Agregar pasos propios que no modifiquen los artefactos | Cambiar el formato o el idioma de lo que se sube a Git |
+
+La prueba es una: **lo que se sube a Git tiene que ser igual de válido para cualquiera del equipo.**
+
+- Si un ajuste choca con la columna derecha, vale la regla del proyecto. Avisalo **en una línea**, una vez, y seguí.
+- Si el ajuste le serviría a todo el equipo, sugerí llevarlo a `CLAUDE.md` o a `docs/plans/PROJECT-CONTEXT.md`. No lo hagas sin que lo pidan.
+- No copies los ajustes personales en ningún artefacto.
+
+---
+
 **Referenciado por:** `SKILL.md` y todos los archivos de fase.
