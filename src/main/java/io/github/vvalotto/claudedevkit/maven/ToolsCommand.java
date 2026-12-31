@@ -1,6 +1,7 @@
 package io.github.vvalotto.claudedevkit.maven;
 
 import io.github.vvalotto.claudedevkit.KitCommand;
+import io.github.vvalotto.claudedevkit.install.InstalledFiles;
 import java.io.PrintWriter;
 import java.nio.file.Files;
 import java.util.List;
@@ -21,6 +22,7 @@ public final class ToolsCommand implements Callable<Integer> {
 
     private static final int MIN_JAVA = 21;
     private static final String CODEGUARD = ".claude/lib/codeguard.jar";
+    private static final String PERSONAL = ".claude/kit-local.md";
     private static final List<String> JUNIT =
             List.of(
                     "junit-jupiter",
@@ -63,7 +65,21 @@ public final class ToolsCommand implements Callable<Integer> {
         if (Programs.find("git").or(() -> Programs.find("git.exe")).isEmpty()) {
             out().println("⚠️  git — no se encontró");
         }
+        personalCopy();
         return finish(project);
+    }
+
+    /** Lo que esta copia tiene distinto del resto del equipo. No impide seguir. */
+    private void personalCopy() {
+        if (Files.isRegularFile(kit.project().resolve(PERSONAL))) {
+            out().println("ℹ️  Hay ajustes personales en " + PERSONAL);
+        }
+        List<String> changed = InstalledFiles.changedIn(kit.project());
+        if (!changed.isEmpty()) {
+            out().println("⚠️  Archivos del kit cambiados en esta copia:");
+            changed.forEach(path -> out().println("     .claude/" + path));
+            out().println("   Si es un gusto personal, va en " + PERSONAL + ".");
+        }
     }
 
     private int finish(MavenProject project) {

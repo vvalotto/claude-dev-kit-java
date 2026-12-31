@@ -234,3 +234,13 @@ Claude recorrió la instalación como alguien que no conoce el kit, para escribi
 | --- | --- | --- | --- |
 | 38 | `install` | Los perfiles aparecían por orden alfabético: quien tocaba Enter sin elegir recibía `clean-architecture-bc`, el más exigente | Primero aparece `generic-java` |
 | 39 | Proyecto clonado | `.claude/lib/` no se sube a Git, y `.claude/kit` respondía «Unable to access jarfile» | El mensaje dice qué falta y cómo instalarlo |
+
+## Uso en equipo
+
+Victor va a usar el kit en un proyecto con varios desarrolladores. Claude lo revisó con dos copias del mismo repositorio.
+
+| # | Dónde | Qué pasó | Qué se cambió |
+| --- | --- | --- | --- |
+| 40 | Proyecto clonado | `install` cambiaba la fecha en `config.json`: cada persona del equipo tenía una diferencia para subir | Si nada más cambió, conserva la fecha |
+| 41 | Proyecto clonado | Con otra versión de `kit.jar`, el error decía que alguien había modificado los archivos | Nombra las dos versiones y cuál usar |
+| 42 | Ajustes de una persona | La única forma era editar los archivos del kit, que se suben a Git | `.claude/kit-local.md`, que Git no sube |

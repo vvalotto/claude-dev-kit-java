@@ -41,7 +41,7 @@ Si la HU no lleva BDD, no se indica acá: lo decide el usuario en la Fase 0 y qu
 | **Contexto** (`docs/plans/{US_ID}-context.md`) | Perfil activo, `bdd`, `phases`, arquitectura |
 | **`softwarelimpio.toml` del proyecto** | Umbrales de calidad (el perfil solo los sugiere) |
 
-Precedencia ante discrepancias: documento de arquitectura del proyecto > perfil > lo que ya hace el código. Las rutas de todos los artefactos están en [`artifacts.md`](./artifacts.md).
+Precedencia ante discrepancias: documento de arquitectura del proyecto > perfil > lo que ya hace el código. Los ajustes personales no cambian nada de esa tabla. Las rutas de todos los artefactos están en [`artifacts.md`](./artifacts.md).
 
 Valores que viajan entre fases: `{US_ID}`, `{US_TITLE}`, `{STORY_POINTS}`, `{PRODUCT}` (los fija la Fase 0) y `{ARCHITECTURE_PATTERN}` y `{PROFILE}` (salen del contexto). El resto lo resuelve el perfil.
 
@@ -68,6 +68,7 @@ La convención común de los archivos de fase (estructura, aprobación, fallas, 
 
 ## Cómo ejecuta el orquestador
 
+0. **Leer los ajustes personales.** Si existe `.claude/kit-local.md`, leelo antes de empezar o de retomar una US y aplicalo en todas las fases, con los límites de `conventions.md` §8.
 1. **Empezar siempre por la Fase 0.** Si ya existe un contexto para la US, la Fase 0 pregunta si se retoma o se rehace.
 2. Leer `phases` de `docs/plans/{US_ID}-context.md`: es la lista **final** de fases a correr (sin BDD faltan la 1 y la 6).
 3. Ejecutar la fase siguiente de esa lista, leyendo su archivo completo y siguiéndolo en orden.

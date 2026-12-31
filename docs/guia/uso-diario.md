@@ -67,11 +67,43 @@ El kit mide tiempo real y no hace estimaciones. La espera de tus aprobaciones se
 
 No edites los archivos de `.claude/skills` que trae el kit: la próxima actualización los nombraría como un conflicto.
 
+## Ajustar el kit solo para vos
+
+En un equipo, el kit es el mismo para todos. Lo que es solo tuyo va en un archivo que Git no sube:
+
+```bash
+cp .claude/templates/personal/kit-local.md .claude/kit-local.md
+```
+
+Se escribe en lenguaje común y vale desde la próxima historia:
+
+```markdown
+- Explicame los términos de Java la primera vez que aparezcan.
+- Detenete también al terminar la Fase 3 y mostrame el código.
+- Mi base de datos local escucha en el puerto 5433.
+```
+
+| Qué querés cambiar | Dónde | Quién lo recibe |
+| --- | --- | --- |
+| Cómo te explica Claude, cuándo se detiene, datos de tu máquina | `.claude/kit-local.md` | solo vos |
+| Instrucciones tuyas para todo lo que hacés con Claude Code, no solo el kit | `CLAUDE.local.md`, en la raíz. Agregalo a `.gitignore` | solo vos |
+| Límites de calidad | `softwarelimpio.toml` | todo el equipo |
+| Rutas y convenciones del proyecto | `docs/plans/PROJECT-CONTEXT.md` | todo el equipo |
+| Perfil y división en módulos | `.claude/config.json`, con `install` | todo el equipo |
+
+**Un ajuste personal no baja la exigencia.** No quita aprobaciones, no saltea tests y no cambia los límites de calidad: lo que subís tiene que valer para cualquiera del equipo. Si lo intenta, Claude sigue la regla del proyecto y te avisa.
+
+Son instrucciones para Claude, no un control automático. Lo que sí se controla solo son los tests y la calidad: conviene correr `./mvnw verify` en la integración continua.
+
+`.claude/kit tools` avisa si en tu copia hay ajustes personales o archivos del kit cambiados.
+
 ## Trabajar en equipo
 
 - Subí a Git los artefactos de cada historia. Sirven para revisar: el plan dice qué se quiso hacer y el reporte, qué se hizo.
 - En una revisión, empezá por los escenarios y el plan. Después, el código.
 - `./mvnw verify` corre todos los tests sin Claude Code ni el kit. Es lo que conviene poner en la integración continua.
+- Subí la historia al repositorio común cuando terminó la Fase 9. Si queda abierta, `/track-status` les muestra a los demás dos historias en curso.
+- Todos usan la misma versión de `kit.jar`, la que figura en `.claude/config.json`. Con otra, `install` lo avisa y no cambia nada.
 - Una historia por rama evita que dos personas choquen en `CHANGELOG.md` y `README.md`.
 
 ## Usar los comandos sin Claude

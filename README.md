@@ -2,7 +2,7 @@
 
 Framework para desarrollo asistido con Claude Code en proyectos Java: lleva una historia de usuario de punta a punta, con BDD, tests y control de calidad. Es la versión Java de [claude-dev-kit](https://github.com/vvalotto/claude-dev-kit).
 
-> **Estado:** v0.3, hito 5 de 6. Tres historias ya pasaron por las diez fases en [`examples/csv-tool`](examples/csv-tool/README.md), dos de ellas en sesiones reales de Claude Code. Una cuarta, en [`examples/reservas-hexagonal`](examples/reservas-hexagonal/README.md), prueba el perfil hexagonal; [`examples/contactos-spring`](examples/contactos-spring/README.md), el de API web, y [`examples/reservas-web`](examples/reservas-web/README.md), el de páginas web. [`examples/suscripciones-clean`](examples/suscripciones-clean/README.md) prueba el de Clean Architecture, y [`examples/reservas-escritorio`](examples/reservas-escritorio/README.md), el de escritorio.
+> **Estado:** v1.0, completa. Todavía no la probó alguien que no conozca el kit; está [pendiente](CHANGELOG.md). Tres historias ya pasaron por las diez fases en [`examples/csv-tool`](examples/csv-tool/README.md), dos de ellas en sesiones reales de Claude Code. Una cuarta, en [`examples/reservas-hexagonal`](examples/reservas-hexagonal/README.md), prueba el perfil hexagonal; [`examples/contactos-spring`](examples/contactos-spring/README.md), el de API web, y [`examples/reservas-web`](examples/reservas-web/README.md), el de páginas web. [`examples/suscripciones-clean`](examples/suscripciones-clean/README.md) prueba el de Clean Architecture, y [`examples/reservas-escritorio`](examples/reservas-escritorio/README.md), el de escritorio.
 
 **Para empezar: [guía de usuario](docs/guia/README.md).** Instalación, primera historia paso a paso y un tutorial por perfil.
 

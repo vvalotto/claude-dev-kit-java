@@ -65,6 +65,9 @@ El comando revisa, según el perfil activo:
 | Failsafe, el plugin que corre los tests de integración | Fases 5 y 7 |
 | ArchUnit y el test de las capas (`test_framework_config.architecture_test`), si el perfil lo define | Fases 3 a 7: controla que cada clase use solo lo que su capa permite |
 | `git` | Es un aviso, no bloquea |
+| Ajustes personales y archivos del kit cambiados en esta copia | Es un aviso, no bloquea |
+
+Si avisa que hay **archivos del kit cambiados**, mostráselos al usuario en una línea y recordale que no conviene subirlos a Git sin acordarlo con el equipo. Seguí sin esperar respuesta.
 
 Si termina con **código 1**, lista lo que falta. Según el caso:
 

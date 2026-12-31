@@ -144,6 +144,57 @@ class InstallCommandTest {
     }
 
     @Test
+    void quienClonaNoGeneraDiferencias() throws IOException {
+        install("--profile", "generic-java");
+        String config = read(".claude/config.json");
+        Files.delete(project.resolve(".claude/lib/kit-files.txt"));
+        assertEquals(0, install(), kit.err());
+        assertEquals(config, read(".claude/config.json"));
+    }
+
+    @Test
+    void avisaSiElProyectoUsaOtraVersion() throws IOException {
+        install("--profile", "generic-java");
+        Files.delete(project.resolve(".claude/lib/kit-files.txt"));
+        kit.write(
+                ".claude/config.json",
+                "{\"version\": \"0.0.1\", \"profile\": \"generic-java\"}");
+        source.write("skills/implement-us/SKILL.md", "versión 2");
+        assertEquals(1, install());
+        assertTrue(kit.err().contains("el proyecto usa el kit 0.0.1"), kit.err());
+        assertEquals("versión 1", read(SKILL));
+    }
+
+    @Test
+    void loPersonalQuedaFueraDeGit() throws IOException {
+        kit.write(".claude/.gitignore", "mio.txt\nlib/\n");
+        kit.write(".claude/kit-local.md", "mis ajustes");
+        install("--profile", "generic-java");
+        assertEquals(0, install(), kit.err());
+        assertEquals(
+                List.of("mio.txt", "lib/", "kit-local.md"),
+                Files.readAllLines(project.resolve(".claude/.gitignore")));
+        assertEquals("mis ajustes", read(".claude/kit-local.md"));
+    }
+
+    @Test
+    void toolsMuestraLoQueCambioEnEstaCopia() throws IOException {
+        install("--profile", "generic-java");
+        kit.write("pom.xml", "<project/>");
+        kit.run("tools");
+        assertFalse(kit.out().contains("en esta copia"), kit.out());
+        assertFalse(kit.out().contains("ajustes personales"), kit.out());
+        kit.write(SKILL, "cambiado");
+        kit.write(".claude/kit-local.md", "mis ajustes");
+        Files.delete(project.resolve(".claude/templates/bdd/scenario.feature"));
+        kit.run("tools");
+        assertTrue(kit.out().contains("Hay ajustes personales"), kit.out());
+        assertTrue(kit.out().contains("     " + SKILL), kit.out());
+        assertTrue(kit.out().contains("     .claude/templates/bdd/scenario.feature"), kit.out());
+        assertFalse(kit.out().contains("     .claude/lib"), kit.out());
+    }
+
+    @Test
     void conservaUnPerfilPropio() throws IOException {
         install("--profile", "generic-java");
         kit.write(".claude/" + PROFILES + "mio.json", GENERIC);

@@ -4,14 +4,34 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ## [Sin publicar]
 
+## [1.0.0] - 2026-12-31
+
+Primera versión completa: el kit instala, guía y verifica una historia de usuario de punta a punta, con seis perfiles y una guía de usuario.
+
+Para actualizar un proyecto que ya usa el kit, ejecutá `java -jar ruta/a/kit.jar install` en su raíz, con el `kit.jar` nuevo.
+
 ### Agregado
 
 - **[Guía de usuario](docs/guia/README.md):** instalación, primera historia paso a paso, uso diario, problemas frecuentes y un tutorial por perfil.
+- **Ajustes personales:** `.claude/kit-local.md` cambia cómo trabaja el kit en la copia de una persona, sin subirse a Git ni bajar la exigencia del proyecto.
+- `install` crea `.claude/.gitignore`, para que los programas y los ajustes personales no se suban.
+- `kit tools` avisa si alguien modificó archivos del kit en su copia.
 
 ### Corregido
 
 - `install` ofrece primero el perfil más simple, `generic-java`. Antes, tocar Enter elegía `clean-architecture-bc`.
 - En un proyecto recién clonado, `.claude/kit` explica cómo instalar el programa que falta, en lugar de mostrar un error de Java.
+- Quien clona un proyecto e instala el kit ya no genera un cambio en `config.json`.
+- `install` avisa si el proyecto usa otra versión del kit. Antes decía que alguien había modificado los archivos.
+
+### Limitaciones
+
+- Falta la prueba con una persona que no conozca el kit y complete una historia solo con la guía.
+- Los tutoriales por perfil se comprobaron comando por comando, no en una sesión completa de Claude Code.
+- `/adapt-project` todavía no se probó en una conversación con el autor del proyecto.
+- El perfil `javafx-mvc` no se probó con una historia completa en `/implement-us`.
+- No hay un ejemplo con dos contextos que se comuniquen entre sí.
+- Funciona con Maven, no con Gradle. En Windows no se probó.
 
 ## [0.3.0] - 2026-12-31
 
